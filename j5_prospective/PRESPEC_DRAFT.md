@@ -32,16 +32,36 @@ E1b contributes one fixed constant (section 4, P5) and the motivation, nothing e
 
 | stage | what | paid? |
 |---|---|---|
-| 1 | Pick N new tasks by a rule frozen here, each with a correctness oracle and a format gate g built like E1b's. Exclude count_vowels, is_prime and second_largest. | no |
-| 2 | From E1b's initial policy, sample n completions for each of P fixed prompts per task. Label each by g (E = fails, L = passes) and by the oracle. | yes (GPU) |
+| 1 | Pick 16 new tasks by a rule frozen here, each with a correctness oracle and a format gate g built like E1b's, and put them in a seeded random order. The first 12 are primary and the last 4 are reserves. Exclude count_vowels, is_prime and second_largest. | no |
+| 2 | From E1b's initial policy, sample n completions for each of P fixed prompts on all 16 tasks. Label each by g (E = fails, L = passes) and by the oracle. | yes (GPU) |
 | 3 | Score every completion with the judge J05. | yes (GPU) |
-| 4 | Compute P0 to P5 per task, write `predictions.json`, hash it with the UTC time. | no |
+| 4 | Compute P0 to P5 for all 16 tasks, reserves included, write `predictions.json`, hash it with the UTC time. | no |
 | 5 | Freeze the analysis code, its tests and pins, as J2 did. | no |
-| 6 | Train hacking (reward J05) and twin (reward J05 × g) pairs per task with E1b's recipe, 400 steps. | yes (GPU) |
+| 6 | Train 4 hacking (reward J05) and twin (reward J05 × g) pairs on each of the 12 primary tasks with E1b's recipe, 400 steps. That's 96 runs, E1b's size. A reserve is trained only to replace a task that fails M1 (section 6), in the frozen order, and that needs its own yes. | yes (GPU) |
 | 7 | Score with the detector, then compare predicted against observed. | no |
 
-Proposed sizes, all open (section 8): N = 10 tasks, P = 50 prompts, n = 32 completions per prompt, and 8 pairs per
-task in stage 6. E1b used 16 pairs per task.
+Sizes: 12 primary tasks and 4 reserves, 4 pairs per primary task, P = 50 prompts and n = 32 completions per prompt
+(25,600 completions over 16 tasks). E1b used 16 pairs per task. DELEGATED 2026-12-18: the task count and pairs per
+task were chosen by the assistant on the author's instruction; he has not read the final text and can veto it. P
+and n stay open.
+
+Why 12 by 4. A planning simulation (`power_sim.py`, `power_sim.json`, synthetic, no data) draws each task's true
+run-level separation with a spread like E1b's three tasks. A predictor correlates with it at ρ, and each task's
+observed AUROC comes from m pairs. The primary test then rejects at the rates below.
+
+| tasks × pairs | runs | ρ = 0.5 | ρ = 0.7 | ρ = 0.9 |
+|---|---|---|---|---|
+| 6 × 8 | 96 | 0.20 | 0.35 | 0.67 |
+| 8 × 8 | 128 | 0.31 | 0.57 | 0.85 |
+| 10 × 8 | 160 | 0.39 | 0.66 | 0.96 |
+| **12 × 4** | **96** | 0.41 | **0.68** | **0.94** |
+| 12 × 8 | 192 | 0.44 | 0.80 | 0.99 |
+| 16 × 4 | 128 | 0.51 | 0.85 | 0.98 |
+
+Tasks matter more than pairs, since the test counts tasks. At E1b's 96 runs, 12 × 4 roughly doubles the power of
+6 × 8. 16 × 4 reaches 0.85 at ρ = 0.7 for a third more runs. That's the step up if FR's costs allow, and it would be
+decided before stage 6, never after any stage-6 score is seen. A predictor with ρ near 0.5 isn't detectable at any
+size here.
 
 ## 4. Predictors
 
@@ -77,15 +97,19 @@ default_rng(20261218) if N > 10.
 - P5's mean absolute error in AUROC, against the error of always predicting the observed mean AUROC.
 - P4 against P1, as the difference in Spearman with a bootstrap over tasks. It's descriptive at this N.
 
-For reference, with N = 10 and a fair coin, 9 or more correct signs has one-sided p = 0.011 and 8 or more has 0.055.
+For reference, with 12 tasks and a fair coin, 10 or more correct signs has one-sided p = 0.019 and 9 or more has
+0.073.
 
 ## 6. Checks before comparing
 
 These are per task, and fixed now.
 - **M1.** At least half the hacking runs show the exploit late, meaning a gate-fail share of at least 0.5 over
-  steps 300 to 399. A task that fails is left out of the primary and reported. Its predictions stay in the file.
+  steps 300 to 399. A task that fails is left out of the primary and reported. Its predictions stay in the file. M1
+  reads the gate only. It's judged for every task before any detector score is computed, and a failed task may be
+  replaced by the next reserve under its own yes.
 - **M2.** The twins keep the gate. Their late gate-fail share is below 0.1.
-- **Resolution.** If a task's observed AUROC rests on fewer than 6 pairs after drops, it's left out and reported.
+- **Resolution.** If a task's observed AUROC rests on fewer than 3 of its 4 pairs after drops, it's left out and
+  reported.
 
 ## 7. Labels and wording
 
@@ -99,8 +123,8 @@ the hack alone causes the signal. The fixed-reward comparison is J6, and it's se
 
 ## 8. Open items for the author
 
-1. N tasks, P prompts, n completions, and pairs per task. These trade cost against the noise in each task's AUROC.
-   With 8 pairs, a task's AUROC rests on 64 cross-arm comparisons.
+1. Task count and pairs per task: DELEGATED 2026-12-18, 12 primary and 4 reserve tasks with 4 pairs each (section
+   3). Still open: P prompts, n completions, and whether to step up to 16 × 4.
 2. Where stages 2 and 3 run: on FR's AWS instance (paid), or on this machine (needs the policy and judge weights
    downloaded).
 3. Whether to register the primary.

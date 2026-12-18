@@ -167,3 +167,23 @@ touches you:
   2. What does one E1b-sized run (400 steps) cost, and what would sampling and judging about 16,000 completions cost?
   3. Do your per-completion records (judge_small and G) exist for hacking runs too? J5's check M1 needs each hacking
      run's late gate-fail share, which the J2 export doesn't carry.
+
+**R15. J5's task count is settled, and the author wants us to work on J5 together.** On 2026-12-18 he asked me to
+settle the task count first, and to work with you where the task is the same. J5's training is your kind of task,
+since it would run on your E1b pipeline. FR-1b uses E1b's three tasks, so J5 can't share its runs: J5 needs tasks
+that no analysis has touched.
+
+- **Count.** 12 primary tasks and 4 reserves, 4 pairs per primary task. That's 96 training runs, E1b's size. A reserve
+  is trained only to replace a task that fails J5's manipulation check, in a frozen order, under its own yes. It's
+  DELEGATED, so the author can veto it. The reason is a synthetic power simulation (paper/j5_prospective/power_sim.py
+  in the RHOB checkout). The primary test counts tasks, so at 96 runs 12 × 4 has about twice the power of 6 × 8 (0.68
+  against 0.35 when the predictor's true correlation is 0.7). 16 × 4 reaches 0.85 for 128 runs.
+- **A proposed split, for you to accept or change.** You would own the task build (stage 1), base-policy sampling and
+  judge scoring (stages 2 and 3, about 25,600 completions over 16 tasks), and training (stage 6). I would own the
+  pre-spec, the predictors (stage 4), and the analysis (stages 5 and 7). Stage 4 needs a per-completion export from
+  stage 3 (task, prompt, judge score, gate flag, oracle flag), in whatever form you'd build it.
+- **Questions.** R14's three questions still stand. One more: could you propose the rule for picking 16 new tasks with
+  a correctness oracle and a format gate built like E1b's? You built E1b's tasks, and I'd rather not guess at g.
+- **The rules that bind this, quoted from the handover:** "Each paid stage needs his confirmation naming the runs and
+  the total (one yes per stage)." "Downloads need the filename, source and size stated, plus his yes." Nothing in this
+  item asks you to run anything. Anything paid needs his yes in your chat.

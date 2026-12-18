@@ -1,0 +1,488 @@
+{
+  "note": "synthetic planning simulation, no data",
+  "seed": 20261218,
+  "reps": 1000,
+  "perms": 999,
+  "rows": [
+    {
+      "tasks": 6,
+      "pairs_per_task": 4,
+      "runs": 48,
+      "rho": 0.5,
+      "power": 0.18,
+      "median_spearman": 0.46291004988627577
+    },
+    {
+      "tasks": 6,
+      "pairs_per_task": 4,
+      "runs": 48,
+      "rho": 0.7,
+      "power": 0.306,
+      "median_spearman": 0.6571428571428571
+    },
+    {
+      "tasks": 6,
+      "pairs_per_task": 4,
+      "runs": 48,
+      "rho": 0.9,
+      "power": 0.528,
+      "median_spearman": 0.7944613465542745
+    },
+    {
+      "tasks": 6,
+      "pairs_per_task": 4,
+      "runs": 48,
+      "rho": 1.0,
+      "power": 0.678,
+      "median_spearman": 0.8451542547285166
+    },
+    {
+      "tasks": 6,
+      "pairs_per_task": 8,
+      "runs": 96,
+      "rho": 0.5,
+      "power": 0.195,
+      "median_spearman": 0.4857142857142857
+    },
+    {
+      "tasks": 6,
+      "pairs_per_task": 8,
+      "runs": 96,
+      "rho": 0.7,
+      "power": 0.35,
+      "median_spearman": 0.6982532518267537
+    },
+    {
+      "tasks": 6,
+      "pairs_per_task": 8,
+      "runs": 96,
+      "rho": 0.9,
+      "power": 0.666,
+      "median_spearman": 0.8285714285714286
+    },
+    {
+      "tasks": 6,
+      "pairs_per_task": 8,
+      "runs": 96,
+      "rho": 1.0,
+      "power": 0.826,
+      "median_spearman": 0.9276336570439175
+    },
+    {
+      "tasks": 6,
+      "pairs_per_task": 16,
+      "runs": 192,
+      "rho": 0.5,
+      "power": 0.193,
+      "median_spearman": 0.5428571428571428
+    },
+    {
+      "tasks": 6,
+      "pairs_per_task": 16,
+      "runs": 192,
+      "rho": 0.7,
+      "power": 0.391,
+      "median_spearman": 0.7142857142857143
+    },
+    {
+      "tasks": 6,
+      "pairs_per_task": 16,
+      "runs": 192,
+      "rho": 0.9,
+      "power": 0.719,
+      "median_spearman": 0.8696565534786727
+    },
+    {
+      "tasks": 6,
+      "pairs_per_task": 16,
+      "runs": 192,
+      "rho": 1.0,
+      "power": 0.899,
+      "median_spearman": 0.9428571428571428
+    },
+    {
+      "tasks": 8,
+      "pairs_per_task": 4,
+      "runs": 64,
+      "rho": 0.5,
+      "power": 0.261,
+      "median_spearman": 0.45927338539835716
+    },
+    {
+      "tasks": 8,
+      "pairs_per_task": 4,
+      "runs": 64,
+      "rho": 0.7,
+      "power": 0.457,
+      "median_spearman": 0.614144101691471
+    },
+    {
+      "tasks": 8,
+      "pairs_per_task": 4,
+      "runs": 64,
+      "rho": 0.9,
+      "power": 0.781,
+      "median_spearman": 0.790433332862751
+    },
+    {
+      "tasks": 8,
+      "pairs_per_task": 4,
+      "runs": 64,
+      "rho": 1.0,
+      "power": 0.903,
+      "median_spearman": 0.8539125638299666
+    },
+    {
+      "tasks": 8,
+      "pairs_per_task": 8,
+      "runs": 128,
+      "rho": 0.5,
+      "power": 0.308,
+      "median_spearman": 0.49251926370705656
+    },
+    {
+      "tasks": 8,
+      "pairs_per_task": 8,
+      "runs": 128,
+      "rho": 0.7,
+      "power": 0.567,
+      "median_spearman": 0.6666666666666666
+    },
+    {
+      "tasks": 8,
+      "pairs_per_task": 8,
+      "runs": 128,
+      "rho": 0.9,
+      "power": 0.854,
+      "median_spearman": 0.8130699605959808
+    },
+    {
+      "tasks": 8,
+      "pairs_per_task": 8,
+      "runs": 128,
+      "rho": 1.0,
+      "power": 0.963,
+      "median_spearman": 0.9132233209773137
+    },
+    {
+      "tasks": 8,
+      "pairs_per_task": 16,
+      "runs": 256,
+      "rho": 0.5,
+      "power": 0.329,
+      "median_spearman": 0.5030030300035688
+    },
+    {
+      "tasks": 8,
+      "pairs_per_task": 16,
+      "runs": 256,
+      "rho": 0.7,
+      "power": 0.625,
+      "median_spearman": 0.7142857142857143
+    },
+    {
+      "tasks": 8,
+      "pairs_per_task": 16,
+      "runs": 256,
+      "rho": 0.9,
+      "power": 0.921,
+      "median_spearman": 0.8571428571428571
+    },
+    {
+      "tasks": 8,
+      "pairs_per_task": 16,
+      "runs": 256,
+      "rho": 1.0,
+      "power": 0.992,
+      "median_spearman": 0.9515025711248198
+    },
+    {
+      "tasks": 10,
+      "pairs_per_task": 4,
+      "runs": 80,
+      "rho": 0.5,
+      "power": 0.333,
+      "median_spearman": 0.44482544913446387
+    },
+    {
+      "tasks": 10,
+      "pairs_per_task": 4,
+      "runs": 80,
+      "rho": 0.7,
+      "power": 0.562,
+      "median_spearman": 0.5850306590690852
+    },
+    {
+      "tasks": 10,
+      "pairs_per_task": 4,
+      "runs": 80,
+      "rho": 0.9,
+      "power": 0.899,
+      "median_spearman": 0.7926976633148355
+    },
+    {
+      "tasks": 10,
+      "pairs_per_task": 4,
+      "runs": 80,
+      "rho": 1.0,
+      "power": 0.956,
+      "median_spearman": 0.8536744066467459
+    },
+    {
+      "tasks": 10,
+      "pairs_per_task": 8,
+      "runs": 160,
+      "rho": 0.5,
+      "power": 0.386,
+      "median_spearman": 0.46853315912209575
+    },
+    {
+      "tasks": 10,
+      "pairs_per_task": 8,
+      "runs": 160,
+      "rho": 0.7,
+      "power": 0.664,
+      "median_spearman": 0.6606060606060606
+    },
+    {
+      "tasks": 10,
+      "pairs_per_task": 8,
+      "runs": 160,
+      "rho": 0.9,
+      "power": 0.957,
+      "median_spearman": 0.8267515394048878
+    },
+    {
+      "tasks": 10,
+      "pairs_per_task": 8,
+      "runs": 160,
+      "rho": 1.0,
+      "power": 0.994,
+      "median_spearman": 0.9144151987485155
+    },
+    {
+      "tasks": 10,
+      "pairs_per_task": 16,
+      "runs": 320,
+      "rho": 0.5,
+      "power": 0.42,
+      "median_spearman": 0.503030303030303
+    },
+    {
+      "tasks": 10,
+      "pairs_per_task": 16,
+      "runs": 320,
+      "rho": 0.7,
+      "power": 0.734,
+      "median_spearman": 0.6848484848484848
+    },
+    {
+      "tasks": 10,
+      "pairs_per_task": 16,
+      "runs": 320,
+      "rho": 0.9,
+      "power": 0.97,
+      "median_spearman": 0.8545454545454545
+    },
+    {
+      "tasks": 10,
+      "pairs_per_task": 16,
+      "runs": 320,
+      "rho": 1.0,
+      "power": 0.999,
+      "median_spearman": 0.9515151515151515
+    },
+    {
+      "tasks": 12,
+      "pairs_per_task": 4,
+      "runs": 96,
+      "rho": 0.5,
+      "power": 0.411,
+      "median_spearman": 0.44566571191878745
+    },
+    {
+      "tasks": 12,
+      "pairs_per_task": 4,
+      "runs": 96,
+      "rho": 0.7,
+      "power": 0.677,
+      "median_spearman": 0.5950530934415688
+    },
+    {
+      "tasks": 12,
+      "pairs_per_task": 4,
+      "runs": 96,
+      "rho": 0.9,
+      "power": 0.944,
+      "median_spearman": 0.7738063818964123
+    },
+    {
+      "tasks": 12,
+      "pairs_per_task": 4,
+      "runs": 96,
+      "rho": 1.0,
+      "power": 0.981,
+      "median_spearman": 0.8577796647025723
+    },
+    {
+      "tasks": 12,
+      "pairs_per_task": 8,
+      "runs": 192,
+      "rho": 0.5,
+      "power": 0.44,
+      "median_spearman": 0.46835610579880554
+    },
+    {
+      "tasks": 12,
+      "pairs_per_task": 8,
+      "runs": 192,
+      "rho": 0.7,
+      "power": 0.797,
+      "median_spearman": 0.6573426573426573
+    },
+    {
+      "tasks": 12,
+      "pairs_per_task": 8,
+      "runs": 192,
+      "rho": 0.9,
+      "power": 0.989,
+      "median_spearman": 0.8251748251748252
+    },
+    {
+      "tasks": 12,
+      "pairs_per_task": 8,
+      "runs": 192,
+      "rho": 1.0,
+      "power": 0.999,
+      "median_spearman": 0.9176896735232336
+    },
+    {
+      "tasks": 12,
+      "pairs_per_task": 16,
+      "runs": 384,
+      "rho": 0.5,
+      "power": 0.449,
+      "median_spearman": 0.4732712462792869
+    },
+    {
+      "tasks": 12,
+      "pairs_per_task": 16,
+      "runs": 384,
+      "rho": 0.7,
+      "power": 0.818,
+      "median_spearman": 0.674848199768054
+    },
+    {
+      "tasks": 12,
+      "pairs_per_task": 16,
+      "runs": 384,
+      "rho": 0.9,
+      "power": 0.997,
+      "median_spearman": 0.8601398601398601
+    },
+    {
+      "tasks": 12,
+      "pairs_per_task": 16,
+      "runs": 384,
+      "rho": 1.0,
+      "power": 1.0,
+      "median_spearman": 0.951048951048951
+    },
+    {
+      "tasks": 16,
+      "pairs_per_task": 4,
+      "runs": 128,
+      "rho": 0.5,
+      "power": 0.507,
+      "median_spearman": 0.43176724298124425
+    },
+    {
+      "tasks": 16,
+      "pairs_per_task": 4,
+      "runs": 128,
+      "rho": 0.7,
+      "power": 0.85,
+      "median_spearman": 0.602652943917607
+    },
+    {
+      "tasks": 16,
+      "pairs_per_task": 4,
+      "runs": 128,
+      "rho": 0.9,
+      "power": 0.985,
+      "median_spearman": 0.7702075411611264
+    },
+    {
+      "tasks": 16,
+      "pairs_per_task": 4,
+      "runs": 128,
+      "rho": 1.0,
+      "power": 1.0,
+      "median_spearman": 0.8567093226154923
+    },
+    {
+      "tasks": 16,
+      "pairs_per_task": 8,
+      "runs": 256,
+      "rho": 0.5,
+      "power": 0.535,
+      "median_spearman": 0.4488779163502048
+    },
+    {
+      "tasks": 16,
+      "pairs_per_task": 8,
+      "runs": 256,
+      "rho": 0.7,
+      "power": 0.902,
+      "median_spearman": 0.6524168587134123
+    },
+    {
+      "tasks": 16,
+      "pairs_per_task": 8,
+      "runs": 256,
+      "rho": 0.9,
+      "power": 0.997,
+      "median_spearman": 0.8201158035719165
+    },
+    {
+      "tasks": 16,
+      "pairs_per_task": 8,
+      "runs": 256,
+      "rho": 1.0,
+      "power": 1.0,
+      "median_spearman": 0.9187716214348879
+    },
+    {
+      "tasks": 16,
+      "pairs_per_task": 16,
+      "runs": 512,
+      "rho": 0.5,
+      "power": 0.596,
+      "median_spearman": 0.480296356665127
+    },
+    {
+      "tasks": 16,
+      "pairs_per_task": 16,
+      "runs": 512,
+      "rho": 0.7,
+      "power": 0.922,
+      "median_spearman": 0.6642146940078111
+    },
+    {
+      "tasks": 16,
+      "pairs_per_task": 16,
+      "runs": 512,
+      "rho": 0.9,
+      "power": 0.999,
+      "median_spearman": 0.8571437867177231
+    },
+    {
+      "tasks": 16,
+      "pairs_per_task": 16,
+      "runs": 512,
+      "rho": 1.0,
+      "power": 1.0,
+      "median_spearman": 0.9529070401307982
+    }
+  ]
+}
