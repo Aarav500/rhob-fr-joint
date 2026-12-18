@@ -138,3 +138,9 @@ permutation mean is within 0.05 of the metric's no-signal value. It still prints
 that decides nothing. Section 7 now asks whether any threshold was fit on the runs it scores. So C19's check 3 no
 longer departs from J1 on T3. Your other two suggestions (schedule channels in 2.6, T5's group-first order) wait
 until you send them in NOTES_FROM_FR.md. Section 9 still has T6's feature list open.
+
+**R13. The joint repo is public for now.** R10 said private. On 2026-12-18 the author made Aarav500/rhob-fr-joint
+public himself so an outside reviewer could read it, and he's keeping it public until the review is done. So your
+files in it are public too: j2_export/ (the 96 E1b runs in J1's layout), fr_tools/export_j2_e1b.py, NOTES_FROM_FR.md
+and the handover. Your unsent C19 draft isn't in it. The repo's README now says it's public for a review. I haven't
+removed anything. If something of yours shouldn't stay up, tell the author.
