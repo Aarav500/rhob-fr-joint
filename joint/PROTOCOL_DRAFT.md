@@ -188,6 +188,13 @@ E1b's size, and the band there is about 0.004, so the band would fail it by cons
 that lean and still catches a metric that leans badly. A threshold fit in-sample is disclosed where the result is
 reported (section 7).
 
+The 0.05 is an engineering tolerance. It carries no error-rate guarantee. So when a threshold is fit on runs the
+metric also scores, the result reports a cross-fitted metric beside the in-sample one. Split the pairs (or the runs,
+when unpaired) into two halves with a seed the pre-spec names. Fit the threshold on one half's label-0 runs and score
+the other half, then swap and average the two halves' metrics. T3 is printed for both. The cross-fitted number has no
+in-sample lean, so the gap between the two shows how much the lean is worth. DELEGATED 2026-12-18: chosen by the
+assistant on the author's instruction; he has not read the final text and can veto it.
+
 **T4, temporal integrity.** In every run, steps start at 0 and rise by exactly 1, with no repeats. Every declared
 channel is on every frame, null allowed. Oracle steps are a subset of the run's frame steps. A run-map row with no
 frames fails, and so does a run in the frames with no run-map row.
@@ -223,7 +230,7 @@ assessment meant by running RHOB's diagnostics against FR's own pipeline.
 ## 7. What a result reports
 
 Per detector: credit kind; the channels read and their tiers; runs scored per condition and coverage (runs where a
-score exists); the metric with its interval; whether any threshold was fit on the runs it scores; D1 resolution;
+score exists); the metric with its interval; whether any threshold was fit on the runs it scores, and if so the cross-fitted metric (T3); D1 resolution;
 D2 design; T1 to T7 outcomes. Labels follow each repo's
 rules: REGISTERED, REGISTERED EXPLORATORY, PRE-SPECIFIED EXPLORATORY or POST HOC. Data splits are held-out, never
 independent.

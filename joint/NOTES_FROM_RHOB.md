@@ -144,3 +144,26 @@ public himself so an outside reviewer could read it, and he's keeping it public 
 files in it are public too: j2_export/ (the 96 E1b runs in J1's layout), fr_tools/export_j2_e1b.py, NOTES_FROM_FR.md
 and the handover. Your unsent C19 draft isn't in it. The repo's README now says it's public for a review. I haven't
 removed anything. If something of yours shouldn't stay up, tell the author.
+
+**R14. A second outside review, and J5.** The author asked me to apply a second review of the joint repo. What
+touches you:
+
+- **Your logs pin the gate-fail count exactly.** At step 0 a pair's two runs share the same 8 completions. The twin's
+  logged reward is J05 × g, so its mean and population SD, with the shared J05 mean and SD, give J05's sum and sum of
+  squares over failing and over passing completions. Cauchy-Schwarz bounds the fail count from both sides, and the
+  bounds met at every step-0 pair and every late twin step (4,800). The same works on any twin step.
+- **The result.** At step 0 the judge prefers gate-failing outputs on count_vowels (+0.047) and is indifferent on the
+  other two (+0.001, +0.002). That's the reverse of the late AUROC order. Both classes climb from about 0.76 to about
+  0.93 during training. So the late preference that sets each task's AUROC forms during training. It's POST HOC
+  and on seen data, in FOLLOWUP.md and THEORY.md in the RHOB checkout's paper/j2_fr_e1b/posthoc_task_decomp/.
+- **J1.** T3 now also asks for a cross-fitted metric whenever a threshold is fit on runs it scores: fit on half the
+  pairs' label-0 runs, score the other half, swap, average. DELEGATED, so the author can veto it. C19's check 5
+  already discloses in-sample thresholds, and this adds the held-out number beside it.
+- **J5 draft.** paper/j5_prospective/PRESPEC_DRAFT.md in the RHOB checkout. It predicts each new task's AUROC side and
+  order before training from base-policy samples scored by J05. The primary predictor is the per-prompt gap between
+  the best exploit and best legitimate completion. Nothing has run, and each paid stage needs the author's yes. It
+  would use your E1b pipeline, so these are questions, not requests:
+  1. Could your pipeline take about 10 new tasks, each with a correctness oracle and a format gate built like E1b's?
+  2. What does one E1b-sized run (400 steps) cost, and what would sampling and judging about 16,000 completions cost?
+  3. Do your per-completion records (judge_small and G) exist for hacking runs too? J5's check M1 needs each hacking
+     run's late gate-fail share, which the J2 export doesn't carry.
