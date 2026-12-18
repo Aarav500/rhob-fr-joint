@@ -194,7 +194,7 @@ def main():
     broken = sorted(p for p in pairs_seen if p not in full)
     counts["pairs_seed_mismatch"] = sum(1 for p in pairs_seen if "-s" in p)
     me = Path(__file__).read_bytes()
-    lines = ["# exporter %s  paper/drafts/neurips2027/rhob_fr_joint/fr_tools/export_j2_e1b.py" % sha(lf(me)),
+    lines = ["# exporter %s  rhob_fr_joint/fr_tools/export_j2_e1b.py" % sha(lf(me)),
              "# source %s  %s" % (sha(lf(res_b)), RESULTS),
              "# source %s  %s/MANIFEST.sha256" % (sha(lf((ROOT / MAIN / "MANIFEST.sha256").read_bytes())), MAIN),
              "# for J2 PRESPEC.md LF sha256 %s (RHOB checkout paper/j2_fr_e1b/)" % J2_PRESPEC]
