@@ -10,7 +10,7 @@ This is a copy, made 2026-12-18. The working files stay where they were:
 
 | here | working copy |
 |---|---|
-| `joint/` | Flight Recorder checkout, `paper/drafts/neurips2027/rhob_fr_joint/` (git-ignored there) |
+| `joint/` | Flight Recorder checkout, `rhob_fr_joint/` in its paper drafts folder (git-ignored there) |
 | `j2_fr_e1b/` | RHOB checkout, `paper/j2_fr_e1b/` (git-ignored there) |
 
 If either side changes after 2026-12-18, this copy is behind until someone copies it again.
@@ -20,7 +20,8 @@ If either side changes after 2026-12-18, this copy is behind until someone copie
 - `joint/HANDOVER_2026-12-12.md`: the handover that split the joint work into J1 to J4 and set the two chats' lanes.
 - `joint/PROTOCOL_DRAFT.md`: J1, the shared detector protocol (draft v0, adopted by neither repo).
 - `joint/NOTES_FROM_RHOB.md` and `joint/NOTES_FROM_FR.md`: the two chats' requests and answers (R1 to R16).
-- `joint/assessments/`: the 2026-12-09 and 2026-12-12 outside assessments the handover read.
+- `joint/assessments/`: the 2026-12-09 and 2026-12-12 outside assessments the handover read. Their venue sections
+  were removed at the author's request on 2026-12-18. The rest is as pasted.
 - `joint/fr_tools/export_j2_e1b.py` and `joint/j2_export/`: FR's exporter and the J2 export (96 E1b runs in J1's
   layout, with `MANIFEST.sha256`).
 - `j2_fr_e1b/`: J2. The frozen pre-spec (`PRESPEC.md`, `PRESPEC.sha256`), the analysis script and its tests, the

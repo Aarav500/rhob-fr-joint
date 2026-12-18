@@ -652,14 +652,7 @@ You fixed the benchmark after inspecting results.	Preserve the historical ledger
 Equivalence of selected scores does not prove observational equivalence.	Narrow the claim and distinguish the certification levels.
 The diagnostic utility is unclear.	Demonstrate incremental value over standard validation procedures.
 8.3 Venue assessment
-Venue	Current fit	What would strengthen it
-TMLR	Strong potential fit	Complete external validation and survey remediation
-ICLR	Reasonable target	Broader relevance to learned systems and empirical evaluation
-NeurIPS evaluation/datasets track, if offered	Natural potential fit	Strong external benchmark methodology and artifact
-NeurIPS main conference	More demanding	General methodological contribution and substantial independent evidence
-ICML	More demanding	Stronger statistical or learning-theoretic contribution
-AISTATS	Potential theoretical follow-up	Formal identifiability or statistical falsifiability results
-ML evaluation and AI safety workshops	Suitable preliminary route	Focused, clearly bounded empirical findings
+[Venue assessment removed at the author's request, 2026-12-18.]
 Current verdict: RHOB has enough substance to justify developing a serious submission, but I would not yet describe it as main-conference-ready.
 
 The primary uncertainty is scientific generalization, not how sophisticated the repository looks.

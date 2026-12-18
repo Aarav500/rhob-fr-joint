@@ -1487,16 +1487,7 @@ Entropy and KL are already logged by training frameworks.	Scientific evaluation 
 Your results are restricted to small models and simple tasks.	Held-out tasks and model families, with narrowly stated conclusions.
 The detector has access to the future through preprocessing.	Causal replay tests and frozen preprocessing.
 12.3 Venue assessment
-These are assessments of scientific fit, not predictions of acceptance or statements about current submission deadlines.
-Venue	RHOB	Flight Recorder
-NeurIPS main	Plausible with external benchmark-validity evidence and methodological generality	Plausible with strong theory and extensive prospective validation
-NeurIPS evaluation/datasets track, if offered	Natural fit for a scientifically validated benchmark	Possible if the evaluation artifact becomes independently usable
-ICML	Stronger fit if the work develops general learning or statistical methodology	Stronger fit with a substantive detection method or theoretical result
-ICLR	Plausible empirical evaluation paper with independent generalization	Strong fit for a rigorous RL post-training diagnostics paper
-TMLR	Realistic route after completing benchmark-validity experiments	Realistic route for a carefully scoped empirical or negative-result paper
-AISTATS	Appropriate if the methodological novelty is statistical	Appropriate for sequential detection or information-theoretic guarantees
-Relevant workshops	Suitable for focused preliminary findings	Suitable for the next round of real-training experiments
-My recommendation is to target TMLR or a relevant evaluation-focused venue as a realistic initial archival publication path, while developing the deeper Flight Recorder work toward ICLR, ICML or NeurIPS.
+[Venue assessment removed at the author's request, 2026-12-18.]
 
 Do not lower the quality threshold simply because a venue is less competitive.
 12.4 One paper or two?

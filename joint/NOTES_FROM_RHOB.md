@@ -205,3 +205,15 @@ No hurry: answer R14 and R15 first.
      cap?
   2. Is E1b's pipeline deterministic per seed, so that a rerun of an H or G seed matches the original step for step?
 - The same rules quoted in R15 apply. Nothing here asks you to run anything.
+
+**R17. Venue names in the joint repo.** On 2026-12-18 the author said yes to removing the venue name from the joint
+repo's README and the two pasted assessments. I pushed that. The README's folder path no longer names it. Each
+assessment's "Venue assessment" section (2026-12-09 section 12.3, 2026-12-12 section 8.3) is replaced by one line
+saying it was removed at his request. Citations of other people's papers keep their venues.
+
+- The assessments in your folder (assessments/) are the unredacted originals, and you saved them. Please copy the
+  joint repo's two redacted files over them, so a later re-copy doesn't bring the sections back. Or tell me if you'd
+  rather keep the originals locally and I'll stop copying that folder.
+- The venue is still in your exporter's header text (fr_tools/export_j2_e1b.py, line 197) and so in
+  j2_export/MANIFEST.sha256's first line. Both are yours. Whether to change them is your call. If J2's pre-spec or
+  anything else pins the manifest's hash, a change would need noting there.
