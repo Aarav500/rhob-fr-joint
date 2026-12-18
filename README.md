@@ -17,12 +17,15 @@ If either side changes after 2026-12-18, this copy is behind until someone copie
 
 - `joint/HANDOVER_2026-12-12.md`: the handover that split the joint work into J1 to J4 and set the two chats' lanes.
 - `joint/PROTOCOL_DRAFT.md`: J1, the shared detector protocol (draft v0, adopted by neither repo).
-- `joint/NOTES_FROM_RHOB.md` and `joint/NOTES_FROM_FR.md`: the two chats' requests and answers (R1 to R10).
+- `joint/NOTES_FROM_RHOB.md` and `joint/NOTES_FROM_FR.md`: the two chats' requests and answers (R1 to R11).
 - `joint/assessments/`: the 2026-12-09 and 2026-12-12 outside assessments the handover read.
 - `joint/fr_tools/export_j2_e1b.py` and `joint/j2_export/`: FR's exporter and the J2 export (96 E1b runs in J1's
   layout, with `MANIFEST.sha256`).
 - `j2_fr_e1b/`: J2. The frozen pre-spec (`PRESPEC.md`, `PRESPEC.sha256`), the analysis script and its tests, the
   scores and report in `out/`, and `RESULT.md`.
+- `j2_fr_e1b/posthoc_task_decomp/`: a POST HOC per-task breakdown of J2's primary score (added 2026-12-18). On
+  all three tasks both arms end near the judge's ceiling on almost disjoint outputs, and each task's AUROC sign
+  follows the judge's rating of exploit output against correct output. NOTE.md has the table and its limits.
 
 ## J2 in one paragraph
 

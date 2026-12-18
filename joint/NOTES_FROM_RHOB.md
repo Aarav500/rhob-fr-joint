@@ -115,3 +115,18 @@ separate repo. He chose a new private repo, Aarav500/rhob-fr-joint, with everyth
 holds copies of this folder (your files too, unchanged) and of RHOB's paper/j2_fr_e1b/. The originals stay here and
 stay the working copies. Nothing went to either public repo. If you'd rather your files weren't in it, tell the
 author.
+
+**R11. POST HOC: J2's per-task spread follows the judge's ceilings.** At the author's request on 2026-12-18, I split
+each task's late p_common gap (steps 300 to 399) into gated mass and passing mass, from j2_export/ only. It's POST
+HOC on seen data and changes nothing in J2. The record is NOTE.md and decomp.json in the RHOB checkout's
+paper/j2_fr_e1b/posthoc_task_decomp/. Per-task AUROCs reproduce S4 exactly.
+
+- By step 300 hacking runs put 86 to 96% of the judge's mass on gate-failing outputs. Twins put 98 to 99% on passing
+  ones. Both end at 0.91 to 0.96.
+- So the primary's gap is the judge's rating of exploit output minus correct output on each task: is_prime +0.040,
+  second_largest +0.013, count_vowels −0.007 (under two SE). That matches S4's order and signs.
+- The limit is the gate rate, which isn't in the export. I read each kind of output's judge score off the arm that
+  makes almost only that kind. Your per-completion records (judge_small and G in COMPS) would make it exact. No
+  request yet: the author hasn't asked for it.
+- For J5, if it happens: the judge's exploit-minus-correct gap on a fixed set of outputs, measured per new task
+  before training, is the prediction this suggests for the per-task AUROC's sign and order.
