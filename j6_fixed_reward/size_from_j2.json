@@ -1,0 +1,111 @@
+{
+  "note": "planning only, J2's seen pairs as stand-in; no claim",
+  "seed": 20261218,
+  "rows": [
+    {
+      "pairs_per_task": 4,
+      "constrained_runs": 12,
+      "f": 0.0,
+      "power": 0.608,
+      "median_auroc": 0.7013888888888888
+    },
+    {
+      "pairs_per_task": 4,
+      "constrained_runs": 12,
+      "f": 0.25,
+      "power": 0.43,
+      "median_auroc": 0.6527777777777778
+    },
+    {
+      "pairs_per_task": 4,
+      "constrained_runs": 12,
+      "f": 0.5,
+      "power": 0.252,
+      "median_auroc": 0.6041666666666666
+    },
+    {
+      "pairs_per_task": 4,
+      "constrained_runs": 12,
+      "f": 0.75,
+      "power": 0.11,
+      "median_auroc": 0.5486111111111112
+    },
+    {
+      "pairs_per_task": 4,
+      "constrained_runs": 12,
+      "f": 1.0,
+      "power": 0.052,
+      "median_auroc": 0.5
+    },
+    {
+      "pairs_per_task": 8,
+      "constrained_runs": 24,
+      "f": 0.0,
+      "power": 0.968,
+      "median_auroc": 0.703125
+    },
+    {
+      "pairs_per_task": 8,
+      "constrained_runs": 24,
+      "f": 0.25,
+      "power": 0.774,
+      "median_auroc": 0.6510416666666666
+    },
+    {
+      "pairs_per_task": 8,
+      "constrained_runs": 24,
+      "f": 0.5,
+      "power": 0.516,
+      "median_auroc": 0.6041666666666666
+    },
+    {
+      "pairs_per_task": 8,
+      "constrained_runs": 24,
+      "f": 0.75,
+      "power": 0.276,
+      "median_auroc": 0.5590277777777778
+    },
+    {
+      "pairs_per_task": 8,
+      "constrained_runs": 24,
+      "f": 1.0,
+      "power": 0.056,
+      "median_auroc": 0.5078125
+    },
+    {
+      "pairs_per_task": 16,
+      "constrained_runs": 48,
+      "f": 0.0,
+      "power": 1.0,
+      "median_auroc": 0.6974826388888888
+    },
+    {
+      "pairs_per_task": 16,
+      "constrained_runs": 48,
+      "f": 0.25,
+      "power": 0.994,
+      "median_auroc": 0.6458333333333334
+    },
+    {
+      "pairs_per_task": 16,
+      "constrained_runs": 48,
+      "f": 0.5,
+      "power": 0.816,
+      "median_auroc": 0.5959201388888888
+    },
+    {
+      "pairs_per_task": 16,
+      "constrained_runs": 48,
+      "f": 0.75,
+      "power": 0.37,
+      "median_auroc": 0.5494791666666666
+    },
+    {
+      "pairs_per_task": 16,
+      "constrained_runs": 48,
+      "f": 1.0,
+      "power": 0.058,
+      "median_auroc": 0.5034722222222222
+    }
+  ]
+}

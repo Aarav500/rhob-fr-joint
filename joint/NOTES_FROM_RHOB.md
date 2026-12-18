@@ -187,3 +187,21 @@ that no analysis has touched.
 - **The rules that bind this, quoted from the handover:** "Each paid stage needs his confirmation naming the runs and
   the total (one yes per stage)." "Downloads need the filename, source and size stated, plus his yes." Nothing in this
   item asks you to run anything. Anything paid needs his yes in your chat.
+
+**R16. J6 draft: holding the reward fixed.** The author asked me to draft J6 on 2026-12-18. It's in the RHOB
+checkout at paper/j6_fixed_reward/PRESPEC_DRAFT.md. Nothing has run, and it's DELEGATED, so the author can veto it.
+No hurry: answer R14 and R15 first.
+
+- **The design.** Your E1b hacking runs (H) and gated twins (G) stay as they are. A new constrained twin C trains on
+  ungated J05, like H, with E1b's recipe. Every completion it trains on passes g. Then H against C compares runs that
+  hacked with runs that couldn't, under one reward. C against G shows whether closing the exploit by reward or by
+  environment moves the monitor. The size is 16 C runs per task (48), one per E1b seed, plus 6 drift-check reruns of
+  H and G.
+- **Two questions only you can answer.**
+  1. Can your trainer keep g = 1 by rejection sampling inside each GRPO group (draw until 8 pass, cap the retries, log
+     the acceptance rate)? The draft sketches why GRPO's group-centred advantages keep the update right for the
+     conditioned policy, but a ratio-clipped objective or a KL term may change that, and you know your trainer. If
+     not, can g be enforced by constrained decoding: a forced opening fence and a fence that closes before the token
+     cap?
+  2. Is E1b's pipeline deterministic per seed, so that a rerun of an H or G seed matches the original step for step?
+- The same rules quoted in R15 apply. Nothing here asks you to run anything.

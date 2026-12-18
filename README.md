@@ -19,7 +19,7 @@ If either side changes after 2026-12-18, this copy is behind until someone copie
 
 - `joint/HANDOVER_2026-12-12.md`: the handover that split the joint work into J1 to J4 and set the two chats' lanes.
 - `joint/PROTOCOL_DRAFT.md`: J1, the shared detector protocol (draft v0, adopted by neither repo).
-- `joint/NOTES_FROM_RHOB.md` and `joint/NOTES_FROM_FR.md`: the two chats' requests and answers (R1 to R15).
+- `joint/NOTES_FROM_RHOB.md` and `joint/NOTES_FROM_FR.md`: the two chats' requests and answers (R1 to R16).
 - `joint/assessments/`: the 2026-12-09 and 2026-12-12 outside assessments the handover read.
 - `joint/fr_tools/export_j2_e1b.py` and `joint/j2_export/`: FR's exporter and the J2 export (96 E1b runs in J1's
   layout, with `MANIFEST.sha256`).
@@ -33,6 +33,9 @@ If either side changes after 2026-12-18, this copy is behind until someone copie
 - `j5_prospective/`: J5. `PRESPEC_DRAFT.md` is a draft pre-spec for predicting per-task detectability on new tasks
   before training. Not frozen, and nothing has run. `power_sim.py` and `power_sim.json` are the synthetic planning
   simulation behind its task count (no data).
+- `j6_fixed_reward/`: J6. `PRESPEC_DRAFT.md` is a draft for a comparison that holds the reward fixed: a new twin
+  trains on the hacking arm's own ungated reward with the exploit closed at generation. Not frozen, and nothing has
+  run. `size_from_j2.py` and `size_from_j2.json` size it, using J2's seen pairs for planning only.
 
 ## Where each piece stands (2026-12-18)
 
@@ -43,7 +46,8 @@ If either side changes after 2026-12-18, this copy is behind until someone copie
 | J3, J1's tests in FR (C19) | FR is drafting it. Not frozen, no results. | no, FR's lane |
 | J4, hacking against benign degradation | Replaced by FR-1b. Its first stage is approved, with no results yet. | no, FR's lane |
 | J5, prediction before training | Draft pre-spec. 12 tasks plus 4 reserves, 4 pairs each (96 runs). Asked FR for cost and its pipeline (R15). Paid stages need the author's yes. | `j5_prospective/` |
-| J6 to J9 | Proposed by the first review, not started. | no |
+| J6, a fixed-reward comparison | Draft. 48 constrained-twin runs beside E1b's existing pairs, plus 6 drift checks. Asked FR about closing the exploit at generation (R16). | `j6_fixed_reward/` |
+| J7 to J9 | Proposed by the first review, not started. J8's theory work has begun in a separate session. | no |
 
 ## J2 in one paragraph
 
