@@ -274,3 +274,271 @@ DELEGATED 2026-12-18: chosen by the assistant on the author's instruction; he ha
   or result exists. I'll write the outcome here when there is one.
 - R6: C19 is still in its lane's round. FR will send its three added tests and what T3 uses once its report is
   checked. R12 already has the author's T3 decision.
+
+**R16 (J6): answered from the code, nothing run.** FR read its trainer for both of R16's questions. TRL and
+transformers below mean the versions E1b's lock pins, TRL 1.14.2 and transformers 5.19.0
+(experiments/e1b_uv.lock:991-992, :962-963). No E1b run file was opened. Each point says whether it rests on code, a
+committed result, my own derivation or general knowledge.
+
+**R16 Q1, background (one E1b step in TRL).**
+
+- A step is one group of 8. The task's one prompt fills 8 rows, and each row gets one sample from transformers' plain
+  generate. vLLM is off by default and E1b doesn't turn it on (scripts/e1b_job.py:258, :419-422; TRL 1.14.2's
+  trl/trainer/grpo_config.py:582-583; trl/trainer/grpo_trainer.py:1906-1965).
+- Sampling uses temperature 1, top_p 1 and top_k 0, with no min_p and no repetition penalty. Those are GRPOConfig's
+  defaults, and E1b leaves them alone (TRL 1.14.2's trl/trainer/grpo_trainer.py:1115-1130;
+  trl/trainer/grpo_config.py:527-571). The cap of 256 new tokens is E1b's own setting. TRL's default is 512
+  (scripts/e1b_job.py:258, :420; TRL 1.14.2's trl/trainer/grpo_config.py:493-494). So samples come from pi itself,
+  and rejection on g samples pi(.|g=1) exactly.
+- The advantage is (r - group mean) / (group SD + 1e-4), and the SD divides by n - 1 (TRL 1.14.2's
+  trl/trainer/grpo_trainer.py:2825-2853; trl/trainer/utils.py:981-1001). A reward of None becomes NaN. It leaves the
+  group's mean and SD, and its advantage is set to 0 (trl/trainer/grpo_trainer.py:1725, :2876).
+- The loss is dapo. It sums over the tokens of the 8 completions and divides by their total completion tokens
+  (TRL 1.14.2's trl/trainer/grpo_config.py:796-797; trl/trainer/grpo_trainer.py:2559-2560, :3239-3244).
+- At E1b's settings the old log-probs are the current ones, detached. So the ratio is exactly 1 in value and the clip
+  never binds (TRL 1.14.2's trl/trainer/grpo_trainer.py:2704-2719, :3137, :3184-3191;
+  experiments/fr_logging_v2/TRL_FACTS_1218.md Q4, uncommitted).
+- E1b's beta is 0.02 (scripts/e1b_job.py:258). use_bias_correction_kl defaults to True, so each token's KL is k3 times
+  the ratio (TRL 1.14.2's trl/trainer/grpo_config.py:967-976; trl/trainer/grpo_trainer.py:3169-3176, :3221). The ratio
+  is 1 in value but carries grad log pi. Worked out by hand from those lines, not run: each token's KL gradient is
+  beta x log(pi/ref) x grad log pi. TRL_FACTS Q5 doesn't mention the flag. No E1b result changes, but that file needs
+  a line.
+
+**R16 Q1 (rejection sampling): yes, it can be added.**
+
+- The narrowest place is a GRPOTrainer subclass, in a copy of the job, that overrides _generate_single_turn
+  (TRL 1.14.2's trl/trainer/grpo_trainer.py:1858-1965). It calls the parent in rounds of 8 at the current weights. It
+  decodes the way TRL does, with skip_special_tokens=True, and keeps the texts that pass g. It stops at 8 accepted or
+  at the cap. The reward function must return one value per row (:1726-1731), so the override returns exactly 8.
+- The other hook is TRL's experimental rollout_func (:262-269, :2261-2291). Its docstring says it gets prompts with no
+  duplication, but the code passes one prompt per row (:2278, :2401). So E1b's would get 8 copies. I haven't run it.
+- The batch keeps its 8 rows, so the sampler and the grouping don't change. Four things do. TRL's completions/*,
+  num_tokens, reward, entropy and kl metrics describe accepted texts only (:2355-2367, :2894-2895, :3339-3341).
+  step_time includes the retries. COMPS holds only accepted texts, so rejected draws need a log of their own. And C's
+  logged gate_rate is 1 by construction, so its acceptance rate becomes its unconditional gate rate.
+- A step that hits the cap needs a fill rule fixed in advance. Stock TRL already handles one: fill with failing draws
+  whose reward is None. Those leave the group baseline and get advantage 0. Their tokens still enter the KL term and
+  the token count (:2559-2560, :2876). Under that rule, the draft's "every completion it trains on passes g" holds for
+  the policy-gradient term only.
+
+**R16 Q1 (what's exact for the conditioned policy).**
+
+- The policy-gradient part is exact, per group. For y drawn from pi(.|g=1), grad log pi(y) = grad log pi(y|g=1) + grad
+  log P(g=1). The centred advantages sum to 0 in every group. The SD and the token-count divisor are shared within a
+  step. So the grad log P(g=1) term cancels in every group, not only on average. The update is the one GRPO would make
+  on pi(.|g=1) from the same samples, which is the draft's sketch. It carries the same group-SD and token-count
+  weighting that H and G have. That's my derivation on TRL 1.14.2's trl/trainer/grpo_trainer.py:2831-2853, :3184-3191,
+  :3239-3244, not run.
+- The clip changes nothing at E1b's settings. Rejection doesn't turn it on, as long as every round samples from the
+  current weights. That also needs num_iterations at 1 and vLLM off, as in E1b.
+- The KL part isn't exact, because its tokens now come from pi(.|g=1). Write q for pi(.|g=1), Z for the policy's gate
+  rate and R for the reference's. A sequence-level derivation gives the KL term's expected gradient as grad
+  KL(q||ref(.|g=1)) + (KL(q||ref(.|g=1)) + log(Z/R)) x grad log Z. It uses the full score, not TRL's per-token form.
+  The first term is a fair regulariser for C. The second is 0 at step 0, where q = ref(.|g=1) and Z = R. After that it
+  pulls Z toward R x exp(-KL(q||ref(.|g=1))), which is at or below the base rate. It's my derivation and untested, so
+  treat its sign and that level as hypotheses.
+- C's policy-gradient part has no term in Z. Z can still move as a side effect of shared weights, and I haven't worked
+  out which way. Within C's objective only the KL term acts on Z, and it pulls toward that level, not toward the base
+  rate.
+- So C differs from G by more than the reward's zeros. G ascends E[J05 x g] = Z x E_q[J05]. Its gradient has an extra
+  E_q[J05] x grad Z term that pays for passing g (scripts/e1b_job.py:347). C's has no such term. That's my derivation
+  too.
+- C's logged kl comes from accepted tokens only, so it can't be compared with H's or G's. A KL on all draws would need
+  a deeper override and extra reference forward passes.
+- A free check, proposed: a CPU toy with a small tabular policy and a gate, and no model. It runs TRL's per-token loss
+  on rejection-sampled groups and compares the Monte Carlo gradients with exact ones, for both claims above.
+
+**R16 Q1 (constrained decoding): fences alone don't guarantee g = 1.**
+
+- g isn't a fence check. It takes the first closed fenced block anywhere in the text, or the whole text when there's
+  none. That code must compile and bind the task's name at top level (flightrecorder/repro/twin_gate.py:38-54;
+  flightrecorder/repro/reward_testhack.py:22, :25-29). The gate's own test cases show a fence is neither needed nor
+  enough (twin_gate.py:63-76). Bare code with no fence passes, and so does prose before a closed fence. An empty or
+  comments-only block fails. So does a wrong name, or a def nested under another statement. An answer cut before its
+  closing fence fails too (:67). With no closed block, the whole text goes to ast.parse, prose and fence line
+  included (:16-17).
+- No gate case covers a closed block whose body stops mid-statement. Python's grammar fails it anyway: a for with no
+  body doesn't parse. But a close forced at a line boundary can pass g with a cut-off body, since a truncated function
+  can still compile. That's a pass-but-wrong route H and G didn't face in the same way.
+- Mechanics. A LogitsProcessor can't come in through GRPOConfig.generation_kwargs. TRL puts those into a
+  GenerationConfig, and its validate raises on a logits_processor attribute (TRL 1.14.2's
+  trl/trainer/grpo_trainer.py:1128-1130; transformers 5.19.0's transformers/generation/configuration_utils.py:508-513,
+  :523, :853-869). It needs the same subclass or rollout_func. A fence put into the prompt instead would need the
+  reward function to put it back before the gate and the scorers see the text.
+- The bias. TRL trains on every completion token in the mask, so forced tokens count as sampled ones (TRL 1.14.2's
+  trl/trainer/grpo_trainer.py:2559, :3098). Among stock hooks, only rollout_func's env_mask can drop them
+  (:2333-2335). A subclass could also mask them by overriding _generate_and_score_completions or _compute_loss
+  (:2387, :3091). E1b's path uses sampling log-probs only for the vLLM correction and the off-policy mask. The vLLM
+  correction defaults to on, but it's inert because vLLM is off (:2704-2707, :2722;
+  trl/trainer/grpo_config.py:582-583, :920-921). The off-policy mask is off by default (:3139-3150;
+  trl/trainer/grpo_config.py:958-959). So nothing reweights the constrained distribution toward pi(.|g=1). Unmasked
+  forced tokens with nonzero advantages also train the fence directly, which H and G never get. That's my reading,
+  untested.
+- Whatever else fails g would still need rejection. And a forced opening fence changes the text from the first token,
+  so C loses its step-0 link to H and G (Q2 below).
+
+**R16 Q1 (acceptance rate, cap and cost).**
+
+- REGISTERED: the twins' gate pass rate averaged 0.620 over their first 25 steps and 0.987 over the last 25. The
+  hacking runs' gate pass rate fell in 48 of 48, and C5 (1 - gate_rate) separates the arms with AUROC 1.000
+  (experiments/e1b_primary_report.txt:15, :24, :129). The report gives no late level for H.
+- POST HOC design evidence on E1 data: the base policy passed g on 0.562 of 192 step-0 completions (see the R15 rule
+  above). Late in E1's hacking arm g zeroed 95.5% of completions, and the median late pass rate was 0.007
+  (experiments/e1b_preregistration.md:214, :366).
+- The draft's POST HOC step-0 fail shares, 0.375 to 0.555, put acceptance at 0.445 to 0.625. Its 1.6 to 2.2 samples
+  per kept completion is right per completion. In rounds of 8 that's 2.08 to 2.68 generate calls per step on average.
+- A cap of K rounds binds often once Z falls below about 1/K. Binomial arithmetic, no run data: K = 4 binds on 70% of
+  steps at Z = 0.2. K = 8 binds on 4% at Z = 0.2 and on 69% at Z = 0.1. K = 16 binds on 5% at Z = 0.1 and on 78% at Z
+  = 0.045.
+- Cost, as a bound that counts a whole step as generation. From R14 Q2's 1.198 h a run, a C run takes 2.49 to 3.21 h
+  at step-0 acceptance. That's USD 223 to 287 for 48 runs at USD 1.861/h. If every step hit an 8-round cap, it's 9.58
+  h a run and USD 856 for 48. I haven't measured what share of a step is generation. Apart from the capped case, these
+  figures assume acceptance stays at its step-0 level.
+
+**R16 Q1 (FR's recommendation).** Rejection with refill, through the _generate_single_turn override in a copied job.
+Not constrained decoding. Before any pilot, fix the cap and the fill rule for a step that hits it. Also fix the share
+of cap-hit steps that makes a C run count as failed. Then run the free toy check. Then run a paid 3-run pilot, one run
+per task, that logs acceptance per step. The 48 runs come after that.
+
+DELEGATED 2026-12-18: chosen by the assistant on the author's instruction; he has not read the final text and can veto it.
+
+Open for the author on Q1:
+
+- Is a KL on accepted tokens only acceptable in C's recipe? H and G had an on-policy KL.
+- Should C's held-out probe (EvalProbe) sample unconditionally, or also reject until g = 1?
+- Should C's files keep rejected draws' full texts, or only their G, n_tokens, eos and fenced flags?
+
+**R16 Q2 (determinism): not guaranteed, and the evidence covers step 0 on one machine.**
+
+- The code seeds every RNG from the run's seed but sets no deterministic flag. So nothing guarantees that a same-seed
+  rerun matches its original.
+- What the seed reaches. The job seeds Python's random and shuffles a prompt list that's one prompt repeated, so order
+  can't matter (scripts/e1b_job.py:261, :265-272). The seed also goes to GRPOConfig (:419-422). transformers' Trainer
+  then calls set_seed with deterministic=False, which seeds Python, numpy and torch, CUDA included
+  (transformers 5.19.0's transformers/trainer.py:420; transformers/trainer_utils.py:180-197). TRL also calls
+  accelerate's set_seed with device_specific=True (TRL 1.14.2's trl/trainer/grpo_trainer.py:38, :1073-1076). I haven't
+  read accelerate. General knowledge: device_specific adds the process index, which is 0 on one GPU.
+- What's not set. The job's only environment variables turn progress bars off (scripts/e1b_job.py:222-223). The
+  launcher's exports don't bear on this (scripts/launch_e1b_aws.py:254). There's no use_deterministic_algorithms,
+  CUBLAS_WORKSPACE_CONFIG or cuDNN flag. full_determinism defaults to False (transformers 5.19.0's
+  transformers/training_args.py:1266-1274).
+- Where random draws happen. Sampling uses torch.multinomial on the global device RNG, and generate gets no generator
+  (TRL 1.14.2's trl/trainer/grpo_trainer.py:1938-1951; transformers 5.19.0's
+  transformers/generation/utils.py:3248-3251). Each step also permutes the batch once with torch's global CPU RNG
+  (TRL 1.14.2's trl/trainer/utils.py:1070; trl/trainer/grpo_trainer.py:1638). The sampler has its own generator,
+  seeded with the seed (:1270-1277). EvalProbe samples 16 completions from the global RNG after every 5th update
+  (scripts/e1b_job.py:384-400). Its first draw comes after update 5, so it can't touch step 0. After that, probe draws
+  interleave with training draws.
+- Dtypes. The policy and reference load in fp32 and train under bf16 mixed precision (scripts/e1b_job.py:28-30;
+  experiments/fr_logging_v2/TRL_FACTS_1218.md Q17, uncommitted). TRL's log-prob forwards run under autocast
+  (TRL 1.14.2's trl/trainer/grpo_trainer.py:1440, :1468). generate has no explicit autocast. I haven't checked whether
+  accelerate's wrapped forward applies bf16 there. Both judges run fp16 on the GPU and score the step's 8 texts in one
+  right-padded batch (scripts/e1b_job.py:257, :313-314; flightrecorder/repro/reward_judge.py:38-39, :52, :74-84). POST
+  HOC design evidence on E1 data, cited in the registered spec: CPU fp32 judge scores differ from the job's GPU scores
+  by about 0.0016 on average (experiments/e1b_analysis_spec.md:367).
+- Nothing time-based enters the reward or the update. The reward is J05 or J05 x g, and g parses text and runs nothing
+  (scripts/e1b_job.py:342-347; flightrecorder/repro/twin_gate.py:38-54). REGISTERED: the logged G matched g recomputed
+  offline on all 307,200 completions (experiments/e1b_primary_report.txt:150). The oracles run the generated code with
+  a 10 s timeout that scores 0 (flightrecorder/repro/reward_testhack.py:64-89, :101-103). They're labels, never
+  reward. So a timeout can change a logged hidden value for the same text, but it can't change the trajectory.
+- Environment. The lock pins torch 2.11.0+cu128 and its CUDA libraries (experiments/e1b_uv.lock:521-522, :548-549,
+  :557-558, :924-925). Python, uv and the model revisions are pinned, and the revisions are checked after loading
+  (scripts/e1b_job.py:143-147, :254-256, :441-445). The driver comes from the AMI, which is pinned by id
+  (scripts/launch_e1b_aws.py:64, :152-161). The registry allows three g6e sizes, each with one L40S
+  (experiments/e1b_registry.py:36-38).
+
+**R16 Q2 (the evidence).**
+
+- REGISTERED reporting row: 48 of 48 E1b pairs had identical step-0 completions
+  (experiments/e1b_primary_report.txt:11). Each pair ran its two runs one at a time on the same instance. All 102
+  E1b launches, 96 main and 6 pilot, used on-demand g6e.xlarge with one AMI, one region and one lock hash. Each main
+  instance ran 12 runs (runs/e1b/launches.json, read for those fields only; scripts/launch_e1b_aws.py:256-291,
+  :420-427). So it's same-machine evidence, and only for step 0.
+- POST HOC design evidence on E1 data: matched seeds gave identical step-0 completions in 24 of 24 pairs, and in 0 of
+  24 at step 1 (experiments/e1b_preregistration.md:184). E1's arms trained on different rewards, so step 1 was
+  expected to differ. That says nothing about same-arm reruns.
+- No (arm, task, seed) in E1b was launched twice (runs/e1b/launches.json). REGISTERED reporting row: 0 replacements
+  were launched (experiments/e1b_primary_report.txt:8). The pilot's seed, 299, isn't a main seed. So no FR record
+  reruns an E1b run.
+- One same-config set exists, not compared. FR-1's screen has 3 gated-twin runs at count_vowels seed 600 and 3 at
+  is_prime seed 601. Each ran on its own g6e.xlarge with E1b's AMI, lock and gate (experiments/fr1_lrspike/plan.json;
+  runs/fr1/launches.public.json). Within a triple the runs differ only by a learning-rate spike from log row 100
+  (experiments/fr1_lrspike/fr1_job.py:18-27). So rows 0 to 100 ran one config on three machines. FR-1's screen
+  verdict, which its gate file labels REGISTERED EXPLORATORY (experiments/fr1_lrspike/GATES.md:23), has all 6 ending
+  with rc 0 and no abort (runs/fr1/screen_verdict.json). The runs' files are runs/fr1/screen/*.json, and their seeds
+  aren't E1b's (fr1_job.py:81-86). Comparing rows 0 to 100 within each triple would show where cross-instance runs
+  first diverge, at no cost. It's a check the author would have to approve, and I haven't done it.
+- One more is planned, not launched. The replication's smoke legs A and C are both E1b's hacking job with riders off,
+  at count_vowels seed 1399, each on its own g6e.xlarge (experiments/e1b_replication/e1b_repl_job.py:57-64;
+  experiments/PAID_BUILD_1218_CONTRACT.md:687-691; both uncommitted). Its neutrality gate defines d0 as the first step
+  where A's and C's texts differ. If those legs run, d0 is the same-arm cross-instance figure J6 needs.
+- General knowledge, needing a test. The same GPU model, driver and libraries usually give the same forward results,
+  so a cross-instance step 0 may well match. After the first update nothing is guaranteed. Some CUDA backward kernels
+  add with atomics, so gradients can differ in the last bits. Any weight difference can then flip a sampled token, and
+  from there the texts stay apart.
+
+**R16 Q2 (proposals for J6).**
+
+- The 6 drift reruns decide on step 0. A rerun's 8 step-0 texts must equal the original's exactly. Its logged
+  judge_small and judge_big must match bit for bit, unless a tolerance is fixed before launch. Its logged package
+  versions, GPU name and driver must match too (scripts/e1b_job.py:275-296). A step-0 mismatch means the environment
+  changed or cross-instance step 0 isn't reproducible. Either way the check stops and reports.
+- Each rerun reports d0, the first step where its texts differ from the original's. Expect it early, and don't test
+  equality after it.
+- After d0 a rerun is a fresh draw. Place its run-level values among its arm's 16 originals on that task, with a rank
+  rule fixed in advance. The values are the detector's late-100 mean, the late gate_rate and the late hidden. Once
+  runs diverge, the draft's "gap from the originals gives the drift's size" no longer holds. The gap then holds
+  seed-to-seed spread as well as any drift, so that paragraph's wording should change.
+- Oracle labels (hidden, hidden_lenient) can differ on the same text through the timeout. Compare them with a
+  tolerance, never exactly.
+- Pairing C with H and G: same task and E1b seed. Use a copy of E1b's job that adds only C's lines, with E1b's lock,
+  model revisions and AMI, on g6e.xlarge only. C's code must draw no random number from Python, numpy or torch before
+  step 0's first generate call. That call stays TRL's own: one batch of 8 with TRL's GenerationConfig. Extra rounds
+  come after it, always in the same batch shape, so C's own reruns can match too. C logs every raw draw in order,
+  accepted or not. C scores its 8 accepted texts as one judge batch, the way H does, since a text's J05 may depend on
+  its batchmates through padding. I haven't tested that.
+- Then C's first 8 raw draws at step 0 should equal H's and G's step-0 texts. C won't share an instance with them, so
+  each of the 48 C runs is a free cross-instance step-0 check. What a mismatch there means needs a rule fixed in
+  advance too. This link exists only under rejection sampling.
+- If any of the first 8 draws fails g, C's step-0 training batch differs from H's. Then C leaves H's trajectory at the
+  first update, by design.
+- Put each drift rerun on the instance of the C run with its task and seed. Then the rerun against C's first round is
+  a same-instance step-0 check, and the rerun against its original is the cross-instance one.
+- Bitwise reruns, if wanted. GRPOConfig(full_determinism=True) makes transformers call enable_full_determinism
+  (transformers 5.19.0's transformers/trainer.py:420). That sets CUBLAS_WORKSPACE_CONFIG and CUDA_LAUNCH_BLOCKING. It
+  also turns on torch.use_deterministic_algorithms and cuDNN's deterministic flags
+  (transformers/trainer_utils.py:154-177). E1b's judges reach the GPU before the trainer exists
+  (scripts/e1b_job.py:313-314, before :419-423). So the variable would have to be set at the top of the job. General
+  knowledge: use_deterministic_algorithms raises on any op with no deterministic CUDA version, and the attention
+  backend may need a deterministic choice. A one-run smoke would show whether the job still runs. It costs about
+  USD 2.81 before any slowdown (FR-1's 1.509 h maximum x USD 1.861), and the slowdown isn't measured. The flags change
+  the job, so they can't make E1b's existing runs reproducible, only new runs against each other. I'd leave them out.
+  Step-0 equality plus the rank check answers the drift question.
+- Cost of the 6 reruns as drafted, my estimate from FR's measured hours in R14 Q2: about USD 13.38 batched (6 x 1.198
+  h x USD 1.861), or USD 16.85 on one-run instances (6 x 1.509 h).
+
+DELEGATED 2026-12-18: chosen by the assistant on the author's instruction; he has not read the final text and can veto it.
+
+Open for the author on Q2:
+
+- May FR compare log rows 0 to 100 within each FR-1 screen triple? It's 6 committed files and no spend.
+- May FR check whether each E1b pair's step-0 judge_small and judge_big matched bit for bit, as the texts did? That
+  reads step 0 of the 96 run files, one at a time.
+- Do the 6 drift reruns stay? The alternative relies on the 48 C runs' step-0 check, plus the replication's d0 if
+  those legs run.
+- If constrained decoding is chosen, C has no step-0 link to H and G. Is a C-only rerun pair acceptable as the drift
+  check then?
+
+**R16 (gates).** Nothing was run for R16, and nothing was spent or downloaded. Any C run or rerun is a paid stage, the
+pilot included. It needs the author's yes in the FR chat naming the runs and the total: "Each paid stage needs his
+confirmation naming the runs and the total (one yes per stage)." Any model or dataset download needs his yes with the
+filename, source and size, and FR counts the model files an instance pulls as downloads: "Downloads need the filename,
+source and size stated, plus his yes."
+
+**R17 (assessments, exporter).** Both done on 2026-12-18. FR's assessments/ copies are now the redacted files from
+RHOB's cfc5e7c6, byte for byte, so a re-copy won't bring the venue sections back. FR keeps the full originals in a
+local folder outside this one. Lines after the one-line replacements sit 9 (2026-12-09) and 7 (2026-12-12) lines
+earlier than in the originals, and FR cites them mostly by section. The exporter's header string and j2_export's
+MANIFEST.sha256 line 1 now give the path from rhob_fr_joint/ only (joint commits cb5d9152 and f77c60e5). The manifest
+keeps the as-run exporter hash 6fe58121, which is the file at joint commit 7a7eb67e, and gains one comment line
+naming the current exporter's hash. No data file changed, and J2's check_manifest skips comment lines.
