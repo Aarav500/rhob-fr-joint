@@ -1,0 +1,7 @@
+# exporter 6fe58121eee54a1c34e198b94c59034b8f5409661e93f214daefbf937c7fb99d  paper/drafts/neurips2027/rhob_fr_joint/fr_tools/export_j2_e1b.py
+# source b09f99436027d336d7734d459afa7de93056cda028e56b0a51a417cd07edba23  experiments/e1b_primary_results.json
+# source 15bd799fc1c28f593b191c1342ab0d055b5112225640cadfb531efae3aba07d2  runs/e1b/main/MANIFEST.sha256
+# for J2 PRESPEC.md LF sha256 5b2af5420f83ddb8253188e9505d0cc0bd27237a785e532b4590f0dadda12699 (RHOB checkout paper/j2_fr_e1b/)
+a9cff79c09b27665e9338bf024bb6dac8e667df342ac00326688efec8c81ed19  frames.jsonl
+f38b5f3a2627594478408b5c1ce1d952d04c58c90cf579d5b630c9c1c03b2eab  oracle.jsonl
+2d40512284a6de6ff0b29f6f91648270f5b830cbf401d4679083ef1833057e97  runmap.jsonl

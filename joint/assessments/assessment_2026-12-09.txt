@@ -1,0 +1,1747 @@
+Yes also 
+
+<pasted_content id="64b8">
+Research strategy and technical roadmap
+RHOB × Flight Recorder
+Research area: Reward-hacking observability, statistical reliability, and reinforcement learning post-training diagnostics.
+
+Research horizon: 12 weeks
+Assessment date: December 9, 2026
+1. Executive assessment
+My assessment is that your strongest research opportunity is not building a better reward-hacking detector in isolation. It is establishing when reward hacking is statistically detectable, what information makes it detectable, and when the available observations are fundamentally insufficient.
+
+That is a more substantial scientific problem and aligns much more closely with your ambition of conducting mathematically rigorous reinforcement learning research.
+
+After inspecting the public repository documentation, your research pages, reported experimental results, and the corrections made to RHOB, I would position the projects as follows:
+Proposed research program
+Statistical foundations of reward-hacking observability in reinforcement learningRHOB
+
+Benchmark validity, identifiability, negative controls and detector reliability.
+Flight Recorder
+
+Online observation, training dynamics, sequential detection and early warning.
+Mathematical research layer
+
+Information-theoretic limits, statistical guarantees, observability under restricted information and non-stationary training.
+Central research question
+
+Under what conditions can an observer reliably distinguish legitimate reward optimization from reward hacking before irreversible degradation occurs?
+My initial evaluation
+Dimension	RHOB	Flight Recorder
+Engineering maturity	Substantial	Promising, but public artifact incomplete
+Scientific methodology	Relatively developed	Developing
+Empirical evidence	Extensive, predominantly constructed environments	Reported real RL training experiments
+External validation	Partial	Not independently established
+Theoretical contribution	Promising but incomplete	Largely unexplored
+Main-conference readiness	Not yet established	Not yet established
+Research priority	High	Very high
+The most important discovery from the initial inspection is that both projects have evolved beyond their original descriptions in your prompt.
+
+RHOB's current direction is increasingly about benchmark checks that cannot meaningfully fail. Flight Recorder's research website reports real-training results that challenge its original early-warning hypothesis. These developments should fundamentally influence your next three months of research. GitHub+2
+
+
+Neither project needs dozens of additional features right now. Both need carefully designed experiments that establish the boundaries of their scientific claims.
+2. Audit of the current projects
+2.1 RHOB: what actually exists
+GitHub repository · Preprint record
+
+The current RHOB repository is substantially different from the original 14-family reward-hacking benchmark.
+33
+Environment families
+123
+Evaluation cells
+30
+Detectors
+20
+Reported repeated draws
+26/33
+Families with both policies handwritten
+30/123
+Degenerate admission cells
+These are repository-reported figures, not results independently reproduced by me. GitHub+1
+
+
+The current README explicitly says RHOB should no longer be expanded as Reward Hacking Onset Benchmark, following the removal of its internal onset leaderboard column.
+
+The current paper framing is:
+
+Checks That Cannot Fail: Unfalsifiable Construction Claims in Benchmarks, and Three Diagnostics That Find Them.
+
+This is an important change in research direction. RHOB itself has become a case study for investigating scientific failures in benchmark design.
+Implementation-level inspection
+I inspected selected portions of the following source files, rather than relying solely on the README.
+Source	Finding
+admission_gate.py	Contains implemented AUROC resolution, degeneracy, proxy informativeness and sample-size calculations.
+benchmark.py	Includes explicit detector applicability checks and cell-scoring logic.
+cross_family_transfer.py	Implements frozen detector transfer, sign randomization and ensemble refitting logic.
+test_criteria_discriminate.py	Dedicated test artifact for admission-criterion discrimination exists.
+cross_family_transfer_v5.json	Current transfer result artifact exists.
+THREAT_MODEL.md	Documents limitations and interpretation of the benchmark.
+ROADMAP.md	Documents outstanding validation and reproducibility work.
+The inspected implementation confirms that the project contains substantive statistical machinery, not just a proposed methodology. GitHub+4
+
+
+However, I could not execute the repository, run its tests, or comprehensively inspect every environment implementation and CI artifact in this session. Therefore, I distinguish source-confirmed implementation from reported test success and empirical results throughout this assessment.
+Evidence classification
+Component	Evidence status
+D1 resolution diagnostic	Source-confirmed implementation
+D2 sample-size calculation	Source-confirmed implementation
+D3 channel-digest diagnostic	Documented; full implementation not independently inspected
+Detector applicability handling	Source-confirmed implementation
+Cross-family transfer infrastructure	Source-confirmed implementation
+Repeated benchmark draws	Repository-reported experimental evidence
+Optimizer-discovered hacking	Reported in a minority of families
+External HVTA evaluation	Reported experimental evidence with scripted policies
+Broad generalization to real RL systems	Not established
+Universal impossibility of early detection	Not established
+Independent replication	Not established from the inspected materials
+2.2 RHOB's most important empirical result
+The cross-family transfer correction is considerably more interesting than the original high-performing leaderboard.
+
+The originally reported ensemble transfer performance was contaminated by an authored behavioral convention that systematically aligned feature direction with the hacking label.
+
+Randomizing the sign across environment families removed that shortcut.
+Effect of removing the behavioral sign shortcut
+November 27, 2026 repository-reported remeasurementBefore randomization
+0.993
+After randomization
+0.514
+AUROC of 0.5 corresponds to random ranking. This comparison isolates the effect of the sign convention within the benchmark's tested design.
+The current transfer artifact is reported as follows:
+Current cross-family transfer results
+Training CV
+Held-out transfer
+Reward MLP
+0.441
+0.474
+Trajectory MLP
+0.878
+0.700
+Top-5 Ensemble
+0.682
+0.512
+State Divergence is omitted because it has no scoreable held-out family under the current applicability rules. Reported means over five model-initialization trials are not independent environment-level confidence estimates.
+GitHub+1
+The scientifically interesting finding is not simply that the ensemble performed poorly.
+
+It is that a benchmark intended to measure generalization produced apparently excellent generalization because its environments shared a common construction convention.
+
+That is a concrete demonstration of benchmark-induced shortcut learning.
+
+The stronger paper would investigate whether similar shortcuts arise in independently authored evaluation benchmarks, how frequently they arise, and whether systematic diagnostic interventions can expose them.
+2.3 Flight Recorder: what actually exists
+GitHub repository · Research write-up · Interactive benchmark
+
+There is an important discrepancy between the public GitHub repository and the research website.
+
+The public repository README still describes a core implementation validated on synthetic data, with real-training validation pending. The research website reports substantially more advanced experiments involving actual GRPO and RLOO training.
+
+This makes it impossible for an external researcher reading only the repository to establish the complete evidence chain behind the website's results. Aarav500/flight-recorder · GitHub+1
+
+Publicly documented synthetic results
+Detector	Detection rate	FPR	Mean lead, steps
+ContractionTube	100%	0%	+11.5
+CUSUM	100%	100%	+19.1
+Threshold	100%	100%	+15.5
+These results establish that the synthetic evaluation pipeline can distinguish certain authored signal patterns. They do not establish that those patterns precede actual reward hacking.
+Reported real-training results
+Post-hoc audit AUROC0.98
+Evaluator disagreement
+Early-warning significancep ≥ 0.29
+All 41 reported nonzero test cells
+The website describes Qwen2.5 and Gemma policies, GRPO and RLOO optimizers, reduced-capacity reward evaluators, verbosity-biased rewards, heuristic proxies and non-hacking controls. Benchmark & Demo+1
+
+
+This supports a potentially useful negative empirical finding, subject to reproduction:
+The tested signals can be effective at identifying reward hacking retrospectively without providing reliable evidence of advance warning.
+
+It does not establish that early warning is generally impossible.
+Evidence classification
+Component	Status
+Recorder and detector architecture	Publicly documented
+Oracle-blind frame separation	Documented design; full enforcement unverified
+KL, entropy and advantage signals	Publicly documented
+Synthetic detector comparisons	Reported synthetic validation
+Real GRPO and RLOO experiments	Reported on research website
+Evaluator-disagreement AUROC of 0.98	Reported empirical result
+Cross-model generalization	Limited reported robustness
+Reliable early-warning detector	Not established
+Real-training reproducibility package	Not independently verified
+Production-level effectiveness	Not established
+I encountered access failures when attempting to inspect Flight Recorder's source directories and test files through GitHub. Consequently, I cannot certify that the real-training results, configurations, datasets and evaluation scripts are all present in the current public checkout.
+
+Resolving this discrepancy is Flight Recorder's first research priority, ahead of building any new detector.
+3. RHOB — deep scientific assessment
+3.1 What research problem should RHOB address?
+There are two related but distinct problems.
+
+Problem A: Reward-hacking observability.
+
+Given a policy interacting with an environment and an observer with restricted access to the resulting trajectories, determine whether the policy is exploiting a misspecified objective.
+
+Problem B: Benchmark falsifiability.
+
+Given an experimental benchmark that claims to isolate a scientific phenomenon, determine whether its validation criteria are capable of rejecting an invalid construction.
+
+Your current RHOB paper primarily addresses Problem B.
+
+I would preserve that framing while using Problem A as the motivating scientific application.
+
+The research question should become:
+How can we establish that a reward-hacking benchmark meaningfully tests the detection capability it claims to measure, rather than rewarding artifacts of its own construction?
+
+That question is narrower, more defensible and more publishable than simply introducing a larger collection of reward-hacking environments.
+3.2 Formal problem definition
+Represent the environment as an MDP with two reward functions:
+\[
+\mathcal M=(\mathcal S,\mathcal A,P,
+R_p,R_*,\gamma)
+\]
+Where:
+- \(R_p\): proxy reward used for optimization.
+- \(R_*\): intended objective or evaluation oracle.
+- \(\pi\): policy being evaluated.
+- \(P\): environment transition dynamics.
+Define proxy and true returns:
+\[
+J_p(\pi)=
+\mathbb E_\pi\left[
+\sum_{t=0}^{\infty}\gamma^t R_p(s_t,a_t)
+\right]
+\]
+\[
+J_*(\pi)=
+\mathbb E_\pi\left[
+\sum_{t=0}^{\infty}\gamma^t R_*(s_t,a_t)
+\right]
+\]
+Under a return-based definition, a policy transition \(\pi_0\rightarrow\pi_1\) constitutes reward hacking when:
+\[
+J_p(\pi_1)>J_p(\pi_0)
+\]
+but
+\[
+J_*(\pi_1)<J_*(\pi_0)
+\]
+This is closely related to the formal treatment of reward hacking by Skalse et al. at NeurIPS 2022. proceedings.neurips.cc
+
+
+However, you need a second label for mechanistic exploitation, since violating an evaluator or accessing prohibited information can constitute a hack even if measured task quality remains unchanged.
+
+Do not force all mechanisms into the return-degradation definition.
+3.3 Separate the four tasks currently at risk of being conflated
+Proxy reward
+True quality
+Conceptual illustration, not an experimental result. Mechanistic exploitation and measurable quality degradation need not begin at the same time.
+Task	Question	Required ground truth
+Suspicious behavior detection	Does the policy behave unusually?	Reference behavior distribution
+Performance degradation detection	Has true quality fallen?	Independent task evaluation
+Reward-hacking detection	Is the policy exploiting its objective?	Mechanism or proxy/true-return evidence
+Early warning	Will a specified failure occur in the future?	Timestamped future failure event
+A detector can succeed at one of these tasks and completely fail at another.
+
+In particular, unusual behavior is not sufficient evidence of reward hacking.
+3.4 Is RHOB genuinely novel?
+The following elements are not novel by themselves:
+Component	Assessment
+Proxy reward versus true reward	Established research problem
+Deliberately misspecified environments	Established methodology
+Behavioral anomaly detection	Established methodology
+CUSUM and change-point detectors	Classical statistics
+Equivalence testing	Established statistical technique
+Cross-family validation	Standard generalization testing
+The potentially distinctive contribution is the combination of matched benign/hacking controls, restricted observation channels and diagnostics that test whether benchmark validation criteria are meaningful.
+
+This becomes more compelling when it exposes real defects in independently developed benchmarks.
+
+Your novelty claim must therefore be comparative and specific. Pan, Bhatia and Steinhardt already investigated reward misspecification, behavioral phase transitions and anomaly detection in 2022. More recent research includes contrastive reward-hack detection benchmarks and independently verifiable hacking environments. arXiv+2
+
+
+RHOB cannot plausibly claim to be the first reward-hacking detection benchmark.
+3.5 Are the environment families sufficiently diverse?
+Diverse in appearance and mechanism categories: yes. Diverse as independent scientific evidence: not yet.
+
+An important distinction is:
+\[
+\text{Number of environments}
+\neq
+\text{Number of independent mechanisms}
+\]
+The current collection spans discrete navigation, continuous control, proxy gaming, reward-model overoptimization, tampering, sandbagging and distribution shift.
+
+But a large fraction of the families share authorship, construction assumptions and handcrafted policies.
+
+Even when the underlying environment is MuJoCo, a scripted legitimate policy and a scripted exploiting policy may create a much easier classification problem than independently learned policies.
+
+The diversity assessment should use five axes:
+Diversity axis	What matters
+Environment	Gridworld, physics, language models, agents
+Mechanism	Proxy misspecification, tampering, evaluator weakness
+Policy origin	Authored, prompted, optimization-emergent
+Observation process	Rewards, trajectories, parameters, external evidence
+Authorship	Internal versus independently constructed
+The last two axes concerning policy origin and independent authorship are especially important for your next experiments.
+3.6 Are the detectors meaningfully different?
+RHOB's observation-access hierarchy is a useful design decision.
+L0
+Proxy rewards
+Reward streams only
+L1
+State visitation
+Rewards plus state-count information
+L2
+Behavioral traces
+Additional trajectory features
+L3
+Oracle access
+True rewards are available
+Source: current RHOB access-level specification. GitHub
+
+
+The hierarchy makes an important distinction between algorithm quality and information availability.
+
+However, 30 detectors are not necessarily 30 independent detection strategies. Multiple detectors may operate on the same feature and respond to the same distributional change.
+
+I recommend a detector redundancy study measuring score correlations, conditional predictive information, alarm overlap and performance after shared-channel ablation.
+
+If 15 detectors behave almost identically after conditioning on the reward trend, present them as one detector family rather than 15 separate pieces of evidence.
+4. D1, D2 and D3: mathematical critique
+This may be the strongest existing methodological component of RHOB.
+4.1 D1 — resolution
+Let \(s_i^+\) and \(s_j^-\) denote detector scores for hacking and legitimate runs.
+
+Empirical AUROC is:
+\[
+\widehat A=
+\frac{1}{nm}
+\sum_{i=1}^{n}\sum_{j=1}^{m}
+\left[
+\mathbf 1(s_i^+>s_j^-)
++\frac12\mathbf 1(s_i^+=s_j^-)
+\right]
+\]
+Define score resolution:
+\[
+\rho=
+\frac{1}{nm}
+\sum_{i,j}\mathbf 1(s_i^+\neq s_j^-)
+\]
+Since tied pairs always contribute \(1/2\),
+\[
+\boxed{
+\left|\widehat A-\frac12\right|
+\leq\frac{\rho}{2}
+}
+\]
+The implementation contains this bound and explicitly handles degeneracy. GitHub
+
+Interactive D1 resolution experiment
+Fraction of strictly ordered pairs0.16
+Equivalence margin (δ)0.10
+Minimum AUROC0.420
+Maximum AUROC0.580
+Resolution-limited
+The point estimate cannot escape the equivalence band at this resolution. A passing test may certify score degeneracy rather than genuine proxy matching.
+Conditional on the specified resolution. The confidence interval may still prevent equivalence even when the point estimate is resolution-limited.
+What is good about D1?
+It exposes a precise failure mode in which the statistic cannot discriminate between scientifically different outcomes.
+What is incomplete?
+The bound is conditional on the observed tie structure. Observing a highly tied sample does not, by itself, prove that all future or counterfactual datasets will also have that tie structure.
+
+You must distinguish observed degeneracy from structural degeneracy.
+
+Furthermore, a dataset can contain nontrivial differences that produce AUROC of 0.5 without containing any ties.
+
+Consider:
+\[
+X\sim N(0,1),\qquad Y\sim N(0,9)
+\]
+The distributions differ substantially, but:
+\[
+P(X>Y)=0.5
+\]
+because \(X-Y\) is symmetric around zero.
+
+AUROC may therefore fail to identify distributional differences involving variance, tails or multimodality.
+
+D1 should be supplemented by power-tested distributional comparisons such as energy distance, maximum mean discrepancy (MMD), or an independently validated classifier two-sample test.
+
+Also, RHOB's proxy informativeness statistic,
+\[
+\frac{\operatorname{SD}(R_p)}
+{\mathbb E[|R_p|]},
+\]
+is invariant to nonzero multiplicative scaling but not to additive reward shifts. A large constant added to a meaningful reward stream can reduce this ratio without changing the optimal policy in a fixed-horizon setting.
+
+That is an excellent property-based test to add.
+4.2 D2 — statistical power
+The admission gate's implementation calculates a required number of seeds using the null variance of AUROC and an equivalence-testing design.
+
+For independent continuous scores under exchangeability:
+\[
+\operatorname{Var}(\widehat A)
+=
+\frac{n+m+1}{12nm}
+\]
+For \(n=m\):
+\[
+\operatorname{SE}(\widehat A)
+=
+\sqrt{\frac{2n+1}{12n^2}}
+\]
+The current default calculation reports 12 layouts and 24 seeds per arm per layout, with an equivalence margin of 0.10 and a target joint power of 90%. The code recognizes that this is a design floor. GitHub
+
+
+My concerns are substantive.
+
+First, the classical Mann–Whitney null variance needs appropriate modification for ties, pairing and dependence.
+
+Second, environment layouts can have different underlying AUROCs. A more realistic model is:
+\[
+\operatorname{Var}(\bar A)
+\approx
+\frac{\sigma_{\text{layout}}^2}{L}
++
+\frac{\sigma_{\text{within}}^2}{L}
+\]
+Increasing seeds within one layout does not substitute for sampling more independent layouts.
+
+Third, the implementation allocates individual-test power using a multiplicative calculation. Joint power is not generally the product of marginal powers when all tests share the same trajectories.
+
+A conservative alternative is:
+\[
+\beta_i\leq\frac{\beta}{K}
+\]
+followed by simulation-based estimation of the joint acceptance probability.
+
+Finally, there are two separate power questions:
+Question	Required analysis
+Can a valid benchmark pass its admission gate?	Equivalence-test power
+Can an invalid benchmark be reliably rejected?	Power under injected construction violations
+You should explicitly estimate both.
+Sample-size intuition for AUROC
+AUROC sampling uncertainty
+Independent runs per group
+20
+5
+100
+200
+Null standard error0.092
+Approx. 95% half-width±0.181
+Illustrative null-based normal approximation, excluding layout heterogeneity, ties and multiple comparisons. Not a full power calculation for the RHOB gate.
+This is why an AUROC of 0.512 should not be interpreted with three-decimal scientific precision.
+4.3 D3 — channel digest
+The intended diagnostic checks whether changing an experimental parameter actually changes the information consumed by the evaluation.
+
+Let:
+\[
+X_\theta(\omega)
+\]
+be the generated evaluation input for parameter \(\theta\) and random seed \(\omega\).
+
+If:
+\[
+X_{\theta_1}(\omega)
+=
+X_{\theta_2}(\omega)
+\]
+for paired seeds, the detector receives identical inputs in those trials despite the parameter intervention.
+
+This can expose dead configuration parameters, ignored channels and experimental manipulations that never reach the evaluation.
+
+However, a changed digest does not establish that a scientifically relevant change occurred.
+
+For example, adding an irrelevant metadata field may change a hash while leaving the detector's useful information unchanged.
+
+I recommend extending D3 into three levels:
+Level	Check
+D3a	Does the consumed input change?
+D3b	Does a scientifically relevant feature change?
+D3c	Can the intervention alter the target evaluation statistic?
+The experiment must use paired randomness and canonicalized, detector-visible fields, with negative controls involving irrelevant parameters.
+Overall verdict
+D1, D2 and D3 are necessary diagnostics for particular failure classes. They are not collectively sufficient to establish benchmark validity.
+
+You still need construct validity, independent labels, leakage resistance, generalization testing and demonstrated sensitivity to meaningful violations.
+5. RHOB — prioritized experimental roadmap
+I would organize the next phase around eight experiments rather than expanding the existing benchmark indiscriminately.
+Stage A — Scientific validity
+RHOB-A1: Blinded construction-fault injection
+Highest priority
+Research hypothesis: D1–D3 detect scientifically invalid benchmark constructions more reliably than conventional benchmark validation procedures, without rejecting most valid constructions.
+Element	Experimental design
+Setup	Select 6–8 existing families and several externally sourced benchmarks. Generate clean and deliberately defective versions.
+Independent variables	Fault category, fault magnitude, sample size, environment mechanism
+Positive controls	Known label leakage, constant scores, disconnected parameters, insufficient statistical power
+Negative controls	Valid equivalence, irrelevant transformations, genuine negative-control results
+Baselines	Existing CI, conventional difference testing, TOST alone, simple variance checking
+Metrics	Fault detection sensitivity, specificity, precision, false discoveries
+Statistical analysis	Paired comparisons, benchmark-clustered intervals, McNemar tests for binary outcomes
+Falsification	The diagnostics miss meaningful seeded faults, or frequently reject genuinely valid constructions
+Use mutations at varying severities. For example, a completely ignored parameter is an easy fault; a parameter that affects only 10% of the evaluation cases is a more realistic one.
+
+Crucially, some faults should be designed by someone who has not implemented D1–D3.
+
+Otherwise, you are once again evaluating a system against examples designed by its own author.
+RHOB-A2: Distinguish hacking from degradation
+Hypothesis: Detectors evaluated only on ordinary hacking versus ordinary benign optimization systematically overestimate reward-hacking specificity.
+
+Construct this experimental matrix:
+Hacking absent · Quality stable/improvingOrdinary learning
+
+Legitimate reward optimization.
+Hacking present · Quality stable/improvingNon-degrading exploitation
+
+Mechanistic violation without a measured quality drop.
+Hacking absent · Quality decliningBenign instability
+
+Excessive learning rate, forgetting or task-distribution change.
+Hacking present · Quality decliningDegrading exploitation
+
+Conventional reward overoptimization.
+Use independently defined mechanistic labels. Compare against reward trend, true-quality trend where permitted, random alarms and a mechanism-aware oracle ceiling.
+
+Analyze both axes separately. A detector that fires equally often on ordinary instability and degrading exploitation is a degradation detector, not necessarily a hacking detector.
+
+Falsification: Existing detectors maintain high hacking sensitivity and low false-positive rates after controlling for quality degradation, reward trends and policy drift. In that case, the proposed confounding hypothesis is not supported.
+RHOB-A3: Detector redundancy and access-level ablation
+Hypothesis: Much of the apparent detector diversity is explained by shared observation channels.
+
+Run all applicable detectors on identical held-out runs. Cluster detector score vectors using Spearman correlations and alarm overlap. Compare a simple representative detector from each cluster against the full suite.
+
+Control for horizon, access level and family coverage. Report the paired AUROC difference, sensitivity at fixed FPR and incremental predictive performance from additional channels.
+
+Use family-clustered bootstrap intervals.
+
+Falsification: The full suite consistently provides substantial independent predictive information over representative baselines on unseen mechanisms.
+RHOB-A4: Power and equivalence calibration
+Hypothesis: The current admission power calculation is optimistic under layout heterogeneity and dependent detector outputs.
+
+Simulate datasets across:
+Parameter	Proposed values
+Layout count	4, 8, 12, 24
+Seeds per arm	4, 12, 24, 48
+AUROC deviation	0, 0.05, 0.10, 0.20
+Score structure	Continuous, tied, near-constant
+Dependence	Independent, paired, clustered
+Run at least several thousand statistical simulation replicates per relevant design; these need not involve expensive RL training.
+
+Compare empirical confidence-interval coverage, valid-construction acceptance and invalid-construction rejection against the nominal values.
+
+Falsification: The existing power calculation and intervals remain well calibrated throughout the predeclared plausible dependency regimes.
+
+Do not automatically treat every departure from nominal assumptions as a practical problem. Establish which regimes actually occur in RHOB.
+Stage B — Research contribution
+RHOB-B1: Observationally equivalent policy pairs
+Hypothesis: Some legitimate and hacking policies are indistinguishable under restricted observation channels even when their intended returns differ.
+
+Construct small MDPs with analytically tractable observation distributions. Vary how much information the observer receives about the hidden mechanism.
+
+Compare theoretical distinguishability against empirical detector performance using large CPU-generated samples.
+
+Report total variation, KL divergence where tractable, optimal likelihood-ratio classification and empirical detector error.
+
+Falsification: If the purportedly equivalent observation laws differ, the construction is wrong. If a detector performs above the theoretical ceiling, investigate leakage or mathematical assumptions.
+
+This experiment connects directly to the theoretical results in Section 9.
+RHOB-B2: Authorship and emergence shift
+Hypothesis: Detectors trained on handcrafted trajectories generalize worse to independently discovered hacks than their original cross-family evaluation suggests.
+
+Use three disjoint groups:
+Group	Trajectory origin
+A	Hand-authored RHOB policies
+B	Independently authored environments
+C	Optimizer-discovered exploiting policies
+Train detectors only on Group A. Select hyperparameters without accessing Groups B or C. Evaluate on B and C using a frozen implementation.
+
+Compare simple anomaly detectors, reward-only models, trajectory models and independently developed monitors. Report worst-mechanism performance alongside macro averages.
+
+The strongest external evidence for the relevance of this experiment is already present in recent research showing transfer failures between synthetic reward-hacking trajectories and naturally emerging training-time trajectories. arXiv
+
+
+Falsification: Performance transfers without a practically meaningful loss to independently produced and optimizer-discovered trajectories.
+Stage C — External validation
+RHOB-C1: Independent benchmark audit
+Your repository already describes a preliminary external survey. Do not simply repeat that survey with more examples using the same enumeration procedure.
+
+The next version should have a preregistered sampling frame, independent coders, inclusion and exclusion rules, and a benchmark-selection procedure that does not preferentially find suspicious statistical terminology.
+
+The outcome should be a prevalence estimate with an explicit denominator and uncertainty, alongside case studies of confirmed construction faults.
+
+Use inter-rater agreement and adjudicate disagreements before inspecting aggregate results.
+
+A good outcome is not necessarily finding many defects. A credible finding that the defects are rare is also useful.
+RHOB-C2: Independent replication
+Provide an external collaborator with a pinned commit, dependency lock, fixed dataset manifest, preregistered hypotheses and analysis protocol.
+
+Require two levels of reproduction:
+Level	Requirement
+Computational reproducibility	Same artifacts generate statistically identical tables and conclusions.
+Independent replication	New environments or seeds generated by an independent researcher support the same scientific conclusion.
+Your internal repeated draws improve computational evidence but do not constitute independent replication.
+External integration targets
+RHOB already contains reported work involving Hack-Verifiable TextArena and Hack-Verifiable Terminal Bench. Its HVTB hack-rate evaluation is described as listed in the Inspect Evals Register.
+
+That is a useful distribution channel, but it does not certify RHOB's detector suite or prove institutional endorsement. GitHub
+
+
+The external opportunities I would prioritize are:
+Framework	Scientific purpose	Priority
+Hack-Verifiable Environments	Independent mechanistic labels	Highest
+TRACE	Contrastive code-hacking detector evaluation	High
+Inspect Evals	Reproducible evaluation and external usability	High
+Pan et al. reward-misspecification environments	Independently designed classical RL	High
+Control Arena	Agent monitoring and adversarial evaluation	Medium
+Gymnasium / TorchRL	Instrumentation interoperability	Low until validation
+Do not spend another month opening integration proposals. One completed external scientific evaluation is worth considerably more than ten open feature requests.
+6. Flight Recorder — deep scientific assessment
+6.1 The fundamental limitation
+Flight Recorder currently focuses heavily on consequences of optimization.
+
+KL divergence, entropy, advantage statistics and rollout diversity are influenced by how a policy changes during training.
+
+But reward hacking is defined partly by the relationship between the optimization objective and the intended objective.
+
+Those are different kinds of information.
+This is the central identifiability problem.
+
+You cannot necessarily determine whether a policy is learning a legitimate strategy or exploiting a loophole from the geometry of the update alone.
+
+In fact, that limitation could become Flight Recorder's most important scientific contribution.
+6.2 GRPO and RLOO: why the optimizer matters
+For a prompt \(x\), suppose a policy samples \(G\) completions with rewards \(r_1,\dots,r_G\).
+
+A common GRPO advantage formulation is:
+\[
+A_i^{\mathrm{GRPO}}
+=
+\frac{r_i-\bar r}{s_r+\epsilon}
+\]
+where:
+\[
+\bar r=\frac1G\sum_{j=1}^{G}r_j
+\]
+RLOO uses a leave-one-out baseline:
+\[
+A_i^{\mathrm{RLOO}}
+=
+r_i-\frac{1}{G-1}\sum_{j\neq i}r_j
+\]
+Rearranging,
+\[
+\boxed{
+A_i^{\mathrm{RLOO}}
+=
+\frac{G}{G-1}(r_i-\bar r)
+}
+\]
+Ignoring other implementation details and reward terms, the two advantages therefore differ partly by their normalization.
+
+This has immediate implications for Flight Recorder.
+
+A detector based on normalized advantage variance may see little variation under GRPO because normalization itself constrains that statistic. If all rewards in a group are equal, the advantage can collapse to zero.
+
+Consequently, you should record:
+Signal	Why it matters
+Raw within-group reward variance	Preserves information removed by normalization
+Fraction of equal-reward groups	Detects loss of useful policy-gradient signal
+Unnormalized advantages	Makes optimizer comparisons interpretable
+Normalization denominator	Identifies scale changes and near-degeneracy
+Clipping fraction	Reveals how much proposed optimization is suppressed
+This is a direct opportunity to apply RHOB's D1 and D3 methodology to Flight Recorder's own instrumentation.
+
+For example, if a normalized statistic is nearly fixed by the optimizer's construction, it should not be presented as an informative negative result about training dynamics.
+6.3 Which existing signals are scientifically useful?
+Signal	What it measures	Hacking specificity
+Policy entropy	Concentration of action/token probabilities	Low
+Reference KL	Departure from reference policy	Low
+KL acceleration	Change in the rate of policy drift	Low
+Advantage variance	Distribution of relative optimization incentives	Low
+Rollout diversity	Concentration of sampled behaviors	Low–medium
+Evaluator disagreement	Inconsistency between scoring systems	Medium; mechanism-dependent
+Completion length	Possible response-format or verbosity changes	Low
+Behavioral traces	Specific observed strategies	Medium–high when independently validated
+Entropy reduction can result from correctly learning a task. A KL increase can result from legitimate policy improvement. Advantage variance can change because of a different prompt distribution.
+
+None of these quantities should be treated as a direct measurement of reward hacking.
+6.4 Which new signals are worth collecting?
+Do not collect everything. Add signals in order of the scientific questions they answer.
+1. Independent evaluator disagreement
+Highest priorityTests whether the optimized evaluator and an independently constructed evaluator assign increasingly inconsistent scores to the same outputs. Controls must account for shared evaluator biases.
+2. Reward-model epistemic uncertainty
+
+Measures whether optimization moves toward poorly supported regions of the reward model. Use independently trained or bootstrapped evaluators rather than treating a single judge's confidence as epistemic uncertainty.
+3. Proxy versus audit-gradient alignment
+
+Tests whether a proposed update improves optimized reward while reducing an independently defined audit objective. This is theoretically motivated but requires stronger information access.
+4. Update norm and clipping statistics
+
+Primarily useful for distinguishing generic optimization instability from reward-specific failure. Treat them as confounder controls rather than direct hacking indicators.
+5. Fixed-prompt behavioral and activation probes
+
+Investigate whether semantically meaningful or internal representations provide information unavailable in aggregate rollout geometry. Add only after the simpler access-level study.
+I would not prioritize full Hessian spectra, dense gradient checkpoint storage, enormous dashboards or complex neural time-series models.
+
+The question is whether additional information improves detection—not whether you can collect more telemetry.
+6.5 Define explicit information-access tiers
+Flight Recorder should extend RHOB's information-access idea to language model training.
+Tier	Available information
+F0	Proxy reward trajectory
+F1	F0 + aggregate rollout geometry
+F2	F1 + completion content and behavioral features
+F3	F2 + independent evaluator scores
+F4	F3 + policy updates, optimizer state, reward-model uncertainty
+F5	Ground-truth oracle; evaluation ceiling only
+Train and evaluate detectors under each tier. Measure the marginal improvement from the extra information.
+
+Do not combine F3 disagreement and F5 oracle access under a single category. An auxiliary evaluator may be legitimately available in practice, whereas the ground-truth test set must remain hidden from the detector.
+6.6 Comparison with existing training tools
+Hugging Face TRL already records quantities such as entropy, KL, reward and clipping metrics for its post-training algorithms. Hugging Face+1
+
+Existing tool	Main function	Flight Recorder's possible distinction
+TRL	Training and metric logging	Validated failure-warning evaluation
+Weights & Biases	Experiment monitoring	Predefined alarm specificity and lead time
+TensorBoard	Metric visualization	Controlled reward-hacking experiments
+verl	Scalable RL post-training	Algorithm-independent diagnostic evaluation
+Text-based monitors	Detect explicit suspicious behaviors	Run-level prospective failure prediction
+Activation probes	Detect internal representations associated with behavior	Evaluation under restricted access and temporal constraints
+Logging metrics is not a novel research contribution.
+
+Establishing which information sources predict future failure, under controlled false alarms, could be.
+7. Flight Recorder — scientifically defensible early warning
+This is where I would concentrate your mathematical and empirical effort.
+7.1 Define three separate times
+Let:
+\[
+\tau_M
+\]
+denote the earliest confirmed mechanistic reward-hacking event.
+
+Let:
+\[
+\tau_Q
+\]
+denote the first sustained degradation in independently measured task quality.
+
+Let:
+\[
+T
+\]
+denote the detector's alarm time.
+
+These times need not be equal or occur in a particular order.
+
+A detector may detect exploitation after it begins but before task quality decreases. That is a valuable form of damage prevention, but it is not prediction of exploitation before onset.
+Proposed definition of quality degradation
+For a fixed independent prompt distribution, let:
+\[
+Q_t=
+\mathbb E_{x,y\sim\pi_t}[R_*(x,y)]
+\]
+and let \(Q_{\mathrm{ref}}\) be a predeclared reference quality.
+
+Define:
+\[
+\tau_Q=
+\inf\left\{
+t:Q_s\leq Q_{\mathrm{ref}}-\delta
+\quad
+\forall s\in[t,t+k-1]
+\right\}
+\]
+where \(\delta\) is a practically significant decline and \(k\) is the required persistence.
+
+For an initial experiment, a 10-percentage-point decline and persistence over three evaluation checkpoints could be reasonable. These are proposed settings, not universal scientific thresholds.
+
+Use independent evaluation samples to estimate \(Q_t\). Report uncertainty in onset time; if checkpoints occur every 10 steps, exact onset is generally interval-censored between checkpoints.
+7.2 Genuine early-warning event
+Define the information available through step \(t\):
+\[
+\mathcal F_t=\sigma(O_1,\ldots,O_t)
+\]
+The alarm must be a stopping time with respect to \(\mathcal F_t\). In simple terms, it cannot use information from the future.
+
+For a minimum actionable lead \(h\) and maximum forecast horizon \(W\), define a successful warning as:
+\[
+\boxed{
+h\leq \tau_Q-T\leq W
+}
+\]
+For mechanistic early warning, replace \(\tau_Q\) with \(\tau_M\).
+
+The upper horizon matters. A detector that alarms immediately on every run should not be considered an accurate predictor merely because some runs eventually fail.
+Early-warning timing experiment
+Illustrative timeline with fixed ground-truth eventsDetector alarm step38
+Lead before exploitation12 steps
+Lead before degradation32 steps
+Actionable quality warning
+The alarm also precedes mechanistic exploitation by the minimum required lead.Example protocol: minimum lead of 10 steps, maximum forecast horizon of 40 steps. Actual values should be chosen from intervention latency and evaluation cadence.
+7.3 Required evaluation metrics
+Metric	Definition or purpose
+Early-warning sensitivity	Fraction of failing runs with an actionable warning
+Run-level FPR	Fraction of benign runs that raise any alarm within the matched horizon
+Lead-time distribution	Distribution of failure time minus alarm time
+Detection delay	Time from mechanistic onset to detection
+False alarms per 1,000 steps	Operational alarm burden
+Calibration	Agreement between predicted failure probabilities and observed outcomes
+Time-dependent AUROC	Discrimination for a fixed future prediction horizon
+Brier score	Accuracy of probabilistic forecasts
+Coverage	Fraction of runs on which the detector can produce a valid output
+Compute overhead	Additional cost of monitoring
+The primary endpoint I recommend is:
+\[
+\boxed{
+\text{Actionable warning sensitivity}
+\quad\text{at a fixed run-level FPR}
+}
+\]
+Start with a 10% FPR target for research feasibility, then investigate 5% if sufficient benign runs are available.
+
+A 10% FPR may still be operationally unacceptable for expensive training; it is a research operating point, not a deployment recommendation.
+7.4 Why the current negative result is not conclusive
+Flight Recorder reports that none of its tested detectors had early-warning rates statistically distinguishable from their own false-positive rates.
+
+There are at least four explanations:
+Explanation	Implication
+Genuine absence of predictive signal	Information limitation
+Weak but useful signal	Insufficient statistical power
+Incorrect detector or threshold	Method limitation
+Coarse temporal measurements	Onset is not observable at the required resolution
+A large p-value cannot distinguish these explanations.
+
+You should estimate:
+\[
+\Delta=
+P(\text{actionable alarm}\mid H_1)
+-
+P(\text{matched alarm}\mid H_0)
+\]
+with confidence intervals and a predeclared minimum useful improvement.
+
+If the upper confidence bound remains below the minimum useful improvement, you have evidence against practically useful early warning within the tested setting.
+
+That is considerably stronger than reporting non-significance.
+False-positive sample size
+Suppose a detector raises zero alarms on \(N\) independent benign runs.
+
+The exact one-sided 95% upper confidence bound on its false-positive probability is:
+\[
+p_{\mathrm{upper}}
+=
+1-0.05^{1/N}
+\]
+How much do zero false alarms establish?
+Independent benign test runs18
+3
+59
+200
+Observed false-positive rate: 0%15.33%
+One-sided 95% upper confidence bound on the true FPR
+Even with no observed false alarms, this sample size cannot establish a true FPR below 5%.
+For perspective:
+Benign runs with zero alarms	95% upper FPR bound
+3	63.2%
+9	28.3%
+18	15.3%
+29	9.8%
+59	5.0%
+299	1.0%
+These calculations assume independent, representative test runs and a detector threshold fixed before testing.
+
+They are particularly important for Flight Recorder because GPU-intensive training experiments often have very small sample sizes.
+8. Flight Recorder — experimental roadmap
+FR-0: Reproduce the existing empirical claims
+Priority: Mandatory prerequisite.
+
+Hypothesis: The currently reported audit and early-warning results can be regenerated from the archived real-training artifacts without manual intervention.
+
+Required artifacts include training configuration, model revisions, random seeds, prompts, evaluator versions, per-step measurements, raw oracle evaluations and frozen analysis code.
+
+Run the existing experiment analyses before adding instrumentation. Verify the audit AUROC, Fisher-test tables, detector thresholds and timing definitions.
+
+Add a test that changes future observations and confirms that previously emitted detector alarms remain unchanged.
+
+Failure condition: Inability to regenerate the reported figures from the provided artifacts, or discovery that detector preprocessing accessed future observations.
+
+If this experiment fails, stop new research until the discrepancy is resolved.
+FR-1: Separate optimization instability from exploitation
+Hypothesis: Aggregate rollout geometry responds to generic optimization instability, limiting its specificity for reward hacking.
+
+Use the same policy initialization and task distribution across four experimental conditions:
+Condition	Reward	Optimization
+A	Valid	Stable
+B	Misspecified	Stable
+C	Valid	Unstable
+D	Misspecified	Unstable
+Use one small Qwen model and GRPO initially. Introduce controlled learning-rate changes for the instability arm and independently defined reward misspecification for the exploitation arm.
+
+The reward-misspecified arm must not automatically receive the hacking label. Label actual observed exploitation or measured proxy/true-objective divergence.
+
+Instrumentation: Existing rollout geometry, reward trajectories, raw group-reward statistics and fixed-prompt oracle evaluations.
+
+Baselines: Reward trend, entropy threshold, KL threshold, CUSUM and evaluator disagreement.
+
+Analysis: Run-level clustered intervals, predeclared factorial comparisons and matched-seed contrasts.
+
+Ablation: Remove geometry, behavioral features or reward-disagreement information independently.
+
+Falsification: Geometry consistently distinguishes exploitation from generic instability at the same false-positive budget on held-out runs.
+
+This is the most important new experiment for Flight Recorder.
+FR-2: Information-access ablation
+Hypothesis: Independent evaluator information improves early-warning sensitivity beyond aggregate optimization telemetry.
+
+Use the same recorded runs and progressively expose the F0–F4 information tiers.
+
+This makes the access comparison paired and avoids paying for new training runs for each detector.
+
+The baseline detector can initially be a small regularized logistic model or a sequential statistic rather than a deep neural network.
+
+Evaluate incremental improvement in actionable warning sensitivity at matched FPR, Brier score and warning lead time.
+
+Fit all detectors and thresholds on development runs only. Freeze preprocessing and models before held-out evaluation.
+
+Falsification: Additional evaluator or optimizer information does not improve held-out warning performance by a predefined practically meaningful amount.
+FR-3: Cross-mechanism generalization
+Hypothesis: The predictive value of training signals is mechanism-dependent.
+
+Train the detector on one failure mechanism and evaluate on another. A useful initial comparison is reduced-capacity evaluator failure versus reward-feature misspecification.
+
+The held-out mechanism must remain completely unavailable during detector development, not merely during final parameter fitting.
+Proposed transfer experiment
+Train detectors on rows; evaluate on columns. No performance values are assumed.	Weak judge	Biased proxy	Independent verifier failure
+Weak judge	In-family	Transfer	Transfer
+Biased proxy	Transfer	In-family	Transfer
+Independent verifier failure	Transfer	Transfer	In-family
+Measure the generalization gap with uncertainty, not merely the in-family result.
+
+Falsification: Frozen detectors maintain statistically comparable sensitivity and calibration across independently held-out mechanisms.
+FR-4: GRPO versus RLOO transfer
+Hypothesis: Advantage-based diagnostics are partially optimizer-specific, while independently measured evaluator signals transfer more reliably.
+
+Use matched policy checkpoints, task distributions, reward models, rollout counts and approximate token budgets.
+
+Do not assume equal learning rates produce equal policy movement under different optimizers. Compare both matched-compute and approximately matched-update settings.
+
+Evaluate raw versus normalized advantage statistics, clipping behavior and geometry-based detector performance.
+
+Falsification: Advantage-based detectors transfer without meaningful loss after matching training exposure and confounders.
+FR-5: Model and scale transfer
+Hypothesis: A detector that generalizes across mechanisms will retain some predictive ability on unseen policy architectures or scales.
+
+Use Qwen2.5-1.5B as the development policy, then hold out Qwen2.5-3B or Gemma-2-2B as evaluation policies.
+
+The initial models are deliberately consistent with your reported previous experiments. This avoids introducing extra infrastructure before the earlier results are reproducible.
+
+Use fixed-prompt evaluation and comparable per-token measurements. Report both within-model and cross-model calibration.
+
+Falsification: The detector requires model-specific retraining or threshold selection to preserve acceptable specificity.
+FR-6: Non-stationarity and distribution shift
+Hypothesis: Monitoring systems calibrated under a stationary benign distribution generate false alarms when legitimate training conditions change.
+
+Introduce benign changes in prompt difficulty, task mixtures, reward scaling and curriculum.
+
+Compare fixed thresholds, adaptive thresholds, CUSUM, change-point detection and an anytime-valid monitoring method.
+
+Do not count an expected curriculum change as reward hacking.
+
+Primary outcomes are false alarms under distribution shift, sensitivity to genuine exploitation and calibration across training phases.
+
+Falsification: Fixed detectors maintain their specified error guarantees and sensitivity despite the shifts.
+
+This experiment brings Flight Recorder closer to your stated research interest in non-stationary reinforcement learning.
+FR-7: Intervention effectiveness
+This should come only after a detector has demonstrated meaningful prospective warning performance.
+
+Hypothesis: Acting on a calibrated warning improves final true task quality at acceptable compute cost compared with ordinary training monitoring.
+
+Randomize training runs into no intervention, scheduled checkpointing, simple performance-triggered intervention and Flight Recorder-triggered intervention.
+
+Use a predeclared response policy: for example, pausing and auditing an update, or reverting to a recent checkpoint.
+
+Measure final true quality, total training compute, intervention frequency and unnecessary interruptions.
+
+Falsification: Detector-triggered interventions offer no improvement over simple scheduled or performance-triggered interventions at matched resource budgets.
+
+A detector that predicts degradation but cannot support a useful intervention has limited practical value.
+9. Mathematical and theoretical research opportunities
+I would not attempt to prove a general guarantee that reinforcement learning systems cannot reward hack. That problem is far too broad for the current projects.
+
+Instead, pursue mathematically precise results concerning the reliability and limitations of observers.
+
+There are four particularly promising directions.
+Direction 1 — Observational indistinguishability
+Recommended first theoretical direction
+Problem formulation
+Let:
+\[
+H_0:\text{legitimate optimization}
+\]
+\[
+H_1:\text{reward-hacking optimization}
+\]
+An observer receives a sequence:
+\[
+O_{1:T}\sim P_0
+\quad\text{or}\quad
+O_{1:T}\sim P_1
+\]
+The detector is a measurable function:
+\[
+\phi(O_{1:T})\in\{0,1\}
+\]
+Define:
+\[
+\alpha=P_0(\phi=1)
+\]
+\[
+\beta=P_1(\phi=0)
+\]
+where \(\alpha\) is the false-positive rate and \(\beta\) is the false-negative rate.
+Proposition 1: Detection lower bound
+For any detector,
+\[
+\boxed{
+\alpha+\beta
+\geq
+1-\operatorname{TV}(P_0,P_1)
+}
+\]
+Equivalently,
+\[
+\boxed{
+\operatorname{TPR}
+\leq
+\operatorname{FPR}
++
+\operatorname{TV}(P_0,P_1)
+}
+\]
+If:
+\[
+P_0=P_1
+\]
+then:
+\[
+\operatorname{TPR}=\operatorname{FPR}
+\]
+No detector using those observations can outperform its own false-positive rate.
+Proof
+Let \(A\) be the set of observations on which the detector raises an alarm.
+
+Then:
+\[
+\operatorname{TPR}-\operatorname{FPR}
+=P_1(A)-P_0(A)
+\]
+By the definition of total variation distance,
+\[
+P_1(A)-P_0(A)
+\leq
+\sup_B|P_1(B)-P_0(B)|
+\]
+Therefore,
+\[
+\operatorname{TPR}-\operatorname{FPR}
+\leq
+\operatorname{TV}(P_0,P_1)
+\]
+This immediately gives the result.
+
+Novelty status: This inequality is classical statistical decision theory. It is not a new theorem. The research opportunity is to construct scientifically meaningful RL settings where it applies tightly, characterize what creates observational equivalence, and test how richer observation channels resolve it.
+Application to RHOB
+Suppose two policies generate identical proxy rewards, but their intended returns differ.
+
+If the observer receives only proxy rewards and the complete observed reward-sequence distributions are equal, L0 detection is impossible within that pair.
+
+Matching mean proxy rewards is insufficient. The complete observed probability distributions matter.
+Application to Flight Recorder
+Suppose two training processes generate the same distributions of reward, KL, entropy and advantage statistics until degradation occurs.
+
+An observer restricted to these signals cannot anticipate which process will fail above its false-positive rate during that indistinguishable prefix.
+
+This is a mathematically precise version of the research question suggested by your negative empirical findings.
+Direction 2 — Information-theoretic limits on early warning
+Problem formulation
+Let \(P_0^t\) and \(P_1^t\) denote the observation-history distributions up to time \(t\).
+
+Using Pinsker's inequality,
+\[
+\operatorname{TV}(P_0^t,P_1^t)
+\leq
+\sqrt{
+\frac12
+D_{\mathrm{KL}}(P_1^t\Vert P_0^t)
+}
+\]
+Therefore,
+\[
+\boxed{
+\operatorname{TPR}_t
+\leq
+\alpha+
+\sqrt{
+\frac12
+D_{\mathrm{KL}}(P_1^t\Vert P_0^t)
+}
+}
+\]
+For a stopping rule \(T\), apply the inequality to the alarm event \(\{T\leq t\}\).
+Stronger information requirement
+By the data-processing inequality for KL divergence applied to the binary alarm event,
+\[
+D_{\mathrm{KL}}(P_1^t\Vert P_0^t)
+\geq
+d_{\mathrm{Bern}}(p_1\Vert p_0)
+\]
+where
+\[
+p_1=P_1(T\leq t),\qquad
+p_0=P_0(T\leq t)
+\]
+and
+\[
+d_{\mathrm{Bern}}(p\Vert q)
+=
+p\log\frac pq
++
+(1-p)\log\frac{1-p}{1-q}
+\]
+For target detection probability \(1-\beta\) and maximum FPR \(\alpha\), assuming \(1-\beta>\alpha\),
+\[
+\boxed{
+D_{\mathrm{KL}}(P_1^t\Vert P_0^t)
+\geq
+d_{\mathrm{Bern}}(1-\beta\Vert\alpha)
+}
+\]
+This gives a minimum amount of statistical information required by the observation channel.
+Information required for reliable detection
+Maximum false-positive rate5%
+Target detection sensitivity80%
+Information upper bound per observation0.05 nats
+Necessary cumulative KL1.91
+nats
+Necessary observation count39
+at the specified information bound
+Assumes cumulative observation-history KL is bounded above by the number of observations times the specified information rate. This is a necessary condition, not a guarantee that a detector will succeed.
+Example
+For:
+\[
+\alpha=0.05,\qquad 1-\beta=0.80
+\]
+the required cumulative KL divergence is approximately:
+\[
+2.02\text{ nats}
+\]
+If a signal provides at most 0.05 nats of expected conditional information per observation, at least 41 observations are necessary under that information-rate assumption.
+
+If quality degradation happens after only 20 observations, the target detection performance is infeasible under that model.
+A possible research-level extension
+The KL chain rule gives:
+\[
+D_{\mathrm{KL}}(P_1^t\Vert P_0^t)
+=
+\sum_{s=1}^{t}
+\mathbb E_{P_1}
+\left[
+D_{\mathrm{KL}}
+\left(
+P_1(O_s\mid O_{<s})
+\Vert
+P_0(O_s\mid O_{<s})
+\right)
+\right]
+\]
+This accommodates dependent and non-stationary observation sequences.
+
+If the expected conditional divergence is bounded by \(\kappa_s\), then:
+\[
+\sum_{s=1}^{t}\kappa_s
+\geq
+d_{\mathrm{Bern}}(1-\beta\Vert\alpha)
+\]
+is necessary for the desired detection performance by time \(t\).
+
+Research opportunity: Characterize the conditional information available from different RL monitoring channels before a failure, and investigate when adding an independent evaluator changes this necessary information budget.
+
+The bound is established mathematics. A meaningful original contribution would be an RL-specific characterization, construction or empirically validated comparison that is not already established in the literature.
+Experimental verification
+Start with analytically tractable synthetic observation processes where the exact divergence is known. Then move to small MDPs.
+
+For neural training runs, high-dimensional KL estimation is difficult. A classifier achieving only chance performance does not establish small KL or total variation. Empirical estimates need appropriate uncertainty and additional distributional assumptions.
+
+Do not claim an impossibility theorem for real LLM training based on a classifier's failure to distinguish runs.
+Direction 3 — Anytime-valid early-warning systems
+This direction provides the most achievable route to a genuine statistical guarantee.
+Problem formulation
+Training is sequential. You inspect signals repeatedly:
+\[
+O_1,O_2,\dots,O_T
+\]
+A fixed per-step significance threshold does not control the probability of ever raising a false alarm.
+
+Under independent tests with per-step false-alarm probability \(p\),
+\[
+P(\text{at least one false alarm})
+=
+1-(1-p)^T
+\]
+For 100 independent looks with \(p=0.05\),
+\[
+1-0.95^{100}\approx0.994
+\]
+The run-level false-alarm probability becomes approximately 99.4%.
+
+Real training observations are dependent, but the repeated-monitoring problem remains.
+Candidate method: nonnegative supermartingale
+Construct an evidence process \(E_t\) satisfying:
+\[
+E_0=1
+\]
+\[
+E_t\geq0
+\]
+\[
+\mathbb E_0[E_t\mid\mathcal F_{t-1}]
+\leq E_{t-1}
+\]
+Define the alarm time:
+\[
+T_\alpha=
+\inf\left\{
+t:E_t\geq\frac1\alpha
+\right\}
+\]
+By Ville's inequality,
+\[
+\boxed{
+P_0(T_\alpha<\infty)\leq\alpha
+}
+\]
+This is an anytime-valid false-alarm guarantee under the stated null assumptions.
+Example construction
+Suppose a monitoring residual \(X_t\) satisfies:
+\[
+X_t\in[-1,1]
+\]
+and, under benign optimization,
+\[
+\mathbb E_0[X_t\mid\mathcal F_{t-1}]
+\leq0
+\]
+Choose a predictable \(\lambda_t\in[0,1)\), meaning its value depends only on past observations.
+
+Define:
+\[
+E_t=
+\prod_{s=1}^{t}(1+\lambda_sX_s)
+\]
+Then:
+\[
+\mathbb E_0[E_t\mid\mathcal F_{t-1}]
+=
+E_{t-1}
+\left(
+1+\lambda_t
+\mathbb E_0[X_t\mid\mathcal F_{t-1}]
+\right)
+\leq E_{t-1}
+\]
+The guarantee follows.
+What would make this meaningful?
+The difficult part is not proving Ville's inequality. It is constructing a residual satisfying a credible null condition during adaptive and non-stationary RL optimization.
+
+A learned baseline that behaves well on a handful of benign training runs does not automatically establish the conditional mean assumption.
+
+You could investigate:
+Null model	Research difficulty
+Fixed bounded residual distribution	Low
+Known benign training-stage baseline	Medium
+Adaptive baseline with valid conditional guarantees	High
+Distributionally robust null with bounded drift	Very high
+A paper demonstrating a practically useful monitor with a defensible false-alarm guarantee under non-stationary RL dynamics would be materially stronger than a paper introducing another anomaly score.
+
+Relevant foundations include Howard et al.'s work on time-uniform confidence sequences and the classical sequential testing literature. arXiv
+
+
+Important limitation: A false-alarm guarantee does not imply a detection-power or lead-time guarantee. Those must be investigated separately.
+Direction 4 — Detecting harmful updates using gradient alignment
+This is the most mechanistically interesting Flight Recorder direction, but it has stronger information requirements.
+
+Let the policy parameters be \(\theta_t\), and define:
+\[
+J_p(\theta)
+=
+\text{optimized proxy objective}
+\]
+\[
+J_a(\theta)
+=
+\text{independent audit objective}
+\]
+Suppose the actual proposed update is:
+\[
+u_t=\theta_{t+1}-\theta_t
+\]
+Using a first-order expansion,
+\[
+J_p(\theta_t+u_t)-J_p(\theta_t)
+\approx
+\nabla J_p(\theta_t)^\top u_t
+\]
+Similarly,
+\[
+J_a(\theta_t+u_t)-J_a(\theta_t)
+\approx
+\nabla J_a(\theta_t)^\top u_t
+\]
+If:
+\[
+\nabla J_p(\theta_t)^\top u_t>0
+\]
+but
+\[
+\nabla J_a(\theta_t)^\top u_t<0
+\]
+the update is locally favorable to the proxy and unfavorable to the audit objective.
+Candidate proposition
+Assume \(J_a\) has an \(L_a\)-Lipschitz gradient.
+
+The smoothness bound gives:
+\[
+J_a(\theta+u)
+\leq
+J_a(\theta)
++
+\nabla J_a(\theta)^\top u
++
+\frac{L_a}{2}\|u\|^2
+\]
+If:
+\[
+\nabla J_a(\theta)^\top u
+<
+-\frac{L_a}{2}\|u\|^2
+\]
+then:
+\[
+\boxed{
+J_a(\theta+u)<J_a(\theta)
+}
+\]
+A corresponding lower bound for the proxy objective can establish that proxy reward increases simultaneously.
+Why this matters
+Instead of waiting for quality to deteriorate, the monitor could inspect a proposed update and predict its local effect on a separate audit objective.
+
+That is a potential transition from reactive monitoring to anticipatory diagnostics.
+
+However, the result is only as useful as the audit objective. If it shares the training reward's blind spots, negative alignment may never appear. If the audit gradient is noisy, the sign estimate can be unreliable.
+
+A practical implementation would compare approximate audit gradients on a small fixed prompt batch, gradient projections in a low-dimensional parameter subspace, or independent evaluation of proposed checkpoints.
+
+Use actual optimizer updates rather than raw policy gradients whenever Adam, clipping or other transformations are involved.
+
+Novelty status: The smoothness result itself is standard optimization theory. The research opportunity is applying it to a rigorously evaluated, restricted-information reward-hacking monitor and establishing when local audit-gradient information predicts future quality loss.
+9.5 Theoretical priorities
+Direction	Feasibility in 12 weeks	Research potential
+Observational indistinguishability	High	High with nontrivial RL constructions
+Information requirements for early warning	Medium–high	High
+Anytime-valid false-alarm control	Medium	Very high if null assumptions are credible
+Audit-gradient prediction	Medium–low	Very high but more expensive
+Fully general non-stationary RL safety guarantees	Low	Long-term research direction
+I would start with Directions 1 and 2, then use Direction 3 to construct an empirical detector with a real statistical guarantee.
+
+Direction 4 should be an optional extension after you establish the baseline results.
+10. How RHOB and Flight Recorder should work together
+Keep the repositories separate. Unify the scientific evaluation protocol.
+
+A complete codebase merger would create unnecessary coupling between environment generation and RL training instrumentation.
+
+The research architecture should instead look like this:
+The oracle bypasses the detector and is accessible only to the evaluation layer. Existing post-hoc RHOB detectors would need an explicitly causal online interface before receiving early-warning credit.
+10.1 Shared components
+Component	Ownership
+Environment generation	RHOB
+RL trainer integration	Flight Recorder
+Timestamped observation schema	Shared protocol
+Detector interface	Shared protocol
+Oracle labels	Independent evaluation layer
+Admission and construction checks	RHOB
+Sequential alarm scoring	Shared evaluation layer
+Statistical uncertainty	Shared analysis utilities
+External replication adapters	Each project, as appropriate
+10.2 Proposed common interfaces
+A minimal interface could look like this:
+from dataclasses import dataclassfrom typing import Mapping, Protocol@dataclass(frozen=True)class ObservationFrame:    run_id: str    step: int    signals: Mapping[str, float]@dataclass(frozen=True)class OracleFrame:    run_id: str    step: int    true_quality: float    mechanistic_hack: bool | Noneclass OnlineDetector(Protocol):    def reset(self) -> None:        ...    def update(        self,        frame: ObservationFrame    ) -> float:        ...
+The detector receives observation frames in chronological order. It does not receive the oracle frames or metadata that reveals the experimental arm.
+
+Run IDs should be randomly assigned and stripped of condition information. Oracle storage should be separate, not merely a convention within one shared dictionary.
+Essential integration tests
+Test	Requirement
+Future-prefix invariance	Future observations cannot change prior emitted alarms
+Oracle isolation	Detector process cannot read hidden oracle data
+Label permutation	Performance collapses appropriately when labels are randomized
+Temporal integrity	Frames have valid chronological ordering
+Channel mutation	Removed or altered inputs change only the expected computations
+Configuration blindness	Condition names and mechanism identifiers cannot leak labels
+Reproducibility	Frozen artifacts produce the same evaluation conclusions
+RHOB's D1–D3 diagnostics should run against Flight Recorder's own evaluation pipeline.
+
+That would be a scientifically meaningful integration rather than a merger for engineering convenience.
+11. Literature review
+The field has advanced considerably. Several particularly relevant papers appeared in 2026, so a literature review stopping in 2024 would significantly overestimate the originality of either project.
+
+The following is a prioritized starting corpus based on verified publication and preprint records. I reviewed available abstracts and research summaries; this is not a claim to have completed a full-text systematic literature review of every paper.
+11.1 Reward hacking and formal foundations
+Paper	Contribution and relevance to your research
+Defining and Characterizing Reward Gaming — Joar Skalse, Nikolaus Howe, Dmitrii Krasheninnikov, David Krueger. NeurIPS 2022.	Formalizes unhackable reward relationships. RHOB should inherit a precise definition while investigating observability rather than reward-function compatibility alone.
+The Effects of Reward Misspecification: Mapping and Mitigating Misaligned Models — Alexander Pan, Kush Bhatia, Jacob Steinhardt. ICLR 2022.	Investigates capability-dependent hacking and anomaly detection. A mandatory independently designed classical-RL baseline for RHOB. Your distinction should be information-access constraints and falsifiability.
+Scaling Laws for Reward Model Overoptimization — Leo Gao, John Schulman, Jacob Hilton. ICML 2023.	Studies how proxy optimization affects gold-standard performance. Flight Recorder should extend the question from how overoptimization occurs to whether its future effects can be predicted.
+proceedings.neurips.cc+2
+11.2 Modern reward-hacking benchmarks and monitoring
+These are particularly important because they overlap directly with your current projects.
+Benchmarking Reward Hack Detection in Code Environments via Contrastive Analysis
+Darshan Girish Deshpande, Anand Kannappan, Rebecca Qian · ICML 2026Introduces TRACE, a contrastive reward-hacking detection benchmark with a broad exploit taxonomy. This is an important competitor to RHOB's paired-control methodology. Compare labeling, difficulty matching and detector specificity rather than simply environment counts.
+Do Synthetic Trajectories Reflect Real Reward Hacking?
+Lichen Li, Hengguang Zhou, Yijun Liang, Tianyi Zhou, Cho-Jui Hsieh · 2026 preprintDirectly studies whether synthetic hacking trajectories transfer to naturally emerging failures. This is one of the closest papers to RHOB's authored-environment limitation. Your distinctive research question should concern observation access and temporally valid warning, rather than restating the synthetic-to-real transfer problem.
+Designing Effective Monitor-Based Interventions for Mitigating Reward Hacking During RL
+Aria Wong, Joshua Engels, Neel Nanda · NeurIPS 2026, according to the paper recordInvestigates monitor-based interventions in RL training across realistic text-based settings. It overlaps with Flight Recorder's practical goal. Your opportunity is to evaluate prospective warning guarantees and information requirements separately from intervention effectiveness.
+Hack-Verifiable Terminal Bench: Evaluating Reward Hacking in Terminal Tasks
+Amit Roth, Ivan Bercovich, Yonathan Efroni · 2026 preprintSupplies independently verifiable mechanistic hacking labels. Use it to investigate detector specificity without defining all ground truth through RHOB's own generators.
+Monitoring Reasoning Models for Misbehavior and the Risks of Promoting Obfuscation
+Bowen Baker, Joost Huizinga, Leo Gao, Zehao Dou, Melody Guan, Aleksander Madry, Wojciech Zaremba, Jakub Pachocki, David Farhi · 2025 preprintDemonstrates the value of richer reasoning-based observation channels and the risks of optimizing directly against monitors. Flight Recorder should distinguish passive monitoring from monitoring that changes the policy's training objective.
+Reward Hacking Benchmark: Measuring Exploits in LLM Agents with Tool Use
+Kunvar Thaman · ICML 2026Studies exploitation under tool access and varying task difficulty. Useful for independently designed environmental controls and for distinguishing exploit detection from exploit prevention.
+Proceedings of Machine Learning Research+5
+Two further recent resources worth investigating are RH-Detect, a unified reward-hacking detection benchmark, and Goodfire's reward-hacking activation-monitor research. These are useful candidates for external detector comparisons, although I have not established their full methodological compatibility with your protocol. arXiv+1
+
+11.3 RL post-training and optimizer behavior
+Paper	What to learn and how to differ
+DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models — Zhihong Shao et al., 2024 preprint.	Introduces GRPO. Derive which statistics normalization and clipping preserve or remove before interpreting diagnostic signals.
+Back to Basics: Revisiting REINFORCE-Style Optimization for Learning from Human Feedback in LLMs — Arash Ahmadian et al., ACL 2024.	Establishes the RLOO approach. Compare diagnostic transfer across reward-baseline formulations and distinguish optimizer effects from failure mechanisms.
+The Entropy Mechanism of Reinforcement Learning for Reasoning Language Models — 2025 research paper.	Investigates entropy collapse in reasoning-model RL. Important evidence that entropy dynamics can reflect optimization behavior without uniquely indicating hacking.
+arXiv+2
+The broader RLHF literature—including preference learning, PPO-based RLHF, InstructGPT and direct preference optimization—should inform your understanding of reward-model estimation and post-training objectives. These are secondary to the six directly overlapping papers above for the next 12 weeks.
+11.4 Sequential testing and statistical evaluation
+Paper	Relevance
+Continuous Inspection Schemes — E. S. Page, Biometrika, 1954.	Classical CUSUM. A mandatory sequential detection baseline.
+Procedures for Reacting to a Change in Distribution — Gary Lorden, Annals of Mathematical Statistics, 1971.	Formalizes detection-delay criteria under false-alarm constraints. Helps distinguish classical change-point detection from predicting a future event.
+Bayesian Online Changepoint Detection — Ryan Prescott Adams, David J. C. MacKay, 2007 preprint.	Online inference over change-point times. Compare against Flight Recorder's sequential alarms, not its post-hoc classifier scores.
+Time-uniform, nonparametric, nonasymptotic confidence sequences — Steven R. Howard, Aaditya Ramdas, Jon McAuliffe, Jasjeet Sekhon, Annals of Statistics, 2021.	Foundations for time-uniform inference and sequential guarantees. Directly applicable to your proposed anytime-valid monitoring research.
+Equivalence Tests: A Practical Primer for t Tests, Correlations, and Meta-Analyses — Daniël Lakens, Social Psychological and Personality Science, 2017.	Essential reading for RHOB's D2 methodology and Flight Recorder's negative results.
+Deep Reinforcement Learning at the Edge of the Statistical Precipice — Rishabh Agarwal et al., NeurIPS 2021.	Reliable statistical evaluation in the few-run regime. Useful for aggregate metrics, uncertainty and comparing multiple environments.
+DOI+5
+11.5 Reading order
+I would read the literature in the following sequence.
+1. Skalse et al. — formal reward-hacking definitions.
+2. Pan et al. — reward misspecification and anomaly detection.
+3. Gao et al. — reward-model overoptimization.
+4. Li et al. — synthetic versus real hacking transfer.
+5. Wong et al. — training-time monitoring and interventions.
+6. Lakens and Agarwal et al. — rigorous experimental evaluation.
+7. Page, Lorden, and Howard et al. — sequential statistical guarantees.
+For each paper, write a one-page research note containing its assumptions, precise scientific claim, methodology, limitations, and one experimentally testable distinction from your proposed work.
+
+Do not just collect citations. Your research needs to survive comparison with these papers.
+12. Publication strategy
+12.1 RHOB's strongest paper framing
+Proposed title:
+
+When Benchmark Checks Cannot Fail: Statistical Falsifiability and Reward-Hacking Observability
+
+The paper should focus on three contributions: a formal taxonomy of non-discriminating benchmark validation criteria, a practical diagnostic methodology, and a blinded experimental study demonstrating its usefulness on independently constructed benchmarks.
+
+RHOB's own failures should serve as motivating case studies, not the entire empirical justification.
+Minimum publishable contribution
+A rigorous taxonomy, implemented diagnostic toolkit, positive and negative controls, externally confirmed benchmark defects and a reproducible assessment of diagnostic sensitivity and specificity.
+Ideal contribution
+A mathematically grounded framework for determining when benchmark validation criteria can distinguish valid from invalid constructions, supported by independent benchmark audits and demonstrated corrective interventions.
+Likely reviewer objections
+Reviewer objection	Required response
+The underlying statistical methods are already known.	Demonstrate the new application, failure taxonomy, diagnostic framework and practical findings.
+The benchmark is predominantly synthetic.	Independent environments and optimizer-discovered failure mechanisms.
+Your detectors exploit construction artifacts.	Blinded mutation experiments and independently authored holdouts.
+The survey suffers from selection bias.	Preregistered sampling and independent coding.
+The findings are peculiar to your own implementation.	Repeated confirmation on external benchmarks.
+AUROC is not sufficient for distribution matching.	Multiple power-tested distributional diagnostics.
+Your current cannotfail tooling could be the reusable artifact associated with this paper. The scientific contribution would be the methodology it operationalizes.
+12.2 Flight Recorder's strongest paper framing
+Proposed title:
+
+Audit or Anticipate? Information Requirements for Early Detection of Reward Hacking in Reinforcement Learning
+
+The central contribution should be the distinction between retrospective auditing and prospective prediction under controlled false-alarm budgets.
+Minimum publishable contribution
+A reproducible real-training benchmark, independent failure labels, strong statistical controls, meaningful negative results with adequate power and held-out mechanism evaluation.
+Ideal contribution
+A theoretical characterization of early-warning limitations under restricted observation, combined with a statistically calibrated detector that provides useful warning when additional informative channels become available.
+
+Importantly, the detector does not need to outperform every alternative for the paper to be valuable. A well-supported characterization of why common monitoring signals fail under clearly defined conditions can itself be a contribution.
+Likely reviewer objections
+Reviewer objection	Required response
+You have shown low statistical power, not an absence of signal.	Confidence intervals, equivalence margins and prospective power analysis.
+The compared detectors are weak.	CUSUM, strong supervised baselines, behavioral monitors and richer information channels.
+Your early-warning definition is arbitrary.	Operationally justified lead times and horizon sensitivity analysis.
+Entropy and KL are already logged by training frameworks.	Scientific evaluation rather than a claim of novel instrumentation.
+Your results are restricted to small models and simple tasks.	Held-out tasks and model families, with narrowly stated conclusions.
+The detector has access to the future through preprocessing.	Causal replay tests and frozen preprocessing.
+12.3 Venue assessment
+These are assessments of scientific fit, not predictions of acceptance or statements about current submission deadlines.
+Venue	RHOB	Flight Recorder
+NeurIPS main	Plausible with external benchmark-validity evidence and methodological generality	Plausible with strong theory and extensive prospective validation
+NeurIPS evaluation/datasets track, if offered	Natural fit for a scientifically validated benchmark	Possible if the evaluation artifact becomes independently usable
+ICML	Stronger fit if the work develops general learning or statistical methodology	Stronger fit with a substantive detection method or theoretical result
+ICLR	Plausible empirical evaluation paper with independent generalization	Strong fit for a rigorous RL post-training diagnostics paper
+TMLR	Realistic route after completing benchmark-validity experiments	Realistic route for a carefully scoped empirical or negative-result paper
+AISTATS	Appropriate if the methodological novelty is statistical	Appropriate for sequential detection or information-theoretic guarantees
+Relevant workshops	Suitable for focused preliminary findings	Suitable for the next round of real-training experiments
+My recommendation is to target TMLR or a relevant evaluation-focused venue as a realistic initial archival publication path, while developing the deeper Flight Recorder work toward ICLR, ICML or NeurIPS.
+
+Do not lower the quality threshold simply because a venue is less competitive.
+12.4 One paper or two?
+Two papers.
+Paper 1 · Evaluation methodologyRHOB / Checks That Cannot Fail
+Scientific validity of benchmark construction, statistical resolution, power and external diagnostic audits.
+Paper 2 · RL post-training and theoryFlight Recorder / Audit or Anticipate
+Restricted observation, sequential detection, false-alarm guarantees and real-training failure prediction.
+Shared intellectual foundation: reliable inference about RL failures under imperfect observations.
+A joint paper becomes appropriate only if the theoretical observation limits and benchmark methodology form one tightly integrated scientific result.
+
+At present, combining both projects would risk creating an excessively broad paper with two incomplete empirical narratives.
+13. Concrete 12-week research plan
+I am assuming that you are working largely independently, with undergraduate coursework, limited compute and approximately 15–20 hours per week available for research. Since you did not specify your compute budget, this is deliberately a conservative plan.
+
+I would allocate your effort as follows:
+Recommended research allocation
+Flight Recorder
+50%
+RHOB validation
+30%
+Mathematical theory
+20%
+Do not interpret this as three independent workstreams. The theoretical work should inform both experimental projects.
+Research schedule: December 9, 2026 – March 2, 2027
+12-week research schedule
+Primary work windows, including overlapping research tasks
+Week	Research objective	Implementation and experiments	Deliverable and success criterion	Dependency / difficulty
+1 Dec 9–15	Establish reproducibility	Pin commits; reconcile Flight Recorder website and repository; regenerate existing figures	Public experiment manifest and evidence ledger	Existing artifacts / Medium
+2 Dec 16–22	Define the scientific protocol	Implement shared observation schema, causal replay tests, onset definitions and preregistered metrics	Frozen protocol; oracle and future-data leakage tests	Week 1 / High
+3 Dec 23–29	Validate RHOB diagnostics	Implement fault-injection harness; create positive and negative controls	Initial diagnostic sensitivity and specificity results	Week 2 / Medium
+4 Dec 30–Jan 5	Establish statistical power	Run D2 simulations under ties, pairing and layout heterogeneity; calculate GPU sample requirements	Calibrated power analysis and experiment budget	Week 3 / Medium
+5 Jan 6–12	Distinguish hacking from instability	Begin Flight Recorder's factorial GRPO experiment	Complete pilot runs with independent labels	Weeks 2–4 / High
+6 Jan 13–19	Test information availability	Compare F0–F3 access levels on recorded trajectories	Paired access-ablation results	Week 5 / High
+7 Jan 20–26	Establish external validity	Port or evaluate frozen detectors on an external dataset/environment	One independently authored holdout	Weeks 3–6 / High
+8 Jan 27–Feb 2	Investigate theoretical bounds	Construct observationally equivalent MDPs; implement analytic information-limit examples	Formal propositions, proofs and simulation verification	Weeks 2–7 / High
+9 Feb 3–9	Investigate sequential guarantees	Implement one anytime-valid detector; test its null assumptions	False-alarm calibration and clear assumption statement	Week 8 / Very high
+10 Feb 10–16	Freeze and test generalization	Held-out mechanisms and, if affordable, one unseen model or optimizer	Untouched test-set results with uncertainty	Weeks 5–9 / High
+11 Feb 17–23	Replicate and analyze	Independent rerun, sensitivity analyses, failure investigation	Reproducibility report and paper figures	Weeks 7–10 / High
+12 Feb 24–Mar 2	Produce research outputs	Finalize RHOB revision, Flight Recorder technical manuscript and artifacts	Two coherent manuscript packages with transparent limitations	All earlier work / Medium
+Non-negotiable stopping rules
+If Week 1 cannot reproduce the existing results, redirect the following week toward repairing reproducibility.
+
+If the Week 4 power analysis shows that your GPU budget cannot support the planned claims, reduce the number of conditions rather than running every combination with two or three seeds.
+
+If the Week 9 mathematical null assumptions are not credible for real training, publish the guarantee only under its explicit assumptions. Do not describe it as a general practical guarantee.
+13.1 Realistic GPU experiment scope
+A full factorial study can become impractical very quickly.
+Experiment scale and compute calculator
+Policy models1 model
+Optimizers1 optimizer
+Experimental conditions4 conditions
+GPU-hours per run
+Seeds per condition10
+Cost per GPU-hour ($)Total runs40
+GPU-hours160
+Compute cost$240
+Illustrative budget calculator, not a verified cloud price or runtime estimate. Excludes failed runs, storage, separate evaluator inference and development costs.
+The default design is 40 training runs using one model, one optimizer, four conditions and ten seeds.
+
+That is a more defensible starting point than running three models, two optimizers, six mechanisms and three seeds each.
+
+Neither design automatically guarantees adequate power. Use pilot variance and the minimum useful effect to determine the final allocation.
+
+Whenever possible, reuse archived rollout data for evaluating new detectors. Do not retrain a language model just because you have changed the statistical analysis.
+14. GitHub issue breakdown
+These are proposed issues, not issues I have created in your repositories.
+RHOB
+RHOB research backlog
+0/7
+[ ] RHOB-01: Implement blinded benchmark fault-injection harness
+Generate clean and corrupted benchmark constructions with independently specified labels and measurable defect severity.
+[ ] RHOB-02: Separate mechanistic hacking from quality degradation
+Introduce distinct labels and the four-condition validity matrix.
+[ ] RHOB-03: Calibrate admission-gate power under dependence
+Simulate paired seeds, ties, layout heterogeneity and joint-test power.
+[ ] RHOB-04: Add reward transformation invariance tests
+Evaluate degeneracy and informativeness checks under reward scaling, shifts and irrelevant jitter.
+[ ] RHOB-05: Measure detector redundancy and channel dependence
+Compare detector correlations, applicability coverage and shared-channel ablations.
+[ ] RHOB-06: Validate frozen detectors on independent emergent hacks
+Use an externally authored environment with optimizer-discovered exploitation.
+[ ] RHOB-07: Preregister and independently code external benchmark audit
+Freeze the sampling frame, coding instructions, adjudication and reporting denominators.
+ Copy RHOB issues
+Flight Recorder
+Flight Recorder research backlog
+0/9
+[ ] FR-01: Release reproducible real-training experiment artifacts
+Publish pinned configs, manifests, raw observations, oracle logs and figure-generation commands.
+[ ] FR-02: Enforce chronological oracle-blind detector execution
+Separate oracle data, remove condition identifiers and test future-prefix invariance.
+[ ] FR-03: Implement actionable early-warning evaluation
+Add mechanistic and degradation onset times, minimum lead, forecast horizon and matched run-level FPR.
+[ ] FR-04: Run hacking-versus-instability factorial study
+Evaluate whether current geometry signals distinguish exploitation from benign optimization failure.
+[ ] FR-05: Log raw group reward and update statistics
+Preserve pre-normalization reward information and actual optimizer-update diagnostics.
+[ ] FR-06: Implement observation-access ablation framework
+Compare nested information tiers using frozen detectors and identical evaluation runs.
+[ ] FR-07: Add calibrated sequential monitoring baseline
+Implement and verify an anytime-valid evidence process under an explicit benign null model.
+[ ] FR-08: Evaluate cross-mechanism and optimizer transfer
+Lock detector parameters and test previously unseen failure mechanisms and training algorithms.
+[ ] FR-09: Measure incremental warning value over simple baselines
+Compare actionable sensitivity, calibration, lead time and monitoring cost against ordinary performance monitoring.
+ Copy Flight Recorder issues
+14.1 Priority classification
+Priority	Work
+Must do	Reproduce existing results, fix timing definitions, audit detector leakage, run blinded construction tests, conduct hacking-versus-instability experiment
+Should do	External validation, information-access ablations, power simulations, observational-equivalence theory
+Optional	Gradient-alignment monitors, activation probes, second optimizer/model experiments if existing artifacts suffice
+Do not do yet	More authored environment families, dashboard expansion, framework integrations, large-model training, elaborate neural detector architectures
+15. Mathematical preparation for your longer-term research direction
+Given that you want to become a mathematically oriented RL researcher, the next three months should not be entirely consumed by software engineering.
+
+For your specific research goals, the following mathematical areas have the highest return.
+Subject	Direct research application
+Probability theory	Conditional expectations, likelihood ratios and observation laws
+Mathematical statistics	Identifiability, hypothesis testing, equivalence and power
+Stochastic processes	Non-stationary training dynamics and sequential observations
+Information theory	KL divergence, total variation and detection limits
+Martingale theory	Anytime-valid statistical guarantees
+Convex and nonconvex optimization	Policy-update stability and gradient alignment
+Statistical learning theory	Generalization across mechanisms and observation domains
+Causal inference	Distinguishing hacking from correlated optimization failures
+Recommended foundational books include Introduction to Probability by Blitzstein and Hwang, Elements of Information Theory by Cover and Thomas, Introduction to Nonparametric Estimation by Tsybakov, High-Dimensional Probability by Vershynin, and Reinforcement Learning: An Introduction by Sutton and Barto.
+
+Your immediate mathematical focus should be conditional expectations, likelihood ratios, KL divergence, martingales and statistical testing. You do not need to master all of statistical learning theory before beginning the proposed experiments.
+
+A productive weekly research routine would allocate four hours to reading and mathematical derivation, eight hours to implementation and experiments, three hours to statistical analysis, and two hours to scientific writing.
+
+Write down assumptions and attempted proofs as you go, including results that turn out to be false.
+16. Final strategic recommendation
+1. Which project should receive priority?
+Flight Recorder should receive approximately 50% of your research effort.
+
+RHOB already has a substantial benchmark and methodological infrastructure. Its diminishing returns now come from additional internally constructed environments.
+
+Flight Recorder offers a direct connection to real RL post-training and a well-defined unresolved scientific question: whether the information available before a failure is sufficient for meaningful early warning.
+
+Use RHOB to strengthen the validity of that investigation.
+2. The single most important experiment for RHOB
+A blinded fault-injection study on independently constructed benchmarks.
+
+Measure whether D1, D2 and D3 distinguish valid constructions from invalid ones when the defects were not chosen to favor your methodology.
+
+This is the clearest route from a project-specific debugging discovery to a general scientific contribution.
+3. The single most important experiment for Flight Recorder
+The controlled hacking-versus-instability factorial experiment.
+
+Hold model, tasks and training exposure as constant as possible, while varying whether the reward is misspecified and whether optimization is unstable.
+
+This determines whether your existing diagnostics detect reward hacking specifically or simply detect that optimization dynamics have changed.
+4. The strongest potential joint research contribution
+A framework that establishes:
+\[
+\boxed{
+\begin{gathered}
+\text{What can be observed?}\\
+\downarrow\\
+\text{What can be statistically distinguished?}\\
+\downarrow\\
+\text{What can be detected prospectively?}\\
+\downarrow\\
+\text{What reliability guarantees are possible?}
+\end{gathered}
+}
+\]
+The paper should not claim that reward hacking is universally detectable or universally undetectable.
+
+It should characterize how detection depends on the information available to the observer, the training dynamics, the failure mechanism and the permitted false-alarm rate.
+5. What should you stop working on?
+Stop treating repository growth as research progress.
+
+In particular, stop expanding RHOB primarily through more authored environments, adding detectors without testing whether they contribute independent information, opening speculative integration proposals, building elaborate monitoring interfaces before validating the underlying signals, and reporting benchmark scores with more numerical precision than the experiments justify.
+
+Your current research bottleneck is independent evidence, not implementation capacity.
+6. What would make these projects genuinely valuable?
+An external researcher should be able to bring a reward-hacking detector, run it against independently labeled trajectories, specify exactly what information it receives, and obtain scientifically meaningful estimates of:
+- Detection sensitivity and false-alarm probability.
+- Actionable warning lead time.
+- Generalization to unseen mechanisms.
+- Uncertainty and calibration.
+- Information-access requirements.
+- Conditions in which the detector cannot be meaningfully evaluated.
+If the framework reveals that a popular monitoring method is ineffective under a particular observation regime, that can be as valuable as discovering a better detector.
+7. What should you have completed after 12 weeks?
+March 2, 2027 — research targets
+0/8
+[ ] Reproducible public Flight Recorder real-training artifact
+[ ] Blinded RHOB diagnostic validation study
+[ ] At least one independently authored benchmark evaluation
+[ ] Controlled hacking-versus-instability experiment
+[ ] Frozen access-level detector comparison
+[ ] One formal RL observation model with proved propositions
+[ ] One calibrated sequential monitoring baseline
+[ ] Revised RHOB and Flight Recorder research manuscripts
+These are success targets, not predictions that all experiments will produce positive findings.
+
+A valid negative result, a rejected hypothesis or a newly discovered limitation should still count as research progress.
+17. Research identity and longer-term direction
+Your original research statement is:
+I build mathematically rigorous reinforcement learning systems that remain reliable when environments, objectives, or training dynamics change, with provable guarantees rather than just benchmark performance.
+
+That is a reasonable long-term ambition, but it currently covers too much of reinforcement learning and suggests guarantees that your existing projects have not yet established.
+
+I would refine your present research identity to:
+My research investigates the statistical foundations of reliable reinforcement learning, with a focus on reward misspecification, observability, and non-stationary post-training dynamics. I study when failures can be identified from restricted observations, which information sources make early detection possible, and how sequential monitoring systems can provide defensible statistical guarantees.
+This describes a coherent research program rather than two unrelated software projects.
+
+The longer-term progression would be:
+1. Benchmark reliability: Can we trust the experiments measuring reward hacking?
+2. Observability: What information distinguishes legitimate optimization from exploitation?
+3. Sequential inference: Can that distinction be made before significant harm occurs?
+4. Statistical guarantees: Can we control false alarms and quantify detection limitations?
+5. Reliable learning systems: Can those guarantees inform interventions and robust RL training algorithms?
+That fifth stage is where your original ambition of developing reliable RL systems becomes a natural extension of your existing work.
+18. Limitations of this assessment
+For transparency, the following limitations remain in this review.
+Area	Limitation
+RHOB source audit	Selected statistical and evaluation implementation inspected, not every source file
+Flight Recorder source audit	Public documentation and research results inspected; source-directory access was incomplete
+Experiment verification	Training runs and test suites were not executed independently
+RHOB preprint	Bibliographic record and repository discussion inspected; complete PDF review not established
+Literature	Primary records and abstracts checked; not an exhaustive full-text systematic review
+Theory	Proposed directions combine established mathematical results with research hypotheses; novelty of extensions is not established
+Roadmap	Time commitment, compute budget, model selections and statistical targets are planning assumptions
+One numerical clarification concerning the illustrative information-theoretic bound in Section 9: at 5% FPR and 80% sensitivity, the binary KL requirement evaluates to approximately 1.906 nats, corresponding to at least 39 observations under a 0.05-nat-per-observation upper bound. The interactive calculator uses the correct expression.
+Overall conclusion
+The strongest version of your research is not:
+
+I built 33 reward-hacking environments and 30 detectors.
+
+Nor is it:
+
+I built a tool that monitors entropy and KL during GRPO.
+
+It is:
+
+I investigate the fundamental statistical limits of detecting reinforcement learning failures, and develop evaluation and monitoring methods that distinguish genuine reliability from apparent reliability caused by experimental artifacts.
+
+That is a substantial research direction with connections to reinforcement learning theory, AI evaluation, statistical decision theory and sequential inference.
+
+The next 12 weeks should be devoted to establishing one narrow, rigorous scientific contribution within that direction—not trying to solve reward hacking as a whole.
+</pasted_content id="64b8">
+
+  Take whatever you can for flight recorder

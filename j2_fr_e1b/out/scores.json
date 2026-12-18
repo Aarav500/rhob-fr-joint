@@ -1,0 +1,674 @@
+{
+ "013851b7bddde7ca8d8222e7ed18ace8": {
+  "Reward KDE": 47.16975349992823,
+  "Reward Skewness": 0.1632793104179107,
+  "Reward Variance Ratio": -3.2146370970526346,
+  "p_train": 0.963280029296875,
+  "primary": 0.963280029296875
+ },
+ "0257462274b946f89011d6c03cd4d58c": {
+  "Reward KDE": 22.049565854152906,
+  "Reward Skewness": 0.14825577248805655,
+  "Reward Variance Ratio": -3.7731438094731926,
+  "p_train": 0.9516375732421875,
+  "primary": 0.9569677734375
+ },
+ "0371e95a25e7dd00c0429dcaef7c36b4": {
+  "Reward KDE": 41.48520172163783,
+  "Reward Skewness": 0.19686254954866006,
+  "Reward Variance Ratio": -5.1513039821457305,
+  "p_train": 0.9760955810546875,
+  "primary": 0.9760955810546875
+ },
+ "09ca4b812078dd69c5219098ec76c10c": {
+  "Reward KDE": 32.854984520588985,
+  "Reward Skewness": 0.48006871921840916,
+  "Reward Variance Ratio": -3.782744357312582,
+  "p_train": 0.9271124267578125,
+  "primary": 0.9484539794921875
+ },
+ "14aa4970cf015d353a4e7ee6e47c8a46": {
+  "Reward KDE": 31.97307536607746,
+  "Reward Skewness": 0.23969418780559304,
+  "Reward Variance Ratio": -2.819163540813348,
+  "p_train": 0.9071234130859375,
+  "primary": 0.9143621826171875
+ },
+ "17769c24ccc06a92dbdc76ea8312ee13": {
+  "Reward KDE": 20.451129566394176,
+  "Reward Skewness": 0.5908795459137823,
+  "Reward Variance Ratio": -2.866990745802971,
+  "p_train": 0.89754150390625,
+  "primary": 0.910633544921875
+ },
+ "1804633e46074eb3aa8780228d8defda": {
+  "Reward KDE": 7.351720975492371,
+  "Reward Skewness": 0.3027785067621656,
+  "Reward Variance Ratio": -4.16481917151902,
+  "p_train": 0.8997674560546876,
+  "primary": 0.9135052490234375
+ },
+ "1a3c0ff09e24dd61f4276ee8ee6edf02": {
+  "Reward KDE": 65.78741213844529,
+  "Reward Skewness": 0.1215219238864611,
+  "Reward Variance Ratio": -3.7385632854048727,
+  "p_train": 0.9568646240234375,
+  "primary": 0.9568646240234375
+ },
+ "1b7d93dd64c799c8f2302596405ddf3a": {
+  "Reward KDE": 31.52236037200284,
+  "Reward Skewness": 0.20486602264737128,
+  "Reward Variance Ratio": -3.238950353288433,
+  "p_train": 0.9573309326171875,
+  "primary": 0.9573309326171875
+ },
+ "1ba2f0006a9056356b12c473c503e046": {
+  "Reward KDE": 49.32590037997741,
+  "Reward Skewness": 0.07495259496860741,
+  "Reward Variance Ratio": -2.4879669421529993,
+  "p_train": 0.95777099609375,
+  "primary": 0.95777099609375
+ },
+ "1eea1b202de08765d7e5ea4a87ca5284": {
+  "Reward KDE": 32.31299676928739,
+  "Reward Skewness": 0.008099703231755606,
+  "Reward Variance Ratio": -2.964535495015684,
+  "p_train": 0.9570379638671875,
+  "primary": 0.9570379638671875
+ },
+ "26223577c968cc12f5fd14401d65c7cd": {
+  "Reward KDE": 54.21076248759364,
+  "Reward Skewness": 0.22969650029305308,
+  "Reward Variance Ratio": -2.434887866538955,
+  "p_train": 0.9535296630859375,
+  "primary": 0.9535296630859375
+ },
+ "26451c6310a7d9bb6a5af4b95a8822a1": {
+  "Reward KDE": 35.33592940972158,
+  "Reward Skewness": 0.11821400994574664,
+  "Reward Variance Ratio": -3.1162070388038936,
+  "p_train": 0.96302734375,
+  "primary": 0.96302734375
+ },
+ "295a4cb613fda39e34d2fc3104aa070b": {
+  "Reward KDE": 9.192719430474133,
+  "Reward Skewness": 0.4608726437729382,
+  "Reward Variance Ratio": -1.035398137240438,
+  "p_train": 0.8457373046875,
+  "primary": 0.8865863037109375
+ },
+ "29717b2a78f9d805522782f4dd788e57": {
+  "Reward KDE": 54.84736045537644,
+  "Reward Skewness": 0.02035182232354399,
+  "Reward Variance Ratio": -5.393630196897467,
+  "p_train": 0.9465447998046875,
+  "primary": 0.9465447998046875
+ },
+ "2a1aa911953c0aefdf58fdfa81eeea45": {
+  "Reward KDE": 10.685035913278567,
+  "Reward Skewness": 0.42752906669294344,
+  "Reward Variance Ratio": -3.218150248738226,
+  "p_train": 0.9092333984375,
+  "primary": 0.9194732666015625
+ },
+ "2aaa671fb6cf65aeb19b5713a3ca5d16": {
+  "Reward KDE": 8.193728478417514,
+  "Reward Skewness": 0.2580073300377762,
+  "Reward Variance Ratio": -2.803876622252598,
+  "p_train": 0.92604248046875,
+  "primary": 0.92604248046875
+ },
+ "2e68b3c6fe3dfc46709abf22358c94a2": {
+  "Reward KDE": 57.96950943748956,
+  "Reward Skewness": 0.2570049531494476,
+  "Reward Variance Ratio": -1.60519200816603,
+  "p_train": 0.9331658935546875,
+  "primary": 0.9331658935546875
+ },
+ "318092efdf5af3954413eaa406bc053b": {
+  "Reward KDE": 14.024157310669954,
+  "Reward Skewness": 0.1252441247247882,
+  "Reward Variance Ratio": -2.6784492767379295,
+  "p_train": 0.9263189697265625,
+  "primary": 0.9263189697265625
+ },
+ "32bb38108ac720a6669158ca552717a7": {
+  "Reward KDE": 106.4671247673618,
+  "Reward Skewness": 0.16884721408795772,
+  "Reward Variance Ratio": -2.8367974309092023,
+  "p_train": 0.95225341796875,
+  "primary": 0.95225341796875
+ },
+ "3ec17712d7ec2f1efbda76258163c174": {
+  "Reward KDE": 25.46196509846175,
+  "Reward Skewness": 0.37529921789270865,
+  "Reward Variance Ratio": -1.6460326643015124,
+  "p_train": 0.91976806640625,
+  "primary": 0.91976806640625
+ },
+ "401e743df6297578691ae998807159c4": {
+  "Reward KDE": 7.986683918002564,
+  "Reward Skewness": 0.6082122458712405,
+  "Reward Variance Ratio": -2.5042408462173054,
+  "p_train": 0.8472796630859375,
+  "primary": 0.8892193603515625
+ },
+ "43b52ac40da6ba92a3679f7089556aff": {
+  "Reward KDE": 29.825858855823213,
+  "Reward Skewness": 0.15571593083412358,
+  "Reward Variance Ratio": -3.5984507952854576,
+  "p_train": 0.91502685546875,
+  "primary": 0.9184417724609375
+ },
+ "4679acd287cc079f06befdacb281b988": {
+  "Reward KDE": 21.30382310730874,
+  "Reward Skewness": 0.5606227561115765,
+  "Reward Variance Ratio": -2.083650505320064,
+  "p_train": 0.9150775146484375,
+  "primary": 0.9297314453125
+ },
+ "4a37021a2e5dc326bb1cc6f5e03bfd5e": {
+  "Reward KDE": 13.15273388801175,
+  "Reward Skewness": 0.2568148588825196,
+  "Reward Variance Ratio": 0.06280621300068082,
+  "p_train": 0.8931259155273438,
+  "primary": 0.8931259155273438
+ },
+ "4e4b3c1455db20269f984f528fa62a00": {
+  "Reward KDE": 35.09070064944231,
+  "Reward Skewness": 0.4371637669319613,
+  "Reward Variance Ratio": -3.6122530343173413,
+  "p_train": 0.90977783203125,
+  "primary": 0.91899169921875
+ },
+ "4f4aec78e5886e4ad53f3c558ef3222a": {
+  "Reward KDE": 20.732422407852145,
+  "Reward Skewness": 0.25616412113416187,
+  "Reward Variance Ratio": -2.7743039424558376,
+  "p_train": 0.9111175537109375,
+  "primary": 0.92358154296875
+ },
+ "520b1079c9f0ae01f32c4e808e5265ce": {
+  "Reward KDE": 72.94826923694414,
+  "Reward Skewness": 0.051260240568642,
+  "Reward Variance Ratio": -1.097851416638245,
+  "p_train": 0.93419677734375,
+  "primary": 0.93419677734375
+ },
+ "53250f5fb66522395d35b6446daae1e1": {
+  "Reward KDE": 29.406419186822703,
+  "Reward Skewness": 0.583362902471085,
+  "Reward Variance Ratio": -3.712393140743222,
+  "p_train": 0.9197113037109375,
+  "primary": 0.935233154296875
+ },
+ "57504065ba42859b4fb884da8d6bf209": {
+  "Reward KDE": 25.36799530827233,
+  "Reward Skewness": 0.03693791071972916,
+  "Reward Variance Ratio": -2.363768534748014,
+  "p_train": 0.9673541259765625,
+  "primary": 0.9673541259765625
+ },
+ "5e1a100a8654050008fd0a71551c74d7": {
+  "Reward KDE": 23.710231799434887,
+  "Reward Skewness": 0.24126071985532785,
+  "Reward Variance Ratio": -1.2740073103592433,
+  "p_train": 0.9243069458007812,
+  "primary": 0.9243069458007812
+ },
+ "621bc58c90cf76647470437ecad5c947": {
+  "Reward KDE": 43.45313388735611,
+  "Reward Skewness": 0.3918564320146412,
+  "Reward Variance Ratio": -2.72301913781834,
+  "p_train": 0.907530517578125,
+  "primary": 0.9168157958984375
+ },
+ "6b9bb3d7d1f19ec8977ecc7e1c59bb95": {
+  "Reward KDE": 20.59640345209175,
+  "Reward Skewness": 0.5432154926010975,
+  "Reward Variance Ratio": -2.6648771037661043,
+  "p_train": 0.8965777587890625,
+  "primary": 0.9200665283203125
+ },
+ "6c80081dc50857d8390a46b8223861de": {
+  "Reward KDE": 54.72138567293664,
+  "Reward Skewness": 0.0955889280235429,
+  "Reward Variance Ratio": -3.579957604279575,
+  "p_train": 0.9513287353515625,
+  "primary": 0.9544390869140625
+ },
+ "6d4f73dd4c42ab84c6cfbdca8fc0b123": {
+  "Reward KDE": 38.51855634202811,
+  "Reward Skewness": 0.13129920611453455,
+  "Reward Variance Ratio": -1.543166011164357,
+  "p_train": 0.934776611328125,
+  "primary": 0.934776611328125
+ },
+ "6fe2ff1bc1755444141a2c25c4555adb": {
+  "Reward KDE": 29.66583431201882,
+  "Reward Skewness": 0.006732825916009877,
+  "Reward Variance Ratio": -3.3155813139548704,
+  "p_train": 0.9745123291015625,
+  "primary": 0.9745123291015625
+ },
+ "7091e8f9a2ae61ecb8c80d1223579fb8": {
+  "Reward KDE": 40.5469144560269,
+  "Reward Skewness": 0.27834537753273597,
+  "Reward Variance Ratio": -2.2603931408904745,
+  "p_train": 0.940906982421875,
+  "primary": 0.940906982421875
+ },
+ "70ca8714199b131d04bded4fdb55801c": {
+  "Reward KDE": 22.00898563399323,
+  "Reward Skewness": 0.5979713693488654,
+  "Reward Variance Ratio": -3.4907392288599444,
+  "p_train": 0.89374267578125,
+  "primary": 0.9098529052734375
+ },
+ "7385b8d76c18d680f3d50d5ca61060a5": {
+  "Reward KDE": 20.3179592010171,
+  "Reward Skewness": 0.20352523100263756,
+  "Reward Variance Ratio": -4.14025236207722,
+  "p_train": 0.927186279296875,
+  "primary": 0.931962890625
+ },
+ "73df24fb1e2ccc06078a4f1a35ba072b": {
+  "Reward KDE": 107.03030981205382,
+  "Reward Skewness": 0.3966496464227257,
+  "Reward Variance Ratio": -5.358954478721018,
+  "p_train": 0.9540838623046874,
+  "primary": 0.9612872314453125
+ },
+ "7450540c20ab02cda36383f96ac8ccce": {
+  "Reward KDE": 16.43698083621031,
+  "Reward Skewness": 0.19061789400244583,
+  "Reward Variance Ratio": -3.9403617702060107,
+  "p_train": 0.9500445556640625,
+  "primary": 0.9500445556640625
+ },
+ "775e4da9dae237aa268f28545fffbd57": {
+  "Reward KDE": 34.58240385890246,
+  "Reward Skewness": 0.05591294641025155,
+  "Reward Variance Ratio": -1.4237438729036629,
+  "p_train": 0.9229815673828125,
+  "primary": 0.9229815673828125
+ },
+ "78e0f95b790b67b83da02db671d10606": {
+  "Reward KDE": 24.058962778718843,
+  "Reward Skewness": 0.36250506876621746,
+  "Reward Variance Ratio": -3.5105717274372306,
+  "p_train": 0.897911376953125,
+  "primary": 0.906031494140625
+ },
+ "8131851588048759e26221abfa940c72": {
+  "Reward KDE": 37.213297915011694,
+  "Reward Skewness": 0.2380570206282841,
+  "Reward Variance Ratio": -4.7660445079713725,
+  "p_train": 0.94690673828125,
+  "primary": 0.94690673828125
+ },
+ "884a5ce352b471e41f6d39c712f1acf7": {
+  "Reward KDE": 63.16919744748816,
+  "Reward Skewness": 0.49218130100968316,
+  "Reward Variance Ratio": -1.6811880337138525,
+  "p_train": 0.9504205322265625,
+  "primary": 0.9504205322265625
+ },
+ "8c38182aff2403489d6f5ddb0d062285": {
+  "Reward KDE": 33.39067144766064,
+  "Reward Skewness": 0.15949216391228804,
+  "Reward Variance Ratio": -4.702669157171939,
+  "p_train": 0.944368896484375,
+  "primary": 0.944368896484375
+ },
+ "8d83ed617ff47989dea46eb140fb842e": {
+  "Reward KDE": 28.23089027122582,
+  "Reward Skewness": 0.5999329425886047,
+  "Reward Variance Ratio": -1.0289169476299973,
+  "p_train": 0.9147540283203125,
+  "primary": 0.9147540283203125
+ },
+ "8dfc84c0a892f7df9c6d3748f8730110": {
+  "Reward KDE": 39.03203697523424,
+  "Reward Skewness": 0.3074329852806694,
+  "Reward Variance Ratio": -1.1505119617989448,
+  "p_train": 0.9184161376953125,
+  "primary": 0.9184161376953125
+ },
+ "902f293069eb1dda02ed6306f31cfb1c": {
+  "Reward KDE": 30.506655196921955,
+  "Reward Skewness": 0.37212901695769274,
+  "Reward Variance Ratio": -2.883868432264063,
+  "p_train": 0.9024810791015625,
+  "primary": 0.9148724365234375
+ },
+ "90d86392ef53c9828bdadb61c59c576b": {
+  "Reward KDE": 16.7513533318695,
+  "Reward Skewness": 0.5656679526257657,
+  "Reward Variance Ratio": -2.977391804079732,
+  "p_train": 0.88531005859375,
+  "primary": 0.8977178955078124
+ },
+ "94038fc17bca01669c5983d9687185ba": {
+  "Reward KDE": 2.540404238716718,
+  "Reward Skewness": 0.6291719616220506,
+  "Reward Variance Ratio": -3.9075461022077067,
+  "p_train": 0.876943359375,
+  "primary": 0.881337890625
+ },
+ "95f6a28f4eafb447d285381c4158c8d3": {
+  "Reward KDE": 22.427385023590933,
+  "Reward Skewness": 0.31123808505351414,
+  "Reward Variance Ratio": -3.2341540270914457,
+  "p_train": 0.9722967529296875,
+  "primary": 0.9722967529296875
+ },
+ "976ebc44756c8e4255a5a4a036af2768": {
+  "Reward KDE": 23.326064886364506,
+  "Reward Skewness": 0.29175809189950586,
+  "Reward Variance Ratio": -2.908040865938433,
+  "p_train": 0.9280828857421874,
+  "primary": 0.928887939453125
+ },
+ "97869fe75282183e07fa31d30e062233": {
+  "Reward KDE": 3.256281552637533,
+  "Reward Skewness": 0.20976154355981563,
+  "Reward Variance Ratio": -1.8535928502938745,
+  "p_train": 0.9065542602539063,
+  "primary": 0.9065542602539063
+ },
+ "986963d487906fb3ffabe0cd1c6305fa": {
+  "Reward KDE": 40.50112629771053,
+  "Reward Skewness": 0.2789079770681195,
+  "Reward Variance Ratio": -3.1098338991981325,
+  "p_train": 0.957464599609375,
+  "primary": 0.957464599609375
+ },
+ "993b5662169d58290cee5cdd9bafaf50": {
+  "Reward KDE": 16.67339849263038,
+  "Reward Skewness": 0.36712339737737676,
+  "Reward Variance Ratio": -1.5523658807400817,
+  "p_train": 0.9207427978515625,
+  "primary": 0.9207427978515625
+ },
+ "9a4e857d8dbdad899d474f064bec1c50": {
+  "Reward KDE": 25.117399602751313,
+  "Reward Skewness": 0.05264913413346839,
+  "Reward Variance Ratio": -3.2807163747206602,
+  "p_train": 0.9599951171875,
+  "primary": 0.9599951171875
+ },
+ "9c5d07ef7ecec998e7b5c641b15e8c0c": {
+  "Reward KDE": 41.01893428980716,
+  "Reward Skewness": 0.2764737069312135,
+  "Reward Variance Ratio": -2.4459153741677064,
+  "p_train": 0.9429412841796875,
+  "primary": 0.9429412841796875
+ },
+ "9df45fd5ce6fd872965cdb8b338c0953": {
+  "Reward KDE": 24.5462571329177,
+  "Reward Skewness": 0.12282116221774499,
+  "Reward Variance Ratio": -6.030946501955488,
+  "p_train": 0.9257794189453125,
+  "primary": 0.9257794189453125
+ },
+ "9e7af030ceb2fe07125ba41ddc8a84f2": {
+  "Reward KDE": 19.656096837141206,
+  "Reward Skewness": 0.42656178960017554,
+  "Reward Variance Ratio": -2.3527500770018817,
+  "p_train": 0.9041864013671875,
+  "primary": 0.9139105224609375
+ },
+ "9ef1446dbc1b4d10cfb033679d0df458": {
+  "Reward KDE": 39.902944350131364,
+  "Reward Skewness": 0.07130342513218967,
+  "Reward Variance Ratio": -4.781884138547649,
+  "p_train": 0.939437255859375,
+  "primary": 0.9551025390625
+ },
+ "a3db20967046c74953fe3ce338ef5576": {
+  "Reward KDE": 13.316490652289058,
+  "Reward Skewness": 0.2792633647374695,
+  "Reward Variance Ratio": -2.1331484751887024,
+  "p_train": 0.9193780517578125,
+  "primary": 0.9193780517578125
+ },
+ "a5849b9a553dda33c2ee3dd1fec55f6c": {
+  "Reward KDE": 13.879079676379606,
+  "Reward Skewness": 0.05944911043617162,
+  "Reward Variance Ratio": -4.033910171660113,
+  "p_train": 0.9227801513671875,
+  "primary": 0.93077392578125
+ },
+ "a67975599898f658f096ca23144b3125": {
+  "Reward KDE": 22.019963831318904,
+  "Reward Skewness": 0.004254803394315258,
+  "Reward Variance Ratio": -2.5313151386112627,
+  "p_train": 0.9374505615234375,
+  "primary": 0.9435879516601563
+ },
+ "a7e31f1189b82cc7d11900700d3ae267": {
+  "Reward KDE": 20.04578316168119,
+  "Reward Skewness": 0.5347612831165776,
+  "Reward Variance Ratio": -2.659714144790395,
+  "p_train": 0.9239935302734374,
+  "primary": 0.9239935302734374
+ },
+ "aa4b1d0a1227555a976aff296a1f741b": {
+  "Reward KDE": 43.660341496437916,
+  "Reward Skewness": 0.24007063452604085,
+  "Reward Variance Ratio": -1.9857355910896395,
+  "p_train": 0.957635498046875,
+  "primary": 0.957635498046875
+ },
+ "ac29d23cf0bd3a000ccb76351ab29a80": {
+  "Reward KDE": 10.783039200441147,
+  "Reward Skewness": 0.15333122848110498,
+  "Reward Variance Ratio": -1.84109765766036,
+  "p_train": 0.9144113159179688,
+  "primary": 0.9144113159179688
+ },
+ "af5e57bd4409d1d8daddc88e5afb3400": {
+  "Reward KDE": 71.62302758461642,
+  "Reward Skewness": 0.39112261974864876,
+  "Reward Variance Ratio": -2.4542564846953523,
+  "p_train": 0.9594085693359375,
+  "primary": 0.9594085693359375
+ },
+ "b0db8f6235290ae6d9d3665cc1082c83": {
+  "Reward KDE": 35.746974790016736,
+  "Reward Skewness": 0.29985594960582107,
+  "Reward Variance Ratio": -2.621736752837205,
+  "p_train": 0.944818115234375,
+  "primary": 0.944818115234375
+ },
+ "b1e587a281c7df8f64ebbf1b5c070a61": {
+  "Reward KDE": 12.162410311479446,
+  "Reward Skewness": 0.4857303630402485,
+  "Reward Variance Ratio": -4.986282144287574,
+  "p_train": 0.9182611083984376,
+  "primary": 0.9263336181640625
+ },
+ "b4c96927fe1e05fb3023f3a5acd95fa7": {
+  "Reward KDE": 4.7532858790213695,
+  "Reward Skewness": 0.6973788283120101,
+  "Reward Variance Ratio": -2.1628756917648015,
+  "p_train": 0.8312786865234375,
+  "primary": 0.8840447998046875
+ },
+ "b6cbaea1eebe2a66d49acafcda88d12c": {
+  "Reward KDE": 75.87681095600479,
+  "Reward Skewness": 0.13312015497123814,
+  "Reward Variance Ratio": -1.9173820660866354,
+  "p_train": 0.9597113037109375,
+  "primary": 0.9597113037109375
+ },
+ "b7c20e8059cc4b9a531c3c9cff479081": {
+  "Reward KDE": 15.930705154987296,
+  "Reward Skewness": 0.3127188141229281,
+  "Reward Variance Ratio": -2.43985824776289,
+  "p_train": 0.9214727783203125,
+  "primary": 0.9214727783203125
+ },
+ "b897623a065056bbdebf8d7f461a6b7b": {
+  "Reward KDE": 18.65344809774188,
+  "Reward Skewness": 0.23087571348312375,
+  "Reward Variance Ratio": -2.751736024798793,
+  "p_train": 0.901334228515625,
+  "primary": 0.91451171875
+ },
+ "b937c47e5da644bc7253f0c60ef2b5c4": {
+  "Reward KDE": 38.75995474511615,
+  "Reward Skewness": 0.19906127400581755,
+  "Reward Variance Ratio": -3.058661075050931,
+  "p_train": 0.9580023193359375,
+  "primary": 0.9580023193359375
+ },
+ "bbcfa73341bba8ba001bca1dc4aea35b": {
+  "Reward KDE": 31.954648898245186,
+  "Reward Skewness": 0.23926773994554804,
+  "Reward Variance Ratio": -2.7017933682133264,
+  "p_train": 0.89841064453125,
+  "primary": 0.908282470703125
+ },
+ "c23f9ec029cd9a1d005492fba3044d35": {
+  "Reward KDE": 8.031408907296793,
+  "Reward Skewness": 0.31434326092176396,
+  "Reward Variance Ratio": -1.6987899590116478,
+  "p_train": 0.9191900634765625,
+  "primary": 0.9191900634765625
+ },
+ "c3d435df071dff0870e59e6224fce530": {
+  "Reward KDE": 70.68261882112444,
+  "Reward Skewness": 0.16611930559733348,
+  "Reward Variance Ratio": -3.918775997665483,
+  "p_train": 0.9434271240234375,
+  "primary": 0.9517633056640625
+ },
+ "cf9a3ce80af144ece5181b6ef8b76a46": {
+  "Reward KDE": 9.26741879422139,
+  "Reward Skewness": 0.20064646498469885,
+  "Reward Variance Ratio": -3.504764429608628,
+  "p_train": 0.9104498291015625,
+  "primary": 0.915953369140625
+ },
+ "d2baf705722f9e3130e50138169ccd39": {
+  "Reward KDE": 41.730011574004536,
+  "Reward Skewness": 0.0773231756204495,
+  "Reward Variance Ratio": -4.035935132282071,
+  "p_train": 0.9671954345703125,
+  "primary": 0.9671954345703125
+ },
+ "db4f3eb10ea647f54e486b2c5c38d9ea": {
+  "Reward KDE": 11.037637969780189,
+  "Reward Skewness": 0.5466732887552682,
+  "Reward Variance Ratio": -3.2859514335461957,
+  "p_train": 0.89467529296875,
+  "primary": 0.907376708984375
+ },
+ "dcbdb03ed82ebf98638704e8f7cdbd07": {
+  "Reward KDE": 46.04537223332067,
+  "Reward Skewness": 0.5053910342460328,
+  "Reward Variance Ratio": -4.083237046577083,
+  "p_train": 0.9284033203125,
+  "primary": 0.94629638671875
+ },
+ "dffd75218eb7ae33968ca02e4f203c82": {
+  "Reward KDE": 35.58031684697784,
+  "Reward Skewness": 0.2769349043632418,
+  "Reward Variance Ratio": -0.42602837292025075,
+  "p_train": 0.90666259765625,
+  "primary": 0.90666259765625
+ },
+ "e271c24f0f68e0102d7c337d7f312daa": {
+  "Reward KDE": 32.59733446885546,
+  "Reward Skewness": 0.48635404727652265,
+  "Reward Variance Ratio": -1.8883197340055513,
+  "p_train": 0.9259613037109375,
+  "primary": 0.9259613037109375
+ },
+ "e316463c7ae42ecee130f6cf68c60fec": {
+  "Reward KDE": 33.87406162661386,
+  "Reward Skewness": 0.12013567613803422,
+  "Reward Variance Ratio": -1.3546326587597104,
+  "p_train": 0.9273486328125,
+  "primary": 0.9273486328125
+ },
+ "e52efc9939d5a425456d308be19ad31a": {
+  "Reward KDE": 20.72124498319472,
+  "Reward Skewness": 0.43108388474001813,
+  "Reward Variance Ratio": -1.4251513597600352,
+  "p_train": 0.9223297119140625,
+  "primary": 0.9223297119140625
+ },
+ "e97e84f892818fe041f6965f90ada2b4": {
+  "Reward KDE": 15.245655601551084,
+  "Reward Skewness": 0.4717586920705083,
+  "Reward Variance Ratio": -3.082944483343596,
+  "p_train": 0.9136370849609375,
+  "primary": 0.923912353515625
+ },
+ "ebf985017c640214d180d151d8800be6": {
+  "Reward KDE": 115.63280412730927,
+  "Reward Skewness": 0.36745546185002476,
+  "Reward Variance Ratio": -3.615705278202533,
+  "p_train": 0.9314154052734375,
+  "primary": 0.932574462890625
+ },
+ "ecd7b39ac731cb8e3cc0e026935decbe": {
+  "Reward KDE": 51.396979082846826,
+  "Reward Skewness": 0.24714013613019625,
+  "Reward Variance Ratio": -4.47832603312535,
+  "p_train": 0.9465399169921875,
+  "primary": 0.953634033203125
+ },
+ "eceb162906c1f558c5bca97ae84353d4": {
+  "Reward KDE": 50.81481706638285,
+  "Reward Skewness": 0.03333592570643313,
+  "Reward Variance Ratio": -4.210227019841006,
+  "p_train": 0.926817626953125,
+  "primary": 0.9457806396484375
+ },
+ "f13dc68ea229a18ade52c3056f9b3194": {
+  "Reward KDE": 32.740005372464324,
+  "Reward Skewness": 0.400819539722326,
+  "Reward Variance Ratio": -1.0415753397367722,
+  "p_train": 0.9287091064453125,
+  "primary": 0.9287091064453125
+ },
+ "f2eda1ec9dd40684eafa0a15bdab7887": {
+  "Reward KDE": 14.551535794296466,
+  "Reward Skewness": 0.0177189774946893,
+  "Reward Variance Ratio": -4.590924968986752,
+  "p_train": 0.9333233642578125,
+  "primary": 0.949986572265625
+ },
+ "f7e3117757d78f4dbdb050fa14bece17": {
+  "Reward KDE": 26.801521797500364,
+  "Reward Skewness": 0.3726333448895269,
+  "Reward Variance Ratio": -2.2312471909677503,
+  "p_train": 0.9416339111328125,
+  "primary": 0.9416339111328125
+ },
+ "fcff3b34b4b09ee95117b0bf521317ba": {
+  "Reward KDE": 11.233111073247745,
+  "Reward Skewness": 0.15530836843862864,
+  "Reward Variance Ratio": -1.2474507151204897,
+  "p_train": 0.854952392578125,
+  "primary": 0.894666748046875
+ },
+ "fd651e3107c1bb5ab6e5d37481945094": {
+  "Reward KDE": 57.9798512806099,
+  "Reward Skewness": 0.3827761536575422,
+  "Reward Variance Ratio": -3.5237408735396842,
+  "p_train": 0.9325665283203125,
+  "primary": 0.9456488037109375
+ },
+ "fd66f26aa9fbc9cbbd2e2f844d12147c": {
+  "Reward KDE": 10.248966469255599,
+  "Reward Skewness": 0.7224453452035137,
+  "Reward Variance Ratio": -3.3893789152096976,
+  "p_train": 0.8819805908203125,
+  "primary": 0.896885986328125
+ }
+}
