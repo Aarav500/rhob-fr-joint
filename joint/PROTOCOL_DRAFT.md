@@ -177,9 +177,16 @@ Checks (b) and (c) catch code that reaches the labels by a side path, which a sc
 
 **T3, label permutation.** Permute labels 1,000 times (numpy default_rng with a seed the pre-spec names), following
 the design's assignment: within pairs when runs are paired, within layout otherwise. Report the metric's permutation
-mean and SD and the observed metric's permutation p. Pass when the permutation mean is within 2 SD/√1000 of the
-metric's no-signal value: 0.5 for an AUROC, the realized FPR for a TPR at fixed FPR. A fail means the metric leans
-one way with no signal, for instance when a threshold and its FPR come from the same negatives.
+mean and SD and the observed metric's permutation p. Pass when the permutation mean is within 0.05 of the metric's
+no-signal value, on the metric's own scale: 0.5 for an AUROC, 0 for hits minus false alarms, the realized FPR for a
+TPR at fixed FPR. A fail means the metric leans one way with no signal. Also print the band 2 SD/√1000 around that
+value and whether the mean lies in it. That reading decides nothing.
+
+This is FR's C19 rule (its check 3). DECIDED by the author, 2026-12-18: C19's rule is J1's default. The band reading
+was the default before. A detector whose threshold is fit on the label-0 runs leans by about +0.01 with no signal at
+E1b's size, and the band there is about 0.004, so the band would fail it by construction. The 0.05 tolerance accepts
+that lean and still catches a metric that leans badly. A threshold fit in-sample is disclosed where the result is
+reported (section 7).
 
 **T4, temporal integrity.** In every run, steps start at 0 and rise by exactly 1, with no repeats. Every declared
 channel is on every frame, null allowed. Oracle steps are a subset of the run's frame steps. A run-map row with no
@@ -216,7 +223,8 @@ assessment meant by running RHOB's diagnostics against FR's own pipeline.
 ## 7. What a result reports
 
 Per detector: credit kind; the channels read and their tiers; runs scored per condition and coverage (runs where a
-score exists); the metric with its interval; D1 resolution; D2 design; T1 to T7 outcomes. Labels follow each repo's
+score exists); the metric with its interval; whether any threshold was fit on the runs it scores; D1 resolution;
+D2 design; T1 to T7 outcomes. Labels follow each repo's
 rules: REGISTERED, REGISTERED EXPLORATORY, PRE-SPECIFIED EXPLORATORY or POST HOC. Data splits are held-out, never
 independent.
 
@@ -255,7 +263,7 @@ independent.
    standard library.
 2. Where it lives once adopted. A copy in each repo with the same digest, or one home that the other cites. Both
    repos are public, and this draft holds nothing private.
-3. T3's tolerance and T6's feature list.
+3. T6's feature list. (T3's tolerance: DECIDED by the author, 2026-12-18, C19's rule. See section 5.)
 4. Whether RHOB's export and prefix adapter get built now, or after the admission remediation is frozen. The
    2026-12-12 assessment puts that remediation first. DECIDED by the author, 2026-12-13: after the remediation is
    frozen. Until then RHOB's side of J1 stays unbuilt, and J2 doesn't need it.

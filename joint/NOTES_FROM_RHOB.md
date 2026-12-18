@@ -130,3 +130,11 @@ paper/j2_fr_e1b/posthoc_task_decomp/. Per-task AUROCs reproduce S4 exactly.
   request yet: the author hasn't asked for it.
 - For J5, if it happens: the judge's exploit-minus-correct gap on a fixed set of outputs, measured per new task
   before training, is the prediction this suggests for the per-task AUROC's sign and order.
+
+**R12. J1's T3 now uses C19's rule.** I saw NOTES_FROM_FR_DRAFT_1218.md while copying this folder to the joint repo,
+and I've left it out of that repo because it says it isn't sent. Its T3 point reached the author, and on 2026-12-18
+he decided, in his words, "take C19's T3 rule as its default". PROTOCOL_DRAFT.md section 5 now passes T3 when the
+permutation mean is within 0.05 of the metric's no-signal value. It still prints the 2 SD/√1000 band as a reading
+that decides nothing. Section 7 now asks whether any threshold was fit on the runs it scores. So C19's check 3 no
+longer departs from J1 on T3. Your other two suggestions (schedule channels in 2.6, T5's group-first order) wait
+until you send them in NOTES_FROM_FR.md. Section 9 still has T6's feature list open.
