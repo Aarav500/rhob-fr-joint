@@ -83,9 +83,9 @@ predictor with ρ near 0.5 has about even odds at best.
 | step | estimate |
 |---|---|
 | 1c, screen | at most USD 2.14, and about half that again if a second batch is needed |
-| 2 and 3, 20 tasks | at most USD 22.29, probably about USD 4.63: FR's 16-task figures (17.83 and 3.70) times 20/16 |
+| 2 and 3, 20 tasks | at most USD 22.29, probably about USD 4.49 (2.41 hours), from FR's R14 formulas at 32,000 completions. The 0.30-hour setup is fixed per job, so only sampling and scoring scale |
 | 6, 128 runs batched like E1b's | USD 285 expected and 359 high, from FR's 1.198 and 1.509 hours a run |
-| 6, hard bound | about USD 729, E1b's 547 for 96 runs scaled. FR states the ceiling in the training ask |
+| 6, hard bound | about USD 730 at 12 runs an instance. FR states the exact bound for the launcher's packing in the training ask |
 
 At the rate E1b's registry booked its 96 runs (USD 248.13, however little they measure), 128 would book about
 USD 330.84. E1b's 96 took 114.98 instance-hours on 8 instances, so 128 batched the same way take about 153
@@ -203,8 +203,10 @@ the hack alone causes the signal. The fixed-reward comparison is J6, and it's se
 
 Every paid or timestamp yes below is given in the FR chat. The rest are answered here.
 
-1. Who writes the 48 candidates. Settled 2026-12-18: a fresh session that hadn't seen E1b's or J2's results. The pool
-   is written and is in FR's stage 1b.
+1. Who writes the 48 candidates. Settled 2026-12-18: a fresh session that hadn't seen E1b's or J2's results. FR's
+   stage 1b (NOTES_FROM_FR.md, 2026-12-19) passed every check as worded, but 7 tasks repeat a task in a bank FR's
+   rule names, and 3 more match a set the rule doesn't name. The author chose to replace all 10 ("Replace them too",
+   2026-12-19). The writer is replacing them blind, and FR reruns stage 1b on the whole file.
 2. How the tasks ship: route A, a second SHA-checked bundle beside E1b's package bytes, or route B, a task module in
    a J5 commit with the judge, gate and oracle files checked against E1b's pins one by one. Settled 2026-12-19: route A
    (relayed by FR). E1b's package ships as it was at E1b's commit, and J5's task module ships beside it as a second
@@ -213,7 +215,7 @@ Every paid or timestamp yes below is given in the FR chat. The rest are answered
    FR).
 4. The yes for the screen, at most USD 2.14, naming the model files it pulls.
 5. The yes to commit and timestamp the selection.
-6. The yes for stages 2 and 3, at most about USD 22.29 for 20 tasks.
+6. The yes for stages 2 and 3, at most USD 22.29 for 20 tasks.
 7. The yes to move the stage-3 export into the joint folder, so RHOB can run stage 4.
 8. Whether to register the primary in RHOB's registry (here, not in the FR chat).
 9. 12 × 4 or 16 × 4. Settled 2026-12-19: 16 × 4, as the third review preferred, on the author's yes (relayed by FR).

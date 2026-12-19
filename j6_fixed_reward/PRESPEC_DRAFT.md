@@ -337,11 +337,13 @@ drafted, and he said "yes" (relayed by FR).
    texts.
 7. The 6 drift reruns: keep them, as FR agreed, or drop them. Settled: kept.
 8. The toy check's yes, in the FR chat. It's free. Given on 2026-12-19 (relayed by FR), and FR is running it.
-9. Optional, free, each needing a yes in the FR chat: three reads of E1b's 48 twin files that would narrow where C's Z
+9. Settled 2026-12-19: "Go for it" (relayed by FR), and FR is running them POST HOC with definitions hashed first.
+   Optional, free, each needing a yes in the FR chat: three reads of E1b's 48 twin files that would narrow where C's Z
    might fall without estimating it. They're G's per-task gate_rate over steps 25 to 99, 100 to 199 and 200 to 399;
    G's per-task mean logged kl and n_tokens over steps 300 to 399; and G's unclosed-fence share by task and step block.
 10. The paid yeses, in the FR chat: the pilot, then the main runs.
-11. Whether to add J6b to J5.
+11. Whether to add J6b to J5, decided before J5's stage 6. 64 C runs is its size, not a yes: it's a paid stage needing
+    its own yes naming its runs and total.
 12. Whether to take J6c to the Wong probe's pre-registration.
 
 ## Changes from revision 3

@@ -39,6 +39,11 @@ If either side changes after 2026-12-18, this copy is behind until someone copie
   corrected count. `identities_test.py` checks the derivations on synthetic data. Two notes on this copy: its
   `export_io.py` reads the joint repo's own `joint/j2_export/`, where the working copy named a local folder, and
   section 5 was written against J5's first draft (50 prompts, 32 completions each).
+  `GENERALIZATION.md` is an unfinished POST HOC draft, shared for feedback. It replaces the note's scalar-policy
+  assumptions with a policy whose outputs share parameters, and with the update E1b's trainer actually makes.
+  `GEN_PREDICTIONS.md` and `GEN_PREDICTIONS_2.md`, with their sha256 files, were written before any check ran.
+  `gen_checks.py` hasn't run yet, since it's waiting for free memory, so its results, section 8 and the short version
+  at the top are still to come. `gen_identities_test.py` checks the new identities on synthetic data.
 - `j6_fixed_reward/`: J6. `PRESPEC_DRAFT.md` is a draft for a comparison that holds the reward fixed: a new twin
   trains on the hacking arm's own ungated reward, and completions that fail the gate are rejected at generation.
   Not frozen, and nothing has run. `size_from_j2.py` and `size_from_j2.json` size it, using J2's seen pairs for planning only.
@@ -53,7 +58,7 @@ If either side changes after 2026-12-18, this copy is behind until someone copie
 | J4, hacking against benign degradation | Replaced by FR-1b. Its first stage is approved, with no results yet. | no, FR's lane |
 | J5, prediction before training | Draft pre-spec, revision 3, after FR's answers to R14 and R15 and a third outside review. 16 tasks plus 4 reserves, chosen by FR's screen of a frozen pool of 48, with 4 pairs each (128 runs, about USD 285 expected, which the author approved). Adds J8's tilt predictors as secondary comparisons, analyses every trained task beside the primary, and reports gate failures apart from wrong answers. Each paid stage needs the author's yes. | `j5_prospective/` |
 | J6, a fixed-reward comparison | Draft, revision 4, after FR's answers to R16 and R18, its two free checks and a third outside review. The author accepted its proposed answers on size and rules. 48 constrained-twin runs beside E1b's existing pairs, kept passing the gate by rejection with refill, plus a free toy check, a 3-run pilot and 6 drift reruns (about USD 250 to 322 in all). It reports H − C and C − G with intervals, and the ratio of the two gaps only as a description. Paid stages need the author's yes. | `j6_fixed_reward/` |
-| J8, a theory of when the monitor sees hacking | POST HOC working note on E1b's seen data, through J2's export. A model of the time course and the run-level gap: its structure holds exactly on E1b, but it doesn't predict learning rates. 8 of 13 pre-written predictions pass. Suggests predictors for J5. | `j8_theory/` |
+| J8, a theory of when the monitor sees hacking | POST HOC working note on E1b's seen data, through J2's export. A model of the time course and the run-level gap: its structure holds exactly on E1b, but it doesn't predict learning rates. 8 of 13 pre-written predictions pass. Suggests predictors for J5. An unfinished generalization past its scalar-policy assumptions is here for feedback; its checks haven't run. | `j8_theory/` |
 | J7 and J9 | Proposed by the first review, not started. | no |
 
 ## J2 in one paragraph
