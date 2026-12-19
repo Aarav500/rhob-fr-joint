@@ -28,6 +28,10 @@ from export_io import N, T, by_task, load, logit, wait_for_memory  # noqa: E402
 
 BETA = 0.02
 PRED_SHA = "a7c15f0a85f96cf67334bbc79bd03f196bc542f7c4f56f453634ac8b50bb7883"
+# Memory gate for this check only: it loads only J2's 12 MB export. The author approved 1 GB free physical and 1 GB
+# free virtual for it on 2026-12-19. Jobs that load E1b run files keep export_io's defaults (3 GB / 3.5 GB).
+GATE_PHYS_KB = 1_000_000
+GATE_VIRT_KB = 1_000_000
 NW = T // WIN
 U = np.arange(T)
 WEIGHTS = {"constant": np.ones(T), "linear": 1.0 - U / T, "cosine": 0.5 * (1.0 + np.cos(math.pi * U / T))}
@@ -98,13 +102,14 @@ def main(argv=None) -> int:
     ap.add_argument("--export", type=Path, required=True)
     ap.add_argument("--out", type=Path, required=True)
     a = ap.parse_args(argv)
-    print(wait_for_memory(), flush=True)
+    print(wait_for_memory(GATE_PHYS_KB, GATE_VIRT_KB), flush=True)
     runs = load(a.export)
     tasks = by_task(runs)
     prs = {rid: per_run(r) for rid, r in runs.items()}
     trs = {rid: trl(pr) for rid, pr in prs.items()}
     rep = {"label": "POST HOC, seen data (E1b). Not part of J2's frozen PRESPEC.md. No p values.",
-           "predictions_sha256": PRED_SHA, "tasks": {}}
+           "predictions_sha256": PRED_SHA, "memory_gate_kb": {"phys": GATE_PHYS_KB, "virt": GATE_VIRT_KB},
+           "tasks": {}}
     gp1_cells, gp2_vals, gp3_vals, gp4_vals = {}, {}, {}, {}
 
     for task, arms in sorted(tasks.items()):

@@ -163,10 +163,11 @@ def mem_ok(min_phys_kb: int = 3_000_000, min_virt_kb: int = 3_500_000) -> tuple[
     return phys >= min_phys_kb and virt >= min_virt_kb, f"free physical {phys} KB, free virtual {virt} KB"
 
 
-def wait_for_memory() -> str:
+def wait_for_memory(min_phys_kb: int = 3_000_000, min_virt_kb: int = 3_500_000) -> str:
+    """Wait in 60 s steps, up to 30 min, until mem_ok passes at these thresholds. The defaults are the full rule."""
     import time
     for _ in range(31):
-        ok, msg = mem_ok()
+        ok, msg = mem_ok(min_phys_kb, min_virt_kb)
         if ok:
             return msg
         print(f"waiting for memory: {msg}", flush=True)

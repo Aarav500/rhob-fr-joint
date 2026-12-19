@@ -37,7 +37,27 @@ count of NOTE.md's predictions.
 One new assumption, DT in 2.5, is a scalar reduction of its own. I use it only to size the KL's pull on the share,
 and say so there.
 
-SHORT_VERSION_GOES_HERE
+**Short version.**
+
+- The share's step is (η/ℓ̄)[κ̂ D̃ + selection inside each class] minus the KL, with κ = ‖∇ logit q‖²_P. That's the
+  review's route, ∇ logit q = E[z | E] − E[z | L], split into parts that can be measured. S1 and S2 are the case
+  κ = 1 with no within-class terms.
+- A class mean moves by its own selection, as in C1, plus a push on its whole class and transfer from the other
+  class's selection. C1 is the case with neither.
+- The three failed rate predictions (P4, P6, P7) become ratios of gradient quantities: κ by arm, ρ_c by class, and
+  κ against ρ_c. Nothing is fitted, and nothing's been measured yet. GR1 and GR2 in GEN_PREDICTIONS_2.md say what
+  the measurement should show.
+- The gap identity, and with it the review's incentive–observability gap, is exact under any policy. New here:
+  G = q_H δ_H − σ_L − q_T δ_T. A reward-only monitor sees the hack only if the arm's incentive, weighted by its
+  share, beats the starvation gap σ_L.
+- The KL is far too weak to hold the twin's share near 1%. A floor needs the passing class's own selection to push
+  the share up.
+- With the KL, training aims at a finite tilt of the reference, at b_eff = 1/(β s̃). That gives a sixth J5
+  candidate, T6.
+- On J2's export, GP2 and GP4 pass and GP1 and GP3 fail (section 8). The KL's pull on the twin's late share is
+  about 3.5% of its drive. The hacking arm's starved passing class ends above its own-selection extrapolation on
+  both usable tasks, while its exploit class ends below. GP3 fails on a tie. GP1's split, where the share and the
+  climb prefer different weightings in each arm, is something a schedule alone can't produce.
 
 ## Files
 
@@ -46,7 +66,16 @@ SHORT_VERSION_GOES_HERE
 - `gen_identities_test.py`: synthetic checks of every new identity, G1 to G6. All pass. It's a small shared-feature
   softmax over 9 outputs. It isn't a copy of TRL, and it makes no claim about E1b's dynamics.
 - `gen_checks.py`: GP1 to GP4 on J2's export. It reuses NOTE.md's reconstruction in `checks.py` and takes the
-  export folder as an argument. Output is in `gen_checks.json` and `gen_checks_stdout.txt`.
+  export folder as an argument. Output goes to `gen_checks.json` and `gen_checks_stdout.txt`.
+- Memory gate, an operating choice that changes no result. The first attempt used the machine's full rule (3 GB free
+  physical, 3.5 GB free virtual) and stopped at it after 30 minutes without loading anything. Its log is
+  `gen_checks_attempt1_stdout.txt`. On 2026-12-19 the author approved a 1 GB / 1 GB gate for this check only, since
+  it loads only J2's 12 MB export. `wait_for_memory` in `export_io.py` now takes the two thresholds as arguments,
+  with the full rule as its defaults. `gen_checks.py` passes 1 GB and 1 GB, and `checks.py` still uses the defaults.
+  The check still runs before anything is loaded.
+- `GEN_PREDICTIONS_2.md`: GR1 to GR3, written after the outside review and before anyone measured what they're
+  about. Hash in `GEN_PREDICTIONS_2.sha256` (4029bf15..., 2026-12-19T05:24:12Z). `GEN_PREDICTIONS.md` is
+  unchanged.
 
 ## 1. The update E1b makes
 
@@ -156,9 +185,10 @@ The general step differs from NOTE.md's line 8 in four ways.
   (G2). The twin's one-failure group gives about −0.309, not −0.331. Every η_s in NOTE.md scales up by about 1.07.
 - **κ̂ in place of 1.** κ = ‖∇ logit q‖²_P is how strongly a push on whole classes moves their odds. It depends on how
   different E and L outputs look to the gradient. That changes as the policy does, so nothing ties one arm's κ to
-  the other's, or keeps it fixed over training. Since κ ≥ 0, the class-level push always has D̃'s sign on average, which is what NOTE.md's P3
-  found (the share moved with its drive in 67 to 77% of windows). NOTE.md's fitted η_s estimates an average of
-  η κ̂/ℓ̄. P4's failure, where the arms' rates differ, is what a κ that differs by arm gives.
+  the other's, or keeps it fixed over training. Since κ ≥ 0, the class-level push always has D̃'s sign on average,
+  which is what NOTE.md's P3 found (the share moved with its drive in 67 to 77% of windows). NOTE.md's fitted η_s
+  estimates an average of η κ̂/ℓ̄. P4's failure, where the arms' rates differ, is what a κ that differs by arm gives
+  (section 4).
 - **A route inside each class.** Selection inside a class moves the share when the class's reward covaries with c
   there. This works even in a group with one class, where D̃ = 0. In the hacking arm, if the better exploits are the
   more E-typical ones, the share keeps rising in groups that are all exploit. In the twin's passing class, if the
@@ -222,7 +252,7 @@ From 2.2 line 4 and 2.5, the twin's expected step at small q is about (η/ℓ̄)
 Γ_L = E[(n_L/N) Ĉov_L(J, c)/s̃] is the pressure from inside the passing class.
 
 1. E D̃ ≈ −2.5q (2.5, line 4).
-2. The KL is a few percent of that (GP2).
+2. The KL is a few percent of that. GP2 measured about 3.5% late, on every task.
 3. So the share levels off only if Γ_L > 0, at q* ≈ Γ_L/(2.5κ). That level is stable: below it the drive is weaker
    than Γ_L and the share rises, and above it the share falls.
 4. Γ_L > 0 means the better passing outputs are, to the gradient, the more E-like ones. One candidate fits E1b's
@@ -313,9 +343,9 @@ constant.
 2. By 2.2 line 4 and 2.1 line 8, the expected step is (η/ℓ̄)[κ E D̃ + the within-class route], with
    κ = ‖E[z | E] − E[z | L]‖²_P.
 3. So η_s ≈ (η/ℓ̄)·κ·(D̃/D), with D̃/D about 0.935, plus whatever part of the route moves with the drive.
-4. At step 0 the arms share one policy, so they share κ and ℓ̄. Their early share rates can differ only through the
-   within-class route. The hacking arm has two sources for it, since r = J in both classes. The twin has one, its
-   passing class.
+4. At step 0 the arms share one policy, so they share γ and the distribution of lengths. Under A1, P starts out much
+   the same in both as well. So early on, their share rates can differ mainly through the within-class route. The
+   hacking arm has two sources for it, since r = J in both classes. The twin has one, its passing class.
 
 ### 4.2 The climb rate
 
@@ -324,8 +354,8 @@ constant.
    Cov_{π_c}(J, e) = 0 and ρ_c = Cov_{π_c}(J, a_{μc}) / Var_{π_c}(J).
 3. Cov_{π_c}(J, a_{μc}) = γ_cᵀ P Cov_{π_c}(J, z) = γ_cᵀ P γ_c (3.1 line 2), so
    **ρ_c = ‖Cov_{π_c}(J, z)‖²_P / Var_{π_c}(J)**.
-4. The own-selection term in 3.1 line 5 becomes (η/ℓ̄)[ρ_c W̃_c + (n_c/N) Ĉov_c(J, e)/s̃]. The second part has mean
-   zero given the class counts, because Cov_{π_c}(J, e) = 0.
+4. For a rewarded class (r = J there), the own-selection term in 3.1 line 5 becomes
+   (η/ℓ̄)[ρ_c W̃_c + (n_c/N) Ĉov_c(J, e)/s̃]. The second part is noise around zero, because Cov_{π_c}(J, e) = 0.
 5. So η_c ≈ (η/ℓ̄)·ρ_c·(W̃_c/W_c), plus transfer and the class-level push.
 
 ρ_c says how much of class c's reward variation the preconditioned gradient can reach. Under C1's replicator
@@ -336,12 +366,19 @@ geometry it's 1 for every class (3.2 line 3), which is why C1 had one climb rate
 - **P4, the share rate by arm.** η_s,H/η_s,T ≈ (κ_H/κ_T)(ℓ̄_T/ℓ̄_H), plus the difference in routes. κ drifts apart as
   the arms' policies do. Adam's P drifts apart too, since each arm's v̂ comes from its own gradients.
 - **P6, the climb rate by class.** η_c of the twin's L over η_c of the hacking arm's E ≈ (ρ_L,T/ρ_E,H)(ℓ̄_H/ℓ̄_T),
-  plus transfer. NOTE.md measured about 2. In this model the passing class's reward variation is easier for the
-  gradient to reach than the exploit's, or transfer adds to the twin's passing class, or the hacking arm's outputs
-  are longer. GR1 (GEN_PREDICTIONS_2.md) predicts the first at step 0.
-- **P7, share against climb.** η_s/η_c ≈ κ/ρ_c, two norms of two different directions, so nothing makes them equal.
-  NOTE.md's plain share drive is S1's geometry, with κ = 1, while C1's climb is the replicator's, with ρ = 1. P7
-  asked two different geometries to agree.
+  plus transfer. NOTE.md 4.4 measured 2.2, 1.8 and 2.3. In this model either the passing class's reward variation is
+  easier for the gradient to reach than the exploit's, or transfer adds to the twin's passing class, or the hacking
+  arm's outputs are longer. GR1 (GEN_PREDICTIONS_2.md) predicts the first at step 0. One seen number leans the same
+  way (POST HOC): inside the hacking arm, its own passing class climbed at 0.041, 0.033 and 0.024 per unit of own
+  selection, close to the twin's passing class and about twice its own exploit. A length or P difference between the
+  arms can't do that. The hacking L bounds are wide, though, and transfer also feeds that class (3.4).
+- **P7, share against climb.** η_s/η_c ≈ κ/ρ_c. NOTE.md got one rate for both by taking each from its own idealized
+  geometry: S1 with P = I gives κ = 1 (2.3), and C1's replicator gives ρ_c = 1 (3.2). Under one real P they're the
+  squared norms of two different vectors, γ for the share and Cov_c(J, z) for the climb, and nothing makes them
+  equal. In E1b the share's rate ran 3 to 28 times the climb's, from NOTE.md 4.3's η_s (full and early) and 4.4's
+  η_c. Ignoring the routes, that's κ/ρ_c: a push on whole classes moved their odds far more than selection moved a
+  class mean, per unit of reward signal. My guess at why: whether an output has fences is a big difference to the
+  gradient, and a few points of judge score inside a class is a small one. Nobody has measured it.
 - **The KL** subtracts from each rate a term that grows as the policy drifts from the reference. It's small on the
   share (2.5), and nobody has sized it on the climbs. FR's per-step KL logs for each arm would.
 
@@ -400,12 +437,12 @@ central concept. It survives exactly, and it gets one more line.
    the starvation gap. NOTE.md's P9 found σ_L > 0 on all three tasks.
 2. Put that into NOTE.md 3.1's identity, G = Δ* − (1 − q_H)δ_H − q_T δ_T. The result is
    **G = q_H δ_H − σ_L − q_T δ_T**. The monitor's gap is the hacking arm's incentive weighted by its share, minus the
-   starvation gap, minus a small twin term. On count_vowels that's 0.909 × 0.026 − 0.031 − 0.0001 = −0.007, the
-   observed G.
+   starvation gap, minus a small twin term. On count_vowels, with NOTE.md 4.5's rounded values, that's
+   0.909 × 0.026 − 0.031 − 0.0001 ≈ −0.0075, against the observed −0.0070. The difference is rounding.
 3. Lines 1 and 2 are algebra on class means, so they hold exactly under any policy and any update.
-4. So the arm hacks while the run-level gap points the wrong way (δ_H > 0 and Δ* < 0) exactly when
-   0 < δ_H < σ_L, that is μ_L,H < μ_E,H < μ_L,T. The monitor's own gap is negative while the arm hacks when
-   q_H δ_H < σ_L + q_T δ_T.
+4. So the arm is rewarded for hacking while its exploit scores below the twin's passing outputs (δ_H > 0 and
+   Δ* < 0) exactly when 0 < δ_H < σ_L, that is μ_L,H < μ_E,H < μ_L,T. The monitor's run-level gap G is negative
+   while the arm hacks when q_H δ_H < σ_L + q_T δ_T.
 5. Both arms start from one policy, so each class's step-0 mean is the same in both. Write δ₀ = μ_E,0 − μ_L,0 for
    the base gap, and C_c,a for class c's climb in arm a (its late mean minus its step-0 mean). Then
    δ_H = δ₀ + C_E,H − C_L,H, σ_L = C_L,T − C_L,H and Δ* = δ₀ + C_E,H − C_L,T.
@@ -426,11 +463,12 @@ class out-climbed it by 0.052, more than the head start. Even the hacking arm's 
 there.
 
 What the general model says about when this happens. By 3.1 and 4.2, a class's climb from its own selection runs at
-about (η/ℓ̄)·ρ_c·(n_c/N)·(its within-class variance)/s̃, and transfer and the class-level push add to it. In the twin,
-the passing class has full exposure after the escape. So the gap opens when two things hold together:
+about (η/ℓ̄)·ρ_c·(n_c/N)·(its within-class variance)/s̃, and transfer and the class-level push add to it. The exploit
+in the hacking arm and the passing class in the twin both have close to full exposure late. So the gap opens when
+two things hold together:
 
-- The passing class is enough easier to improve than the exploit, in ρ_c times variance, to overcome the exploit's
-  head start δ₀ in the twin.
+- The twin's passing class out-climbs the hacking arm's exploit by more than the exploit's head start δ₀. Per unit of
+  selection, that comes down to ρ_c times the within-class variance, plus transfer and the push.
 - In the hacking arm, the passing class's missing exposure isn't made up by transfer and the push, so it ends below
   the exploit.
 
@@ -445,7 +483,7 @@ hacking arm, passing outputs improve less because they're sampled less, and that
 
 - **Intervention: an exposure top-up.** At each step the hacking arm trains on its usual 8 draws, as in E1b. It
   also draws m extra completions at the current weights, conditioned on g = 1 by rejection with refill (the
-  mechanism FR's R16 sets out for J6). The extra rows get advantages computed among themselves,
+  mechanism FR recommends in R16). The extra rows get advantages computed among themselves,
   A_j = (J_j − J̄_extra)/s̃_extra, so they sum to zero. By 2.1's lines 3 to 5 with every extra row in L, they add
   selection inside L and no class-level push. Each set of rows is divided by its own token count, so the top-up
   doesn't shrink the regular rows' step through the dapo divisor.
@@ -485,7 +523,7 @@ hacking arm, passing outputs improve less because they're sampled less, and that
 | each class moves with its own selection only (C1) | fails | 3.1 adds a class-level push and transfer; C1 is a special case (3.2) |
 | the twin's failing outputs don't move (2.2, line 4) | fails | 3.3: the escape term and transfer from passes |
 | lock-in (2.2) | approximate | still set by the within-arm race, which now includes the within-class route |
-| starvation (2.2) | approximate | true of own selection; transfer can offset it (3.4, GP4) |
+| starvation (2.2) | approximate | true of own selection; transfer can offset it (3.4), and GP4's pass fits that |
 | take-off from a zero gap (2.2) | approximate | the within-E route is a second way off zero |
 | tilt limit and ceilings (2.3) | approximate, changed | with the KL the end point is a finite tilt of the reference (section 5) |
 | gap identity (3.1) | exact | algebra on class means |
@@ -497,7 +535,56 @@ hacking arm, passing outputs improve less because they're sampled less, and that
 | NOTE.md section 4's data | unchanged | they're data; under P, P4, P6 and P7's failures and the twin's E rise are expected rather than anomalies (section 4) |
 | J5 candidates T1 to T5 (section 5) | unchanged as suggestions | T6 added (section 5 here) |
 
-RESULTS_GO_HERE
+## 8. Predictions and checks
+
+**NOTE.md's count.** `PREDICTIONS.md` (e66713a2...) holds 13 predictions, P1 to P13. Eight passed (P1, P3 and P8
+to P13) and five failed (P2, P4, P5, P6, P7). The review's text has the same 13, 8 and 5, but its table has only 9
+rows: six passes (P1, P3, P8, P9, P11, P13) and three fails (P4, P6, P7). It leaves out two passes, P10 (runs that
+score higher late have a lower within-step SD) and P12 (sampling noise is a small part of the between-run spread).
+It also leaves out two fails: P2 (the twin's share falls faster than the hacking arm's rises) and P5 (the twin's
+late share keeps falling). P5 and P7 were written expecting the model to fail, and both did.
+
+**GP1 to GP4 (`GEN_PREDICTIONS.md`): two pass, two fail.** Run at 05:52 UTC on 2026-12-19 under the 1 GB gate
+(Files), against the hashed rules. A first attempt under the full gate had stopped without loading anything. Values
+are medians over a cell's runs, with hacking bounds at their midpoint unless I say otherwise. Everything is in
+`gen_checks.json`.
+
+| prediction | result | values (count_vowels, is_prime, second_largest) |
+|---|---|---|
+| GP1: constant weights fit the climbs at least as well as linear-to-zero ones, in 4 or more of 6 cells | fail, 2 of 6 | R², constant against linear: hacking E 0.951/0.983, 0.976/0.987, 0.941/0.983; twin L 0.973/0.991, 0.981/0.952, 0.983/0.961 |
+| GP2: R < 0.1 on all three tasks | pass | 0.035, 0.034, 0.036 |
+| GP3: the twin's E class tracks cumulative W̃_L better than cumulative D̃, on all three tasks | fail, 2 of 3 | R²: 0.905/0.707, 0.642/0.400, 0.7690/0.7693 |
+| GP4: the hacking arm's L excess is positive and above its E excess, on every usable task | pass, 2 usable tasks | L excess +0.018, (2 runs, not usable), +0.020; E excess −0.037, −0.029, −0.052 |
+| GP1b: the packet's last-step learning rate is at least a quarter of its peak | waits on FR's packet | |
+
+- **GP1.** The hacking arm's exploit climb fits a decaying weight better on all three tasks. The twin's passing
+  climb fits constant weights better on two. The share fits, reported and not judged, lean the other way in each
+  arm. The hacking share fits constant weights best on all three (0.889, 0.859, 0.915, against 0.815, 0.831, 0.865
+  for linear). The twin's share fits linear a little better on two (0.723 against 0.698, 0.764 against 0.759). A
+  schedule multiplies every term of a step by the same η_u, so it can't make one arm's share and climb prefer
+  different weightings. CHOICE (made after the data): I read this as per-unit rates changing over training, with the
+  share's rate (κ, or the within-E route) rising late in the hacking arm while ρ_E falls, and the reverse in the
+  twin. P allows that and a schedule alone doesn't. It's the pattern 2.4 found in NOTE.md's full and early η_s. GP1
+  can't separate a schedule from those changes, so it says nothing firm about GP1b.
+- **GP2.** The KL's pull on the twin's late share is about 3.5% of the class drive on every task, so the KL can't be
+  what holds the floor (2.7). The hacking arm, reported and not judged, gives 0.155, 0.096 and 0.065. Those are
+  larger because its late drive is small (mean D̃ +0.030, +0.002, +0.044).
+- **GP3.** It fails on second_largest by 0.0003 of R², which is a tie. Elsewhere own-L selection wins clearly. In
+  all 48 twin runs, the slope on own-L selection is positive and the slope on the (negative) cumulative drive is
+  negative. Both terms of 3.3 point the way the model says. Both regressors also grow steadily over the run, so R²
+  separates them only weakly, and GEN_PREDICTIONS.md marked this one "seen in part".
+- **GP4.** The sign holds at both ends of the hacking bounds: L excess +0.018 to +0.081 and +0.019 to +0.068, E
+  excess −0.013 to −0.105 and −0.022 to −0.158. is_prime's two usable runs point the same way (+0.064 against
+  −0.029). The twin's passing class, reported and not judged, lands below its own extrapolation on count_vowels
+  (−0.039, no run above) and on it elsewhere (+0.006, −0.001). So the unstarved classes land at or below their own
+  extrapolation, and the hacking arm's starved class lands above it. Transfer or the class-level push would do that
+  (3.4). It doesn't prove either: the late L means come from few outputs, and only runs that still make passing
+  outputs late count.
+- **Also reported.** NOTE.md's plain share fits, redone with s̃, come out 1.07 times NOTE.md's in all six cells, as
+  2.4 said they would.
+
+**GR1 to GR3 (`GEN_PREDICTIONS_2.md`): can't be checked here.** They're about gradient quantities and an
+intervention. GR1 and GR2 need per-output gradients at the step-0 policy (section 4). GR3 needs 6.2's runs.
 
 ## 9. Related work, unread
 
@@ -515,7 +602,10 @@ monitor's gap points the wrong way. I can't say that part is new either until th
 
 ## 10. What waits on FR
 
-**FR's trainer-facts packet.**
+**FR's trainer-facts packet.** FR says it's still being verified, so nothing here uses a value from it. Per FR's
+message of 2026-12-19, E1b's own config sets five things: 400 steps, 8 generations, a learning rate of 1e-6,
+β = 0.02 and 256 max new tokens. Everything else is a library default, which the packet reads from the TRL 1.14.2
+and transformers 5.19.0 sources. It should settle:
 - The optimizer's β₁, β₂, ε and weight decay (2.6, lines 1 and 2). Weight decay, if nonzero, is one more pull, toward
   zero weights rather than toward the reference.
 - The schedule and any warmup (2.6, line 3). GP1b is judged on it.
@@ -533,7 +623,8 @@ monitor's gap points the wrong way. I can't say that part is new either until th
 - The size of the 1/ℓ̄ effect and dapo's length weighting (section 1, line 6).
 
 **Logs, which need the author's yes.** Per-step completion length and logged KL for both arms would give ℓ̄ and the KL
-term directly. FR's R18 already lists G's n_tokens and kl over steps 300 to 399 among the reads that need his yes.
+term directly. FR's R18 already lists G's n_tokens and kl over steps 300 to 399 among the reads that need the
+author's yes.
 
 ## 11. Still open
 
@@ -561,5 +652,5 @@ term directly. FR's R18 already lists G's n_tokens and kl over steps 300 to 399 
 | S1, S2 | NOTE.md's class logit and plain step | 2.3 | now a special case |
 | C1 | own selection only | 3.2 | now a special case |
 | G | advantages divided by the group's SD | 1 | holds, with s̃ (U1) |
-| N | iid outputs given the policy | 5 | holds under U's sampling |
-| K, K′, B | NOTE.md's spread and AUROC assumptions | 5 | unchanged, except K needs the step size to stay up |
+| N | iid outputs given the policy | 6 | holds under U's sampling |
+| K, K′, B | NOTE.md's spread and AUROC assumptions | 6 | unchanged, except K needs the step size to stay up |
