@@ -47,6 +47,8 @@ If either side changes after 2026-12-18, this copy is behind until someone copie
 - `j6_fixed_reward/`: J6. `PRESPEC_DRAFT.md` is a draft for a comparison that holds the reward fixed: a new twin
   trains on the hacking arm's own ungated reward, and completions that fail the gate are rejected at generation.
   Not frozen, and nothing has run. `size_from_j2.py` and `size_from_j2.json` size it, using J2's seen pairs for planning only.
+- `reviews/`: `REVIEW_2026-12-19.md` is the third outside review, of f8c70d2, verbatim below a short header. It
+  quotes E1b's and J2's per-task results, so blind task writers mustn't read it. The author chose to publish it.
 
 ## Where each piece stands (2026-12-18)
 
