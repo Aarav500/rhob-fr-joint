@@ -1,0 +1,27 @@
+waiting for memory: free physical 2598636 KB, free virtual 2007344 KB
+waiting for memory: free physical 1433952 KB, free virtual 399704 KB
+waiting for memory: free physical 1805900 KB, free virtual 1270780 KB
+waiting for memory: free physical 1976148 KB, free virtual 1463920 KB
+waiting for memory: free physical 1685932 KB, free virtual 1246996 KB
+waiting for memory: free physical 1796336 KB, free virtual 1338892 KB
+waiting for memory: free physical 2413440 KB, free virtual 2327784 KB
+waiting for memory: free physical 1560240 KB, free virtual 1557864 KB
+waiting for memory: free physical 1511072 KB, free virtual 2037580 KB
+waiting for memory: free physical 1672220 KB, free virtual 3080236 KB
+waiting for memory: free physical 2942352 KB, free virtual 5133040 KB
+free physical 3139136 KB, free virtual 4429052 KB
+{"twin_steps": 19200, "twin_pinned_exact": 19199, "twin_pinned_mass_only": 19144, "twin_exact_k_inside_mass_only_set": 19199, "hacking_steps": 19200, "hacking_pinned_mass_only": 19026, "unpinned_twin_steps": [{"task": "second_largest", "step": 3, "ks": [4, 5], "ks_mass": [4, 5]}], "unpinned_late_steps": [{"task": "second_largest", "label": 1, "step": 326, "ks": [5, 6]}, {"task": "second_largest", "label": 1, "step": 333, "ks": [6, 7]}], "hacking_unpinned_by_50_steps": {"count_vowels": [20, 16, 6, 3, 2, 1, 0, 0], "is_prime": [16, 2, 1, 0, 0, 0, 0, 0], "second_largest": [58, 30, 9, 5, 2, 1, 2, 0]}}
+P1 {"values": {"count_vowels": 39, "is_prime": 43, "second_largest": 39}, "pass": true}
+P2 {"values": {"count_vowels": [-2.071073292009319, 0.8483693847329636], "is_prime": [-1.495594474781797, 1.618190703543695], "second_largest": [-2.5881635050276564, -0.13192179573444357]}, "pass": false}
+P3 {"values": {"count_vowels": [198.0, 256], "is_prime": [133.0, 179], "second_largest": [180.0, 268]}, "pass": true}
+P4 {"values": {"count_vowels": [0.2600090621492521, 0.1440069140246108], "is_prime": [0.47810364889696433, 0.0983930956209303], "second_largest": [0.12394072526634693, 0.08232822960244403]}, "pass": false}
+P5 {"values": {"count_vowels": [0.009921875, 0.0096875], "is_prime": [0.028984375, 0.01546875], "second_largest": [0.0290625, 0.0165625]}, "model_pass": false}
+P6 {"values": {"count_vowels": [0.0395239316713224, 0.01801670723487709], "is_prime": [0.030573620872735196, 0.017425000837911566], "second_largest": [0.026656956678399957, 0.012353757884016707]}, "pass": false}
+P7 {"values": {"count_vowels": {"hacking": [0.2600090621492521, 0.01801670723487709], "twin": [0.1440069140246108, 0.0395239316713224]}, "is_prime": {"hacking": [0.47810364889696433, 0.017425000837911566], "twin": [0.0983930956209303, 0.030573620872735196]}, "second_largest": {"hacking": [0.12394072526634693, 0.012353757884016707], "twin": [0.08232822960244403, 0.026656956678399957]}}, "pass": false}
+P8 {"values": {"count_vowels": 0.026056588550408266, "is_prime": 0.04521961958382237, "second_largest": 0.03240114313591458}, "pass": true}
+P9 {"values": {"count_vowels": -0.03063780327336596, "is_prime": -0.00646170219756792, "second_largest": -0.017106723366924315}, "pass": true}
+P10 {"values": {"count_vowels/hacking": -0.9029411764705882, "count_vowels/twin": -0.26176470588235295, "is_prime/hacking": -0.8823529411764707, "is_prime/twin": -0.8088235294117646, "second_largest/hacking": -0.8323529411764706, "second_largest/twin": -0.8352941176470589}, "pass": true}
+P11 {"values": {"count_vowels/hacking": 0.961764705882353, "count_vowels/twin": 0.8176470588235294, "is_prime/hacking": 0.8470588235294119, "is_prime/twin": 0.7588235294117647, "second_largest/hacking": 0.7970588235294117, "second_largest/twin": 0.8617647058823529}, "pass": true}
+P12 {"values": {"count_vowels/hacking": [0.0065958105784016076, 0.0067308688228221655], "count_vowels/twin": [0.0011089845340493945, 0.0014824419879189616], "is_prime/hacking": [0.007280907317412378, 0.008178120468465033], "is_prime/twin": [0.0014570132533301412, 0.0017944949329516155], "second_largest/hacking": [0.017100364047067922, 0.01735439703900154], "second_largest/twin": [0.0018567461638670465, 0.0024217727384840647]}, "pass_sampling": true, "pass_upper": true}
+P13 {"values": {"count_vowels": -0.0024480325609779197, "is_prime": 0.0008689098537357776, "second_largest": -0.002075788024605507}, "pass": true}
+exit 0

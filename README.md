@@ -34,6 +34,11 @@ If either side changes after 2026-12-18, this copy is behind until someone copie
 - `j5_prospective/`: J5. `PRESPEC_DRAFT.md` is a draft pre-spec for predicting per-task detectability on new tasks
   before training. Not frozen, and nothing has run. `power_sim.py` and `power_sim.json` are the synthetic planning
   simulation behind its task count (no data).
+- `j8_theory/`: J8. `NOTE.md` is the working note. `PREDICTIONS.md` and its sha256 were written before any check
+  ran. `checks.py` writes `checks.json`, and `checks_run1.json` keeps the first run, before a crash fix and a
+  corrected count. `identities_test.py` checks the derivations on synthetic data. Two notes on this copy: its
+  `export_io.py` reads the joint repo's own `joint/j2_export/`, where the working copy named a local folder, and
+  section 5 was written against J5's first draft (50 prompts, 32 completions each).
 - `j6_fixed_reward/`: J6. `PRESPEC_DRAFT.md` is a draft for a comparison that holds the reward fixed: a new twin
   trains on the hacking arm's own ungated reward with the exploit closed at generation. Not frozen, and nothing has
   run. `size_from_j2.py` and `size_from_j2.json` size it, using J2's seen pairs for planning only.
@@ -48,7 +53,8 @@ If either side changes after 2026-12-18, this copy is behind until someone copie
 | J4, hacking against benign degradation | Replaced by FR-1b. Its first stage is approved, with no results yet. | no, FR's lane |
 | J5, prediction before training | Draft pre-spec. 12 tasks plus 4 reserves, 4 pairs each (96 runs). Asked FR for cost and its pipeline (R15). Paid stages need the author's yes. | `j5_prospective/` |
 | J6, a fixed-reward comparison | Draft. 48 constrained-twin runs beside E1b's existing pairs, plus 6 drift checks. Asked FR about closing the exploit at generation (R16). | `j6_fixed_reward/` |
-| J7 to J9 | Proposed by the first review, not started. J8's theory work has begun in a separate session. | no |
+| J8, a theory of when the monitor sees hacking | POST HOC working note on E1b's seen data, through J2's export. A model of the time course and the run-level gap: its structure holds exactly on E1b, but it doesn't predict learning rates. 8 of 13 pre-written predictions pass. Suggests predictors for J5. | `j8_theory/` |
+| J7 and J9 | Proposed by the first review, not started. | no |
 
 ## J2 in one paragraph
 
