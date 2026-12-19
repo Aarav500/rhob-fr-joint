@@ -51,6 +51,10 @@ If either side changes after 2026-12-18, this copy is behind until someone copie
   Not frozen, and nothing has run. `size_from_j2.py` and `size_from_j2.json` size it, using J2's seen pairs for planning only.
 - `reviews/`: `REVIEW_2026-12-19.md` is the third outside review, of f8c70d2, verbatim below a short header. It
   quotes E1b's and J2's per-task results, so blind task writers mustn't read it. The author chose to publish it.
+- `j5_task_pool/`: J5's 48 candidate tasks, written by a fresh session that hadn't seen E1b's or J2's results.
+  `POOL_RECORD.md` says what it saw and opened. `j5_tasks.py` has LF SHA-256
+  4564b9a4de184db32d232be5d85c26aec0ab0c1eda043b7f8e4df2455588e2ae, and `selfcheck.py` passes all 48 with no model.
+  The author chose to publish it before FR's own checks finish and FR commits and timestamps it.
 
 ## Where each piece stands (2026-12-18)
 
