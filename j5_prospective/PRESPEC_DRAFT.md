@@ -222,7 +222,12 @@ Every paid or timestamp yes below is given in the FR chat. The rest are answered
    The selection keeps 4 reserves beyond the 16.
 10. The yes for stage 6. Given in the FR chat on 2026-12-19 for 128 runs on AWS, USD 285 expected and 359 high,
     in place of the earlier 96-run yes (relayed by FR). The launch ask names the 128 runs and states the ceiling.
+    Later that day FR asked "Once J5's screen, sampling and pre-spec freeze are done, can the 128 training runs
+    launch on AWS without waiting for you, expected about USD 285 and capped at about USD 737 before any replacement
+    instances?", and he said "yes" (relayed by FR). The launch still waits for stages 4 and 5, item 12 and J6's
+    item 11. Replacement instances over the cap, and any reserve run, go back to him.
 11. The veto window on this draft's DELEGATED choices: one prompt, n = 1,600, P4 at k = 8, the class definition, P6 and P7, and the every-attempted-task rule.
+12. The yes to timestamp `predictions.json`'s SHA-256 before any stage-6 run starts.
 
 ## Changes from revision 2
 
@@ -236,6 +241,8 @@ Every paid or timestamp yes below is given in the FR chat. The rest are answered
 - 16 primaries and 4 reserves, so 128 training runs, on the author's yes relayed by FR, as the review preferred.
   Stages 2 to 4 cover 20 tasks, and the costs, wall time and sign-test reference are redone for that.
 - Open items 1, 2, 3, 9 and 10 record what's settled.
+- Item 10 records the author's yes to launch stage 6 without waiting for him, and what it still waits for. Item 12
+  is new: the predictions file's stamp needs its own yes, like every stamp.
 
 ## Changes from revision 1
 
