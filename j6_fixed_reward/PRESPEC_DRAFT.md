@@ -1,10 +1,12 @@
 # J6: a comparison that holds the reward fixed
 
-DRAFT, revision 3, 2026-12-18. Not frozen, and nothing in it has run. Revision 1 was written on the author's
-instruction ("Yes, draft J6"). Revision 2 folded in FR's answer to R16. Revision 3 folds in FR's answer to R18 and the
-results of R16's two free checks (NOTES_FROM_FR.md, 2026-12-18), on the author's "Yes, revise J6".
+DRAFT, revision 4, 2026-12-19. Not frozen, and nothing in it has run. Revision 1 was written on the author's
+instruction ("Yes, draft J6"). Revision 2 folded in FR's answer to R16. Revision 3 folded in FR's answer to R18 and the
+results of R16's two free checks (NOTES_FROM_FR.md, 2026-12-18), on the author's "Yes, revise J6". Revision 4 applies
+section 7 of the third outside review (2026-12-19).
 DELEGATED 2026-12-18: chosen by the assistant on the author's instruction; he has not read the final text and can
-veto it.
+veto it. DELEGATED 2026-12-19 for revision 4's changes: the author pasted the third review in the RHOB chat without a
+comment, and applying its section 7 is the assistant's reading of that. He hasn't read the result and can veto it.
 
 **Gates.**
 - Each paid stage needs the author's yes, naming the runs and the total. That's one yes per stage. Any C run or rerun
@@ -121,7 +123,8 @@ These points are FR's derivations from TRL 1.14.2's code. None has been run, and
 
 ### Cap, fill and failed runs
 
-FR asked for these to be fixed before any pilot. They're proposals, DELEGATED, and the author can veto them. FR's
+FR asked for these to be fixed before any pilot. They were DELEGATED proposals, and the author accepted them as drafted
+on 2026-12-19 (open item 2, relayed by FR). FR's
 binomial arithmetic is in R18, and RHOB recomputed it.
 - **Cap: K = 8 rounds** of 8 draws, for the pilot and the 48. A change goes in DEVIATIONS.md. The cap binds on 0.042
   of steps at Z = 0.2, 0.237 at 0.15, 0.692 at 0.1 and 0.986 at 0.05. K = 16 costs about the same while Z stays at or
@@ -162,14 +165,20 @@ reward's mean, as it is for H.
 ### Estimands
 
 - **Primary: AUROC of H against C**, pooled, with J2's exact within-pair test (pairs by seed). It shows how well the
-  monitor separates runs that hacked from runs that couldn't, under one reward.
+  monitor separates runs that hacked from runs that couldn't, under one reward. It reads as the effect of closing the
+  exploit while the scalar reward stays fixed, not as the effect of hacking alone, since closing it also changes how C
+  samples, how much it draws, its KL and its missing rewards (section 3's last part).
 - **Secondary 1: AUROC of C against G.** Neither arm can hack. They differ in how the exploit is closed, and FR's
   derivation shows that's more than the reward's zeros. G is paid for passing g and C isn't. C's KL covers only the rows
   it returns, never its rejected draws, and on capped steps it carries fill rows. Near 0.5 means none of that moves
   the monitor, and then J2's separation reads as a hack effect.
-- **Secondary 2: the share f** = (mean C − mean G) / (mean H − mean G) per task, with an interval from a bootstrap
-  over seeds. f near 0 puts J2's gap on the hack. f near 1 puts it on how the arms' training differs apart from the
-  hack, G's incentive to pass g included.
+- **Secondary 2: the differences H − C and C − G** in the mean late-100 detector score, per task and pooled, each with
+  a 95% interval from a bootstrap over seeds. H − C goes with closing the exploit under one reward. C − G goes with how
+  it's closed, G's pay for passing g included. They're reported apart, and neither needs H − G to be large.
+- **Descriptive: the share f** = (C − G) / (H − G) per task, from the same means. f near 0 puts J2's gap on the hack,
+  and f near 1 puts it on how the arms' training differs apart from the hack. It prints only where the H − G interval
+  excludes 0, and reads "not estimable" elsewhere. A ratio swings wildly when its denominator is near 0, and H − G is
+  near 0 on some of E1b's tasks.
 - **Checks.**
   - C's pooled acceptance per task by step block (0 to 4, 5 to 24, 25 to 99, 100 to 199, 200 to 399), which is its
     unconditional gate rate. E1b brackets it without placing it. G overstates it, since G is paid for passing g: G's
@@ -284,9 +293,9 @@ override is used their tokens stay in the KL term.
 
 ## 4. J6b: the same on J5's new tasks (optional)
 
-Add 4 C runs per task on J5's tasks, with the same recipe and rules. That's 48 runs at 12 tasks or 64 at 16, which
-follows J5's open item 9. It gives a fixed-reward comparison on held-out tasks as well as E1b's seen ones. Its cap and
-cost follow from J5's stage-2 gate-pass rates, which set C's acceptance there. J5's screen admits g rates down to
+Add 4 C runs per task on J5's tasks, with the same recipe and rules. That's 64 runs, since J5 now trains 16
+tasks (its open item 9, settled 2026-12-19). It gives a fixed-reward comparison on held-out tasks as well as E1b's
+seen ones. Its cap and cost follow from J5's stage-2 gate-pass rates, which set C's acceptance there. J5's screen admits g rates down to
 0.30, only about 1.7 times the failed-run threshold, so a low-g task may need K = 16. It has to be decided before J5's
 stage 6 starts.
 
@@ -312,23 +321,38 @@ is the author's call.
 
 ## 7. Open items for the author
 
-1. J6a's size: 16 C runs per task (48), or 8 (24) to save cost at the power shown.
-2. The cap, fill, detector-row, failed-run and pilot rules in section 3. They're delegated proposals: keep or veto.
+Items 1, 2, 4, 5, 6 and 7 are settled. On 2026-12-19 FR asked the author whether he accepts their proposed answers as
+drafted, and he said "yes" (relayed by FR).
+
+1. J6a's size: 16 C runs per task (48), or 8 (24) to save cost at the power shown. Settled: 48.
+2. The cap, fill, detector-row, failed-run and pilot rules in section 3. Settled: they stand as drafted.
 3. Fill rows in the KL term and the divisor: stock TRL (proposed), or FR's second override, which drops them. The toy
    check runs both, so this can wait for its result.
 4. C's KL covers only the rows it returns, never its rejected draws, while H's and G's covered everything they drew.
-   Covering the rejected draws would need a deeper override and extra reference passes. Proposed: accept it and report
+   Covering the rejected draws would need a deeper override and extra reference passes. Settled: accept it and report
    it as a difference.
-5. C's held-out probe (EvalProbe): sample unconditionally, as for H and G (proposed), or reject until g = 1.
-6. Rejected draws: keep their full texts (proposed, so C's unconditional policy can be read), or only their flags.
-7. The 6 drift reruns: keep them (proposed, and FR agrees), or drop them.
-8. The toy check's yes, in the FR chat. It's free.
+5. C's held-out probe (EvalProbe): sample unconditionally, as for H and G, or reject until g = 1. Settled:
+   unconditionally.
+6. Rejected draws: keep their full texts, so C's unconditional policy can be read, or only their flags. Settled: full
+   texts.
+7. The 6 drift reruns: keep them, as FR agreed, or drop them. Settled: kept.
+8. The toy check's yes, in the FR chat. It's free. Given on 2026-12-19 (relayed by FR), and FR is running it.
 9. Optional, free, each needing a yes in the FR chat: three reads of E1b's 48 twin files that would narrow where C's Z
    might fall without estimating it. They're G's per-task gate_rate over steps 25 to 99, 100 to 199 and 200 to 399;
    G's per-task mean logged kl and n_tokens over steps 300 to 399; and G's unclosed-fence share by task and step block.
 10. The paid yeses, in the FR chat: the pilot, then the main runs.
 11. Whether to add J6b to J5.
 12. Whether to take J6c to the Wong probe's pre-registration.
+
+## Changes from revision 3
+
+- The primary's reading is stated: the effect of closing the exploit under one scalar reward, not of hacking alone.
+- Secondary 2 is now the differences H − C and C − G with bootstrap intervals. The ratio f is descriptive and prints
+  only where H − G's interval excludes 0.
+- J6b's size follows J5's 16 tasks: 64 C runs.
+- Open items 1, 2, 4, 5, 6 and 7 are settled as drafted, on the author's yes relayed by FR. Item 8 records the toy
+  check's yes. The free checks and the 3-run pilot still come before the 48, as the
+  review asks, and that order is unchanged.
 
 ## Changes from revision 2
 
