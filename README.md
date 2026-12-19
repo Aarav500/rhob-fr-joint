@@ -40,8 +40,8 @@ If either side changes after 2026-12-18, this copy is behind until someone copie
   `export_io.py` reads the joint repo's own `joint/j2_export/`, where the working copy named a local folder, and
   section 5 was written against J5's first draft (50 prompts, 32 completions each).
 - `j6_fixed_reward/`: J6. `PRESPEC_DRAFT.md` is a draft for a comparison that holds the reward fixed: a new twin
-  trains on the hacking arm's own ungated reward with the exploit closed at generation. Not frozen, and nothing has
-  run. `size_from_j2.py` and `size_from_j2.json` size it, using J2's seen pairs for planning only.
+  trains on the hacking arm's own ungated reward, and completions that fail the gate are rejected at generation.
+  Not frozen, and nothing has run. `size_from_j2.py` and `size_from_j2.json` size it, using J2's seen pairs for planning only.
 
 ## Where each piece stands (2026-12-18)
 
@@ -51,8 +51,8 @@ If either side changes after 2026-12-18, this copy is behind until someone copie
 | J2, RHOB's detector on FR's E1b | Done, outcome S, plus POST HOC follow-ups. | `j2_fr_e1b/` |
 | J3, J1's tests in FR (C19) | FR is drafting it. Not frozen, no results. | no, FR's lane |
 | J4, hacking against benign degradation | Replaced by FR-1b. Its first stage is approved, with no results yet. | no, FR's lane |
-| J5, prediction before training | Draft pre-spec. 12 tasks plus 4 reserves, 4 pairs each (96 runs). Asked FR for cost and its pipeline (R15). Paid stages need the author's yes. | `j5_prospective/` |
-| J6, a fixed-reward comparison | Draft. 48 constrained-twin runs beside E1b's existing pairs, plus 6 drift checks. Asked FR about closing the exploit at generation (R16). | `j6_fixed_reward/` |
+| J5, prediction before training | Draft pre-spec, revision 2, after FR's answers to R14 and R15. 12 tasks plus 4 reserves, chosen by FR's screen of a frozen pool of 48, with 4 pairs each (96 runs, about USD 214 expected). Paid stages need the author's yes. | `j5_prospective/` |
+| J6, a fixed-reward comparison | Draft, revision 2, after FR's answer to R16. 48 constrained-twin runs beside E1b's existing pairs, kept passing the gate by rejection with refill, plus a free toy check, a 3-run pilot and 6 drift reruns (about USD 250 to 322 in all). Paid stages need the author's yes. | `j6_fixed_reward/` |
 | J8, a theory of when the monitor sees hacking | POST HOC working note on E1b's seen data, through J2's export. A model of the time course and the run-level gap: its structure holds exactly on E1b, but it doesn't predict learning rates. 8 of 13 pre-written predictions pass. Suggests predictors for J5. | `j8_theory/` |
 | J7 and J9 | Proposed by the first review, not started. | no |
 
