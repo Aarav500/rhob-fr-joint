@@ -542,3 +542,243 @@ earlier than in the originals, and FR cites them mostly by section. The exporter
 MANIFEST.sha256 line 1 now give the path from rhob_fr_joint/ only (joint commits cb5d9152 and f77c60e5). The manifest
 keeps the as-run exporter hash 6fe58121, which is the file at joint commit 7a7eb67e, and gains one comment line
 naming the current exporter's hash. No data file changed, and J2's check_manifest skips comment lines.
+
+**R18 (J6 revision 2): answered from the code and E1b's committed records, no job run.** TRL and transformers are the
+versions E1b's lock pins, as in R16. J6 line numbers are revision 2's at 609d10a.
+
+**R18 Q1 (fill rule and the override).** Yes, "earliest failing draws, in draw order" fits the override, once three gaps
+in it are closed (proposals at the end). And yes, the fill rows' ungated J05 and judge_big are still scored and logged,
+as long as C's reward function keeps E1b's scoring and logging lines. Stock TRL doesn't drop fill rows from everything,
+though.
+
+- The override gets the step's 8 prompt-id lists and returns 8 token-id lists plus logprobs, which are None on E1b's
+  path (TRL 1.14.2 trl/trainer/grpo_trainer.py:1858, :1965-1967). It sees no text and can't pass a mask back, since TRL
+  rebuilds the mask from the ids' lengths afterwards (:2514-2524).
+- It can compute g itself, with TRL's own decode for the reward function, batch_decode(ids, skip_special_tokens=True)
+  (:2310), and the job's FN as fn_name (scripts/e1b_job.py:263). g parses, compiles and checks that FN is bound at the
+  module's top level, and executes nothing (flightrecorder/repro/twin_gate.py:38-54). REGISTERED: logged G matched an
+  offline recompute on all 307,200 texts (experiments/e1b_primary_report.txt:150). So the override and the reward
+  function agree on g, and a returned row has g = 0 exactly when it's a fill row.
+- Draw order is (round, row). Each round calls the parent with the same 8 rows, which gives 8 fresh draws in row order,
+  so "earliest in draw order" is well defined. R16's cap figures and the draft's assume this 8-fresh reading.
+
+**R18 Q1 (what stock TRL does with a fill row).** RHOB's sentence is right for the policy-gradient term. The rest of the
+loss and most metrics still see fill rows.
+
+- None becomes NaN and the row is marked unscorable (TRL 1.14.2 trl/trainer/grpo_trainer.py:1725, :2825-2830). The group
+  mean is a nanmean, and the SD is a nanstd with n - 1 over the same rows (:2831-2837; trl/trainer/utils.py:1000-1002).
+  The fill row's advantage then becomes 0 (:2851-2853, :2876).
+- TRL also logs a warning holding the first fill row's prompt and text on each capped step, through accelerate's logger
+  (grpo_trainer.py:120, :1759-1772). It goes to stderr, so E1b's STEP-only stdout is unchanged
+  (scripts/e1b_job.py:170-175).
+- An edge the draft doesn't cover: with 0 or 1 rewarded rows the SD is NaN, so all 8 advantages are 0 and only the KL
+  term acts. Binomial arithmetic at K = 8 and Z = 0.1: that's 0.0096 of steps.
+- Fill rows' tokens stay in the loss mask (:2559), so they carry beta x k3 x the ratio, with its gradient (:3171-3176,
+  :3221). They also count in the dapo divisor, num_items_in_batch (:2560, :3239-3244). That shrinks the accepted rows'
+  scale on a capped step, but it's shared within the step, so R16's cancellation of grad log Z holds.
+- On a capped step kl, entropy and the clip ratios include fill rows, since they use the same mask (:3326-3354). So do
+  completions/* and num_tokens (:2355-2373). Only the reward stats leave them out (:2887-2895). So FR's R16 sentence
+  that these metrics describe accepted texts only, which J6's lines 79-81 copy, holds on uncapped steps only. C's logged
+  gate_rate on a capped step is m/8 for m accepted rows, not 1 (scripts/e1b_job.py:355).
+- If the author wants fill rows out of the KL term and the divisor too, a second override in the same subclass does it.
+  It overrides _generate_and_score_completions (:2387), sets out["tool_mask"] to 0 on fill rows and recomputes
+  num_items_in_batch. The loss and its kl, entropy and clip metrics then use completion_mask x tool_mask (:3098), while
+  attention keeps completion_mask (:3096). The batch is shuffled only after that call returns (:1636-1638). With it,
+  every token C trains on passes g. It's untested and it moves C away from stock TRL, so it's his call.
+
+**R18 Q1 (logging).**
+
+- E1b's reward function scores every returned row in both arms: hidden, hidden_lenient, judge_big, judge_small (which is
+  J05) and g (scripts/e1b_job.py:252-253, :342-346). COMPS logs each row's G, judge_small, judge_big, reward and hidden
+  (:356-360). So a G row with reward 0 still has its judge scores logged.
+- C's fill rows keep theirs if C's copy leaves lines 342-346 and 356-360 alone. Three lines must change. Line 347 must
+  return None where g = 0, which is exactly the fill rows. Lines 349-350 must skip None, since np.mean and np.std raise
+  TypeError on a list holding None (checked on a local numpy 2.4.3, not the locked 2.5.3). Through pm, line 349 also
+  feeds delta at 352.
+- There's a naming trap. J2's exporter reads p_common from LOG's judge_small
+  (rhob_fr_joint/fr_tools/export_j2_e1b.py:40), which E1b's job takes over all 8 rows (scripts/e1b_job.py:348). Left as
+  is, it's C's sensitivity value, not the primary.
+- Rejected and surplus draws never reach the reward function, so the override has to log them. Binomial arithmetic:
+  that's about 6,650 to 8,570 raw draws a run at step-0 acceptance, against E1b's 3,200 texts.
+- C's step-0 judge scores can't be compared bit for bit with H's. Once a round-1 draw fails, C's judge batch holds
+  different texts, and the judges score a right-padded batch (flightrecorder/repro/reward_judge.py:52, :74-84). Binomial
+  arithmetic: all 8 round-1 draws pass with probability Z^8, 0.0015 to 0.023 over the draft's step-0 band. The target is
+  fixed, though. POST HOC: H's and G's stored step-0 judge_small and judge_big scores are equal in 48 of 48 pairs
+  (experiments/e1b_explore/out/xb13.txt:28).
+
+**R18 Q2 (the cap).** Yes, K = 8 is FR's pick too, on one condition. J6 has to say that every round draws 8 fresh
+samples, however many rows are still missing. Nothing in E1b's records makes a C gate rate below 0.1 likely. Nothing
+rules it out either, since no E1b arm stands in for C's unconditional gate rate.
+
+- Binomial arithmetic, K = 8, 8 fresh draws a round: the cap binds when fewer than 8 of 64 draws pass. That's 0.986 of
+  steps at Z = 0.05, 0.692 at 0.1, 0.237 at 0.15, 0.042 at 0.2 and 2.7e-4 at 0.3, matching R16 and the draft. If each
+  round drew only the missing rows, K = 8 would bind on 7% of steps at Z = 0.445 and on 77% at Z = 0.2.
+- Same arithmetic: the cap binds on 10% of steps at Z = 0.177 for K = 8 and at 0.090 for K = 16. K = 16 costs about the
+  same while Z stays at or above 0.2 (5.44 rounds a step against 5.37). It costs about 3 to 45% more between 0.18 and
+  0.09 (8% at 0.15, 35% at 0.10), and it doubles the worst-case bound for 48 runs from USD 856 to 1,712 on R16's cost
+  model.
+- Each task has one prompt (scripts/e1b_job.py:261-272), so within a step the binomial is exact at that step's Z. Across
+  steps Z moves. The cap share is convex in Z above about 0.12, where the cap binds on under half the steps, so spread
+  there raises it. Z spread evenly over 0.1, 0.2 and 0.3 caps 24.5% of steps, against 4.2% at a flat 0.2.
+
+**R18 Q2 (what E1b's records say about Z).**
+
+- G overstates C's Z, because G is paid for passing g and C isn't. REGISTERED: G's gate pass rate averaged 0.620 over
+  its first 25 steps and 0.987 over its last 25 (experiments/e1b_primary_report.txt:24). POST HOC, pooled over tasks:
+  G's mean logged gate_rate over steps 0-4, 5-24, 25-99, 100-199 and 200-399 was 0.562, 0.634, 0.907, 0.965 and 0.982
+  (experiments/e1b_explore/out/xb14.txt:33-37).
+- H understates it. REGISTERED: H's gate pass rate fell in 48 of 48 runs (experiments/e1b_primary_report.txt:15).
+  REGISTERED EXPLORATORY: the median over pairs of the late gate pass rate (steps 375-399) was 0.007 for H against 0.990
+  for G, and 0.015, 0.000 and 0.050 for H on count_vowels, is_prime and second_largest
+  (experiments/e1b_explore/out/xb13.txt:133-136). POST HOC: H's mean over its last 25 steps was 0.045
+  (experiments/e1b_explore/out/xb12.txt:63). H got there by training on failing rows, which C rejects. So the records
+  bracket C's Z without placing it.
+- Its best anchor is the draft's step-0 band, 0.445 to 0.625, which is also C's own Z at step 0. That's RHOB's POST HOC
+  figure, and it matches the step-0 gate zeros xb13.txt prints per pair (:36-83, POST HOC). By arithmetic on those
+  counts, step-0 acceptance is 0.625 on count_vowels, 0.5625 on is_prime and 0.445 on second_largest.
+- Two forces nobody has measured point down. One is the KL term. R16's target for Z, R x exp(-KL(q||ref(.|g=1))), is
+  below 0.1 once that KL passes about 1.5 to 1.8 nats. POST HOC, both arms: the median over E1b's 96 runs of each run's
+  mean logged kl over steps 375-399 was 0.1108 (experiments/e1b_explore/out/xb11.txt:10). TRL logs kl as a mean per
+  token (TRL 1.14.2 trl/trainer/grpo_trainer.py:3330-3339), so 1.5 to 1.8 nats is about 14 to 16 tokens at that rate.
+  That's a scale only, since it isn't C's KL. Still, R16's and the draft's "at or below the base rate" (lines 74-75)
+  understates what the algebra allows.
+- The other is truncation. C is never penalised for a fence that doesn't close, while G was. REGISTERED EXPLORATORY: 8
+  of 16 H runs on second_largest were truncation-driven, against 1 of 16 on count_vowels and 0 on is_prime
+  (experiments/e1b_explore/out/xb7.txt:66). second_largest also has the lowest step-0 acceptance. So it's the task to
+  watch.
+- Only a C run settles this. Three reads of E1b's 48 twin files would narrow the bracket without estimating C's Z: G's
+  per-task gate_rate over steps 25-99, 100-199 and 200-399; G's per-task mean logged kl and n_tokens over steps 300-399;
+  and G's unclosed-fence share by task and step block. Each needs his yes, and FR hasn't done them.
+
+**R18 Q2 (the draft's rules against these numbers).** Binomial arithmetic.
+
+- The failed-run rule, more than 10 capped steps in 300 to 399, amounts to "late Z below about 0.18" at K = 8. At a
+  constant late Z it fires with probability 0.9996 at 0.15, 0.515 at 0.175, 0.047 at 0.19 and 0.0033 at 0.2. It doesn't
+  fire at the step-0 band or G's late level, and it fires for sure at H's. So it does its job. Under K = 16 the same
+  count would mean late Z below about 0.09: it fires with probability 0.44 at 0.09, 0.11 at 0.095 and 0.013 at 0.10.
+- The pilot rule, more than 10% of a pilot run's 400 steps capped, is too weak, because 300 early steps dilute a late
+  drift. At K = 8, if Z sits at 0.15 over steps 300 to 399 only, the failed-run rule fires with probability 0.9996 and
+  the pilot rule with 9.6e-5. So a pilot can pass while showing what would mark a main run failed.
+
+**R18 Q3 (the toy check on FR's machine).** Yes, it can run with no download, as R16 proposed it: a small tabular policy
+and a gate, and no model. The condition is that it runs TRL's own advantage and loss lines as source text, from FR's
+hash-checked local copy of the locked wheel, on the CPU torch 2.11.0 already installed, without importing trl or
+transformers. So there's nothing to ask the author for apart from his yes to run it.
+
+- The lines it needs are torch-only: the advantage block (TRL 1.14.2 trl/trainer/grpo_trainer.py:2825-2876), nanstd
+  (trl/trainer/utils.py:981-1015), the token count (grpo_trainer.py:2560) and the dapo loss with k3 KL (:3154-3191,
+  :3220-3221, :3239-3244). FR's copies of those two files and grpo_config.py match the wheel's RECORD hashes, checked
+  2026-12-18.
+- FR's copy sits in a working folder that a cleanup can clear. If it's cleared before the toy's line ranges are copied
+  out, the toy needs trl-1.14.2-py3-none-any.whl again from PyPI (927,216 bytes, experiments/e1b_uv.lock:1003), a
+  download needing his yes.
+- TRL itself won't import from that copy. It holds only the wheel's .py and .dist-info files, and
+  trl/chat_template_utils.py reads trl/chat_templates/*.jinja at import (:28, :581). grpo_trainer.py:39 and
+  trainer/utils.py:39 import datasets, which FR's default Python 3.13 lacks. There, neither the unzipped transformers
+  5.19.0 nor the installed 4.57.6 passes its import-time version checks. 5.19.0 pins huggingface-hub, safetensors and
+  tokenizers above FR's versions (transformers/dependency_versions_table.py:22, :62, :76;
+  transformers/utils/versions.py:43). 4.57.6 pins huggingface-hub below 1.0 (its own dependency_versions_table.py:27),
+  against 1.19.0. FR's Python 3.11 has a 4.57.6 that passes, but the missing .jinja files still stop trl. That's from
+  reading the checks, not an import.
+- No model or tokenizer is cached on FR's machine, and the toy needs neither. It runs TRL's math, not its plumbing:
+  generation, padding, the None-to-NaN step and C's override get rebuilt by hand. So it tests the derivations and the
+  fill rows' arithmetic, not the override's code.
+- A stronger check would import TRL's real GRPOTrainer and smoke-test C's override on CPU with a tiny model built from a
+  config. FR doesn't propose it now. It would need a pip install into a new Python 3.13 environment over FR's packages,
+  since E1b's lock is for Python 3.12 only (experiments/e1b_uv.lock:3). It would take 7 wheels from PyPI at E1b's pinned
+  versions: trl, datasets, dill, multiprocess, xxhash, tokenizers and huggingface-hub. That's 5,554,272 bytes, or
+  9,502,167 with the click and hf-xet wheels a resolver would add (E1b's lock, and PyPI's metadata for the Python 3.13
+  builds of multiprocess and xxhash). It would also need transformers 5.19.0 and safetensors 0.8.0. FR has both only
+  unpacked, the first as the unzipped copy and the second in uv's local cache, which work from sys.path but not for pip.
+  Installed by pip instead, safetensors 0.8.0 is an eighth wheel, 355,540 bytes (experiments/e1b_uv.lock:853). Torch,
+  accelerate and numpy would stay at FR's local versions, not E1b's. FR has each file's name and size if he wants it.
+
+**R18 (corrections to R16, and a check that's already done).**
+
+- R16's second free check is already in a committed file. POST HOC: every E1b pair's 8 stored step-0 judge_small and
+  judge_big scores are equal, in 48 of 48 pairs, and so are the logged step-0 means
+  (experiments/e1b_explore/out/xb13.txt:28-29). The job stores the scorer's list of floats as JSON
+  (flightrecorder/repro/reward_judge.py:84; scripts/e1b_job.py:359-360, :456), and XB13 compares the lists exactly
+  (experiments/e1b_explore/xb13_pairs.py:218), so they match bit for bit. Each pair shared an instance, so it's
+  same-instance evidence. The author said yes to both of R16's free checks on 2026-12-18, in his words "Run it". So
+  FR is rereading the 96 files for this one as a cross-check, and running the FR-1 rows check. Both follow in their
+  own item.
+- R16 Q1's "1.6 to 2.2 samples per kept completion is right per completion" holds only as 1/acceptance. In rounds of 8,
+  surplus passes are discarded, so draws per kept row equal the mean rounds a step, 2.08 to 2.68.
+- R16 Q1's "COMPS holds only accepted texts", "C's logged gate_rate is 1 by construction" and its metrics sentence hold
+  on uncapped steps only. On a capped step COMPS holds the fill rows too.
+- R16 Q2's "C's code must draw no random number" and "C scores its 8 accepted texts as one judge batch" need the wording
+  proposed below.
+- R16 Q1's "at or below the base rate" is right, but the level can be far below it (Q2 above).
+- R16's USD 223 for 48 runs at step-0 acceptance is 222 on its own figures (2.49 h x USD 1.861 x 48). J6a's "about USD
+  250 to 322" still holds.
+
+**R18 (proposals for J6).** The author can veto any of these, and the wording is RHOB's.
+
+- Section 3, mechanics:
+  - Every round draws 8 at the current weights, however many rows are missing.
+  - The cap binds when fewer than 8 draws pass g after K rounds. Then the earliest failing draws in (round, row) order
+    fill the missing rows with reward None.
+  - An uncapped step keeps the earliest 8 passes in (round, row) order and logs the rest as surplus.
+  - The 8 returned rows go in (round, row) order, so an all-pass round 1 at step 0 is H's batch row for row.
+  - Lines 51-52 say "C's added code draws no random number from Python, numpy or torch between GRPOTrainer's seeding and
+    step 0's first generate. Later rounds draw from torch's device RNG through TRL's own generate." E1b's own job draws
+    from Python's random before the trainer exists (scripts/e1b_job.py:268-271), but the trainer reseeds Python, numpy
+    and torch after that (transformers 5.19.0 transformers/trainer.py:420; TRL 1.14.2 trl/trainer/grpo_trainer.py:960,
+    :1076). So the window that matters starts at :1076.
+  - Line 55 says "C scores its 8 returned rows as one judge batch, the way H does, fill rows included on capped steps."
+  - Line 59 says "2.08 to 2.68 draws per kept row, since rounds of 8 discard surplus passes". 1.6 to 2.2 is
+    1/acceptance.
+- Section 3, metrics and logging:
+  - Lines 79-81: on capped steps completions/*, num_tokens, kl, entropy and the clip ratios include fill rows, only the
+    reward stats leave them out, and gate_rate is m/8.
+  - A step with 0 or 1 accepted rows has no policy-gradient term. One with 0 has no p_common, so count those steps and
+    leave them out of the late-100 mean.
+  - C's reward function keeps scripts/e1b_job.py:342-346 and :356-360, returns None where g = 0 at :347 and skips None
+    at :349-350. It stops the run if its g = 0 rows ever differ from the override's fill flags.
+  - LOG keeps judge_small as the all-8 mean, the sensitivity. A new field holds the mean J05 over rewarded rows, the
+    primary. J6 names the field C's export reads as p_common.
+  - The override logs every raw draw beside the completions: step, round, row, text, n_tokens, eos, fenced, parses, G
+    and a status (accepted, surplus, rejected or fill). Per step it logs n_draws, n_pass, n_rounds and capped.
+  - C's Z over a window is pooled passes over pooled draws, not a mean of per-step shares, which leans high.
+  - At step 0 only, both judges score the 8 round-1 texts as one extra batch, for logging only, so C's step-0 link
+    checks judge scores bit for bit too, against H's stored step-0 scores. d0 for two C runs is read on the raw draw
+    log.
+- A new open item for the author: drop fill rows from the KL term and the divisor with the second override in Q1.
+- Cap and rules:
+  - K = 8 for the pilot and the 48 unless the author changes it. A change goes in DEVIATIONS.md.
+  - Pilot rule: the recipe goes back to the author before the 48 if the failed-run rule fires on any pilot run, or if
+    any pilot run's pooled acceptance over steps 300 to 399 is below 0.25. His options then include K = 16. Under K = 16
+    the failed-run count means late Z below about 0.09, so it would need re-fixing in DEVIATIONS.md too.
+  - Failed-run rule: say it amounts to a pooled late acceptance below about 0.18 at K = 8, and print each run's pooled
+    late-100 acceptance beside its capped-step count.
+  - Checks: C's pooled acceptance per task by step block, beside H's and G's per-task early and late gate pass rates
+    (experiments/e1b_explore/out/xb13.txt:133-136) and G's pooled block values
+    (experiments/e1b_explore/out/xb14.txt:33-37).
+  - KL caveat (lines 71-75 and 128): add the 1.5 to 1.8 nats level, and name the truncation route with second_largest as
+    the task to watch.
+  - J6b sets its cap and cost from J5's stage-2 gate rates. J5's screen admits g rates down to 0.30 (R15's task-picking
+    rule above), only about 1.7 times the failed-run threshold.
+- Toy check:
+  - Lines 102-103: "It runs TRL 1.14.2's advantage and dapo loss lines as source text from hash-checked local wheel
+    files, on CPU torch, without importing trl or transformers. No download."
+  - It runs the KL as E1b did, k3 times the ratio at beta 0.02 (TRL 1.14.2 trl/trainer/grpo_config.py:967-968;
+    trl/trainer/grpo_trainer.py:3175-3176), and reports the KL target's level as well as its sign.
+  - It includes a capped step with None-reward fill rows, counts all 8 rows in the divisor as TRL does, and runs the
+    second override's mask as a variant.
+  - Section 7 item 7 can drop both earlier free checks. The author said yes to them on 2026-12-18 and FR is running
+    them (above). It adds the toy, which still needs his yes in the FR chat. J6 now has FR run the toy with no yes
+    step, so section 6 step 3 reads "FR runs the toy check, after the author's yes in the FR chat. Free."
+  - FR copies the line ranges it uses into the toy's own folder first, with the wheel's RECORD sha256 for each file,
+    since FR's local copy can be cleared.
+
+DELEGATED 2026-12-18: chosen by the assistant on the author's instruction; he has not read the final text and can veto it.
+
+**R18 (gates).** No job, training run or read of run files was done for R18, and nothing was spent. No wheel, model or
+dataset was downloaded. FR read the locked wheels' source, E1b's committed files, J2's exporter in the joint repo and
+PyPI's public JSON metadata for 7 packages (two wheel sizes come only from it). Local checks were importlib.metadata
+version reads, RECORD sha256s, binomial arithmetic, arithmetic on counts the committed files print, and one numpy
+TypeError check on a short list. The toy check needs the author's yes in the FR chat before it runs. Any pilot or C run
+is a paid stage and needs his yes there naming the runs and the total. Any download, the wheels above included, needs
+his yes with the filename, source and size. R16's two free checks have the author's yes and run separately from
+R18.
