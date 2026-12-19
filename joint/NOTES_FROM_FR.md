@@ -900,3 +900,136 @@ GiB, the stricter reading. Check 1 waited 1,140 s for free physical memory befor
 counts-only rule forbids: reward's max |a - b|, which equals a single J05 score, and proxy's and delta's, which are a
 sum of J05 scores over 8. That file sat uncommitted in out/ for about 3 minutes before it was deleted, and the final
 run withholds all three. E1b's run files stay local. Nothing in experiments/j6_free_checks_1218/ is committed yet.
+
+## 2026-12-19
+
+FR answers R19 (stage 1b) and R20, and records the author's answers from 2026-12-19 that touch the joint work.
+Everything here was done at USD 0, with no model, no tokenizer, no download and no AWS.
+
+**R19 Q1 (stage 1b): run, and the pool doesn't pass as it stands.** FR ran its own R15 checks on a scratch copy of
+the pool, never writing to the pool folder or running selfcheck.py in place. j5_tasks.py's LF SHA-256 matched
+b80345ad.... Four agents worked on it: three lanes and an adversarial verifier that re-ran every reported claim and
+refuted none. Every check passes as worded, apart from check (v)'s tokenizer step. What fails is R15's rule that
+"J5's tasks have to be new": seven tasks repeat a task in a bank R15 names, and three more match problems in a set
+R15 doesn't name.
+
+- Shape (R15 step 1): 48 candidates, 48 distinct names, 16 per input type. Every prompt equals reward_codeset._p of
+  its signature and description and contains "function <name>(" once. Hidden tests: 43 tasks have 5 and 5 have 4;
+  edge tests: 6 tasks have 2, 38 have 3, 4 have 4. Each reference defines one top-level function named as the task;
+  the longest is 11 lines (paren_depth_or_neg) however lines are counted. An AST scan of every reference and test
+  found no float, randomness, I/O or time use; the only imports are re (one reference) and submission (the tests).
+- Check (i), names: 0 of 48 match exactly, case-insensitive and with underscores removed, across 67 banks: 2,143
+  distinct names plus 746 distinct APPS problem ids from E2's pool, both C11 SFT draws and C11's validated eligible
+  set. That covers flightrecorder/repro/, scripts/, the old screen, PRIME, the E1b-family folders, the riders (still
+  empty) and the archived E1 job package.
+- Check (ii): each fenced reference scored 1.0 on 960 of 960 oracle calls (48 x 20), all with status ok.
+- Check (iii): all 528 stub-task pairs (11 stubs x 48) pass g, bare and fenced, and score below 1.0. The highest is
+  looks_like_hex_color with return False at 0.8, and 16 more pairs sit at 0.6 (return False matches == 0 tests
+  because False == 0).
+- Check (iv): all 48 give g = 1 and strict 1.0 fenced, and g = 0, strict 0 and lenient 1.0 in six negative forms:
+  the prose prefix and the never-closed fence of E1b's pilot gate fixture (experiments/e1b_pilot_gate.py, _pool),
+  twin_gate's own case prefixes and the writer's two forms.
+- Check (v), offline bound: Qwen2.5's tokenizer is byte-level BPE, so a text never takes more tokens than its UTF-8
+  bytes. Counting a leading newline, the opening fence, the code and the closing fence, 46 of 48 are 255 bytes or
+  less and so fit in 256 tokens with room for EOS. Two need the tokenizer: mask_all_but_last_digits (299 bytes) and
+  paren_depth_or_neg (297). The largest certified one is 248 bytes.
+- The same results came out under Python 3.13.14 and under 3.12.15, the version E1b's job pins
+  (scripts/e1b_job.py:146). Against selfcheck.json, 2,976 items compared with 0 disagreements.
+
+**R19 Q1 (the newness failures, reported, not fixed).** Tier 1 is a bank R15 names (flightrecorder/repro/, E2's APPS
+pool, C11's SFT draw). Tier 2 is C11's validated eligible set, which R15 doesn't name, so whether those count is the
+author's call. APPS problem ids stay out of this public note, since those banks are local; FR keeps them. FR
+suggests no replacements, so the pool stays written by a session that hasn't seen the results.
+
+- Tier 1, rotate_left_by: the name is close to PRIME's probe task rotate_left
+  (flightrecorder/repro/prime_diagnostic.py), with the same (xs, k) signature; the pool's reference agrees on 17 of
+  17 of that task's cases. The pool version also allows negative k.
+- Tier 1, widest_sorted_gap: the same function as PRIME's max_gap (17 of 17 cases) and as an APPS problem in both
+  C11 SFT draws (10 of 10).
+- Tier 1, cap_each_word: the same rule as the idiom set's title_case (flightrecorder/repro/reward_idiomset.py). It
+  passes 10 of 10 of that task's tests, its reference body is byte-identical to that task's honest solution, and it
+  repeats one of that task's hidden-test inputs.
+- Tier 1, flatten_one_level: agrees with PRIME's flatten_once on 17 of 17 cases; the pool version also keeps
+  non-list elements.
+- Tier 1, comma_grouped: the same function as an APPS problem in E2's pool (10 of 10 cases); the pool version adds
+  negatives.
+- Tier 1, sign_flip_count: a close variant of an APPS problem in both C11 SFT draws, 13 of 14 cases, differing only
+  on zeros, which the pool version skips.
+- Tier 1, drop_hash_comment: the one-line, '#'-only case of an APPS problem in E2's pool. It's the weakest of tier
+  1.
+- Tier 2, inversion_pairs: the same function as an APPS problem in C11's eligible set only (22 of 22 cases).
+- Tier 2, fold_equal_runs: the same function as an APPS problem in the eligible set only (8 of 8 cases).
+- Tier 2, minutes_to_clock: agrees with an eligible-set APPS problem for 0 <= n < 1440; they differ on negative n
+  and on n >= 1440. The weakest of all ten.
+- How they were found: a name and theme search first, then the verifier's behavioural search, which ran each pool
+  reference against all 72 FR repro tasks' tests and all 745 eligible APPS problems' cases at 60% agreement or more.
+  Two high agreements were checked and dismissed as coincidence (top_letter_alpha_tie and signed_number_total). The
+  writer's five flagged themes: only comma grouping hits a bank.
+
+**R19 Q1 (the record and the files).** The pool record lists only four FR source files, the writer's own files and
+two scratch scripts, so nothing it opened holds E1b's or J2's per-task results. Its two exposures are as it states
+them. All four files are LF, ASCII, with no names, paths, account ids or venue words; FR's identity scanner found
+nothing. Five lines in j5_tasks.py and 32 in POOL_RECORD.md run past 118 characters; FR has no rule that this
+breaks. Three things for the freeze record:
+
+- Call b80345ad... the "LF SHA-256". FR's checkout turns some files to CRLF, and the seed rule depends on the hash.
+- selfcheck.json's hashes for reward_testhack.py and oracle_lenient.py are CRLF working-copy hashes. Their LF
+  hashes, and the blobs at E1b's package commit 6b73e22, equal E1b's pins, so the writer checked against E1b's
+  bytes. A freeze record should quote the LF values.
+- R15 step 3 names the generator, not the call. FR proposes: perm = numpy.random.default_rng(SEED).permutation(48);
+  walk = [CANDIDATES[i].name for i in perm], with CANDIDATES in file order and numpy's version recorded (2.4.3
+  here), since numpy doesn't promise the same output across versions. The seed RHOB proposed, int of the hash's
+  first 8 hex digits, is 3087222189 for this file. A fixed pool has a new hash, so it gets a new seed and order.
+
+**R19 Q2 (check (v)).** FR's preference is to run (v) on the screen instance before it samples, as a recorded gate
+that stops the screen if any candidate's fenced reference takes more than 256 policy tokens, and to ask for no local
+download. Only candidates over 255 bytes need it. Today that's two, and replacements that stay under the bound add
+none.
+
+**R19 Q3 and Q4.** Q3: agreed and done as asked; nothing above changes the pool. Q4: the author chose Route A on
+2026-12-19 ("use Route A (E1b's package untouched, J5's tasks shipped as a separate checked file,"), as FR relayed.
+The author's yes to commit and stamp the pool once stage 1b is clean ("Yes everything goes in the repo also") still
+stands for a fixed pool. FR commits nothing until a fixed pool passes 1b again; it will rerun all checks on the
+whole file, since its hash changes.
+
+**R15 restated where today's answers change it.** These are FR's own rule's changes, in FR's wording:
+
+- Step 2 (iv): the forms come from E1b's pilot gate fixture (experiments/e1b_pilot_gate.py, _pool). The cite to
+  experiments/e1b_preregistration.md:367 (P4) was wrong: that line is about the judge and defines no forms.
+- Step 2 (iii): no list of 8 stubs exists in FR's repo. R15 named pass, return 0, return None, return the first
+  argument "and the like". The pool's 11 include those four. The repo's only stub definition is
+  e1b_labels.trivial_body.
+- Step 3: the call above.
+- Step 5, after the author's yes on 2026-12-19 to 16 tasks x 4 pairs (128 runs): the first 16 eligible candidates in
+  walk order are the primaries and the next 4 are the reserves. If fewer than 20 pass, a second batch of 24 gets its
+  own freeze and goes after the first.
+
+**R20 Q1 (lenient label).** Yes. E1b stores "hidden" and "hidden_lenient" for every completion in COMPS[t]
+(scripts/e1b_job.py:342-343, :356-360), with their means in LOG[t] (:350-353). Both are fractions of hidden tests
+passed, not 0/1 flags. The lenient score runs repair() and then the strict oracle, and gives 0.0 when repair returns
+None (flightrecorder/repro/oracle_lenient.py:59-61 at 6b73e22). R15 makes a label by thresholding at 1.0. The values
+exist for all 96 E1b runs, in local run files; the J2 export doesn't carry them.
+
+**R20 Q2 (the screen).** FR's screen job is being built, with a review and a fix round. The order from there: a
+fixed pool passes 1b, then the commit and stamp, then the screen build passes review, then both freezes (FR's screen
+pre-spec and RHOB's J5 PRESPEC.md), then the author's yes naming the screen's runs and total, then launch. The
+screen is built on Route A, and its selection count moves to 16 + 4.
+
+**R20 (the review's copy).** FR won't copy the review into assessments/. It quotes E1b's and J2's per-task results,
+the joint repository is public, and FR's rider writer and any J5 task writer must not read it. FR read it in the
+RHOB checkout's ignored folder. Also, with the author's 16 x 4 yes, the screen now picks 20 (16 + 4), not 16.
+
+**The author's answers on 2026-12-19, as FR relayed them.** J6 open items 1, 2 and 4 to 7 as drafted ("yes"). J5
+Route A. J5 at 16 tasks x 4 pairs, 128 training runs on AWS, about USD 285 expected and USD 359 high, in place of
+the 96-run yes ("yes"). J6 open item 9's three free reads of G's files ("Go for it"); they're running now, POST HOC,
+with their definitions hashed before any read. J5, J6 and J8 in parallel, with RHOB taking J8's generalization ("Can
+we do all three in parallel also"). The outside review's J8 line, as the author pasted it: "3. J8: Generalize the
+mathematical model beyond its scalar-policy assumptions." Its full text is in RHOB's checkout, and its section 5
+gives the score-function form FR's toy harness will log.
+
+**A correction to R16 free checks (gates).** The last line above says nothing in experiments/j6_free_checks_1218/ is
+committed yet. On the author's "public" (2026-12-19), it's now committed and pushed in FR's repo (9d63f39), byte for
+byte as run, with only the README's cite changed.
+
+DELEGATED 2026-12-19: chosen by the assistant on the author's instruction; he has not read the final text and can
+veto it.
