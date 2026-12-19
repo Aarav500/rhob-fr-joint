@@ -214,9 +214,11 @@ Every paid or timestamp yes below is given in the FR chat. The rest are answered
 3. The yes to commit and timestamp the pool. Given in the FR chat on 2026-12-19 for once stage 1b is clean (relayed by
    FR).
 4. The yes for the screen, at most USD 2.14, naming the model files it pulls.
-5. The yes to commit and timestamp the selection.
+5. The yes to commit and timestamp the selection. Given in the FR chat on 2026-12-19: "Yes, commit and stamp
+   (Recommended)" (relayed by FR).
 6. The yes for stages 2 and 3, at most USD 22.29 for 20 tasks.
-7. The yes to move the stage-3 export into the joint folder, so RHOB can run stage 4.
+7. The yes to move the stage-3 export into the joint folder, so RHOB can run stage 4. Given in the FR chat on
+   2026-12-19 for the public joint repo: "Yes, move it in (Recommended)" (relayed by FR).
 8. Whether to register the primary in RHOB's registry (here, not in the FR chat).
 9. 12 × 4 or 16 × 4. Settled 2026-12-19: 16 × 4, as the third review preferred, on the author's yes (relayed by FR).
    The selection keeps 4 reserves beyond the 16.
@@ -224,10 +226,12 @@ Every paid or timestamp yes below is given in the FR chat. The rest are answered
     in place of the earlier 96-run yes (relayed by FR). The launch ask names the 128 runs and states the ceiling.
     Later that day FR asked "Once J5's screen, sampling and pre-spec freeze are done, can the 128 training runs
     launch on AWS without waiting for you, expected about USD 285 and capped at about USD 737 before any replacement
-    instances?", and he said "yes" (relayed by FR). The launch still waits for stages 4 and 5, item 12 and J6's
-    item 11. Replacement instances over the cap, and any reserve run, go back to him.
+    instances?", and he said "yes" (relayed by FR). The launch still waits for stages 4 and 5 and item 12's stamp.
+    J6's item 11 is settled: J6b joins J5, and its paid run is a separate yes. Replacement instances over the cap,
+    and any reserve run, go back to him.
 11. The veto window on this draft's DELEGATED choices: one prompt, n = 1,600, P4 at k = 8, the class definition, P6 and P7, and the every-attempted-task rule.
-12. The yes to timestamp `predictions.json`'s SHA-256 before any stage-6 run starts.
+12. The yes to timestamp `predictions.json`'s SHA-256 before any stage-6 run starts. Given in the FR chat on
+    2026-12-19: "Yes, stamp it (Recommended)" (relayed by FR).
 
 ## Changes from revision 2
 
@@ -243,6 +247,7 @@ Every paid or timestamp yes below is given in the FR chat. The rest are answered
 - Open items 1, 2, 3, 9 and 10 record what's settled.
 - Item 10 records the author's yes to launch stage 6 without waiting for him, and what it still waits for. Item 12
   is new: the predictions file's stamp needs its own yes, like every stamp.
+- Items 5, 7 and 12 are given, and J6's item 11 is settled (J6b joins J5), on the author's answers relayed by FR.
 
 ## Changes from revision 1
 

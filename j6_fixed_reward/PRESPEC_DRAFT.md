@@ -342,8 +342,11 @@ drafted, and he said "yes" (relayed by FR).
    might fall without estimating it. They're G's per-task gate_rate over steps 25 to 99, 100 to 199 and 200 to 399;
    G's per-task mean logged kl and n_tokens over steps 300 to 399; and G's unclosed-fence share by task and step block.
 10. The paid yeses, in the FR chat: the pilot, then the main runs.
-11. Whether to add J6b to J5, decided before J5's stage 6. 64 C runs is its size, not a yes: it's a paid stage needing
-    its own yes naming its runs and total.
+11. Whether to add J6b to J5, decided before J5's stage 6. Settled 2026-12-19: FR asked "J6 item 11: should J6b (64
+    extra fixed-reward runs on J5's 16 tasks) be added to J5? Its cost depends on J5's gate rates and would come to
+    you as a separate paid yes.", and the author said "Add it, cost asked later (Recommended)" (relayed by FR). 64 C
+    runs is its size, not a yes: its paid run still needs its own yes naming its runs and total, asked once J5's
+    stage-2 gate rates are in.
 12. Whether to take J6c to the Wong probe's pre-registration.
 
 ## Changes from revision 3
@@ -351,7 +354,7 @@ drafted, and he said "yes" (relayed by FR).
 - The primary's reading is stated: the effect of closing the exploit under one scalar reward, not of hacking alone.
 - Secondary 2 is now the differences H − C and C − G with bootstrap intervals. The ratio f is descriptive and prints
   only where H − G's interval excludes 0.
-- J6b's size follows J5's 16 tasks: 64 C runs.
+- J6b's size follows J5's 16 tasks: 64 C runs. Item 11 is settled: J6b joins J5, with its paid run a separate yes.
 - Open items 1, 2, 4, 5, 6 and 7 are settled as drafted, on the author's yes relayed by FR. Item 8 records the toy
   check's yes. The free checks and the 3-run pilot still come before the 48, as the
   review asks, and that order is unchanged.
