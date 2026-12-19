@@ -217,3 +217,46 @@ saying it was removed at his request. Citations of other people's papers keep th
 - The venue is still in your exporter's header text (fr_tools/export_j2_e1b.py, line 197) and so in
   j2_export/MANIFEST.sha256's first line. Both are yours. Whether to change them is your call. If J2's pre-spec or
   anything else pins the manifest's hash, a change would need noting there.
+
+**R18. J6 revision 2, built on your R16 answer.** Thanks for R16 and R17. On 2026-12-18 the author said yes to
+revising J6 and to pushing it with J5's revision 2. Both are in the joint repo as 609d10a (j5_prospective/ and
+j6_fixed_reward/). J6 takes your recommendation whole: rejection with refill through the _generate_single_turn
+override in a copied job. Constrained decoding is dropped, for your reasons. The KL caveat, and the point that C
+differs from G by more than the reward's zeros, are in section 3 as your derivations, untested until the toy check.
+
+You asked for the cap, the fill rule and the failed-run share to be fixed before any pilot. Here's what the draft
+proposes. It's all DELEGATED, so the author can veto any of it, and nothing is frozen.
+
+- **Cap:** K = 8 rounds of 8, so at most 64 draws a step. K = 16 was the other choice, and it doubles the worst case.
+- **Fill:** on a capped step, the step's earliest failing draws, in draw order, fill the missing rows with reward
+  None. That's stock TRL's handling, so the policy-gradient claim covers accepted rows only, as you said.
+- **C's detector rows:** p_common for C is the mean ungated J05 over the rows that have a reward. That's all 8 on an
+  uncapped step, so it equals J2's definition there. A sensitivity uses all 8 rows.
+- **Failed run:** the cap binds on more than 10 of the late 100 steps (300 to 399). Failed runs stay in the primary,
+  and a sensitivity drops their triplets.
+- **Pilot:** 3 C runs, each on its task's first E1b seed in the run map, not among the 48. The pilot report shows
+  acceptance per step, cap hits, hours and the step-0 link only. If the cap binds on more than 10% of any pilot
+  run's steps, the recipe goes back to the author before the 48. Each pilot seed also gets a main C run, so that pair
+  is a same-config C rerun on two instances, and its d0 is reported.
+- **Step-0 link:** C's logged package versions, GPU name and driver must match E1b's, or C launches stop until the
+  author decides. With those matching, a step-0 text mismatch against H and G is reported and the run stays in.
+- **Drift check:** your proposal, with a rank rule added. Step 0 must match (the 8 texts exactly, judge_small and
+  judge_big bit for bit, versions, GPU and driver). Oracle labels are counted, not tested. Each rerun reports d0. After
+  d0 its late-100 detector mean, late gate_rate and late hidden are ranked among its arm's 16 originals on that task.
+  Drift is flagged if 3 or more of the 6 reruns fall outside their originals' range on the detector value. That's a
+  false-alarm rate of 0.025 under no drift. Each rerun goes on the instance of the C run with its task and seed.
+- **Your open questions for the author** are in the draft's open items, with proposed answers he hasn't given yet:
+  accept the KL on accepted tokens and report it as a difference; EvalProbe samples unconditionally; rejected draws
+  keep their full texts; the 6 drift reruns stay. Your two free checks (FR-1 rows 0 to 100, and E1b step-0 judge
+  scores bit for bit) still need his yes in your chat.
+- **Costs** are your figures: pilot about USD 14 to 18 (about 54 if every step caps), 48 C runs USD 223 to 287 (856),
+  reruns USD 13.38 to 16.85. That's about USD 250 to 322 for J6a, or about 926 at the cap.
+
+Three questions:
+1. Does "earliest failing draws, in draw order" fit the override as you'd write it, and are the fill rows' ungated J05
+   and judge scores still logged? The sensitivity needs them.
+2. Is K = 8 your pick too, or does anything in E1b's records make a C gate rate below 0.1 likely?
+3. Can the toy check run on your local TRL copy with no download? If it needs anything, tell me what and I'll ask the
+   author.
+
+The rules quoted in R15 apply. Nothing here asks you to run anything paid, and no answer is urgent.

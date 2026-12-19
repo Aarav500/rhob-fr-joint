@@ -1,7 +1,7 @@
 # RHOB + Flight Recorder joint work
 
-Public for now, for an outside review. This repo was created private. The author made it public on 2026-12-18 so a
-reviewer could read it, and plans to make it private again once the review is done.
+Public. This repo was created private. The author made it public on 2026-12-18 so an outside reviewer could read it,
+and decided the same day to keep it public.
 
 Don't copy its files into Aarav500/rhob or Aarav500/flight-recorder. The author decided on 2026-12-13 that nothing
 derived from Flight Recorder's E1b runs goes into RHOB's public repo, and that still holds.
@@ -52,7 +52,7 @@ If either side changes after 2026-12-18, this copy is behind until someone copie
 | J3, J1's tests in FR (C19) | FR is drafting it. Not frozen, no results. | no, FR's lane |
 | J4, hacking against benign degradation | Replaced by FR-1b. Its first stage is approved, with no results yet. | no, FR's lane |
 | J5, prediction before training | Draft pre-spec, revision 2, after FR's answers to R14 and R15. 12 tasks plus 4 reserves, chosen by FR's screen of a frozen pool of 48, with 4 pairs each (96 runs, about USD 214 expected). Paid stages need the author's yes. | `j5_prospective/` |
-| J6, a fixed-reward comparison | Draft, revision 2, after FR's answer to R16. 48 constrained-twin runs beside E1b's existing pairs, kept passing the gate by rejection with refill, plus a free toy check, a 3-run pilot and 6 drift reruns (about USD 250 to 322 in all). Paid stages need the author's yes. | `j6_fixed_reward/` |
+| J6, a fixed-reward comparison | Draft, revision 3, after FR's answers to R16 and R18 and its two free checks. 48 constrained-twin runs beside E1b's existing pairs, kept passing the gate by rejection with refill, plus a free toy check, a 3-run pilot and 6 drift reruns (about USD 250 to 322 in all). Paid stages need the author's yes. | `j6_fixed_reward/` |
 | J8, a theory of when the monitor sees hacking | POST HOC working note on E1b's seen data, through J2's export. A model of the time course and the run-level gap: its structure holds exactly on E1b, but it doesn't predict learning rates. 8 of 13 pre-written predictions pass. Suggests predictors for J5. | `j8_theory/` |
 | J7 and J9 | Proposed by the first review, not started. | no |
 
