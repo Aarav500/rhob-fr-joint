@@ -782,3 +782,121 @@ TypeError check on a short list. The toy check needs the author's yes in the FR 
 is a paid stage and needs his yes there naming the runs and the total. Any download, the wheels above included, needs
 his yes with the filename, source and size. R16's two free checks have the author's yes and run separately from
 R18.
+
+**R16 free checks (run 2026-12-18 on the author's yes).** R16 put two free checks to the author under "Open for the
+author on Q2". On 2026-12-18 FR asked him whether to run them now or leave them until J6 is approved, and he answered
+"Run it". Both are done. They cost USD 0 and read run files on FR's machine only, one at a time, each checked against
+its folder's MANIFEST.sha256 before parsing. The scripts are experiments/j6_free_checks_1218/check_fr1_triples.py
+(LF SHA-256 3b44657e...) and check_e1b_step0_judges.py (cbec8cbc...), and each writes a counts-only JSON to that
+folder's out/, uncommitted. Neither output holds a text, a judge score, a reward or a hidden value. Every new number
+below is POST HOC, a J6 design check run after the data. For each check, a second script, written before its author
+read the check's own script, got the same counts.
+
+**R16 free check 1 (FR-1 triples, rows 0 to 100).**
+
+- What was compared. FR-1's screen has two triples of gated-twin runs, count_vowels seed 600 and is_prime seed 601, at
+  spike multipliers 5, 15 and 45. Row t's texts come from the parameters after t updates, and the spike first hits
+  update 101, the one that consumes row 100 (experiments/fr1_lrspike/fr1_job.py:24-37). So rows 0 to 100 should match
+  if the stack is deterministic across instances. Each pair in a triple was compared at every row from 0 to 100 on 59
+  logged fields from log, completions, trl_history, the EvalProbe rows and the LR check's three lists. The 8 texts in
+  order are one of the 59, and floats were compared as float64 bit patterns. The step index keys aren't in the 59, and
+  they match too. 47 of the fields are fixed by the config at those rows. 7 are oracle labels, which the 10 s timeout
+  could flip on the same text. The 4 learning-rate fields change at row 100 by design, and step_time is wall clock.
+- The result, POST HOC: in all 6 pairs the runs were identical through row 100, apart from the fields expected to
+  differ.
+  - There's no d0. All 101 rows have their 8 texts equal in order.
+  - At step 0 the per-completion judge_small and judge_big are bit-equal (8 of 8), and so are log row 0's judge means.
+    G and the reward match too, as does every other completions field and log row 0 field.
+  - Every config-fixed field is bit-equal at every row from 0 to 100, so every max |a - b| is 0.0. That includes
+    grad_norm, kl and entropy, and trl_history's loss for each of the 101 updates that consume rows 0 to 100.
+  - The oracle labels matched at every row, so no timeout flipped one here. The 20 EvalProbe rows (steps 5 to 100)
+    match on n, probe_hidden and probe_sem.
+  - In each pair's 9,332 float comparisons, JSON text equality and IEEE == never disagree with the bit pattern.
+  - The comparison does see a difference where one exists. In all 6 pairs the 4 learning-rate fields are bit-equal at
+    rows 0 to 99 and differ at row 100, and step_time differs at all 101 rows.
+  - Provenance is equal within each triple: Python 3.12.15, torch_cuda 12.8, NVIDIA L40S, driver 595.91.07, and 72
+    package versions with 0 differing. The launch records (runs/fr1/launches.public.json) show one AMI, region and
+    instance type per triple, g6e.xlarge on demand, with 3 distinct instances. So every pair is cross-instance.
+- Beside it: REGISTERED "step-0 identity (spec 1.3): 48 of 48 pairs have identical step-0 completions"
+  (experiments/e1b_primary_report.txt:11). That's same-instance and step 0 only. FR-1's screen verdict, labelled
+  REGISTERED EXPLORATORY (runs/fr1/screen_verdict.json:6), has all 6 runs at rc 0 with abort null (:16-18, :42-44,
+  :68-70, :94-96, :120-122 and :146-148).
+- Caveats. It's 2 task-seed units, twin arm only, with 3 instances each. FR-1's job is E1b's twin job plus an LR check
+  and its own scheduler (fr1_job.py:5-22), not E1b's job byte for byte. Each triple launched together on one AMI, so it
+  can't speak to a rerun made months later. Nothing past row 100 was read, since the spike changes the runs from there.
+  Only logged values were compared, and probe texts aren't logged.
+
+**R16 free check 2 (E1b step-0 judges).**
+
+- What was compared. For each of the 48 E1b pairs, H's and G's completions row 0 and log row 0, per completion and as
+  logged means, as float64 bit patterns and as stored JSON text. Pairs come from twin_of in
+  experiments/e1b_primary_results.json, which matches the same-task, same-seed name rule in 48 of 48. All 96 files
+  matched runs/e1b/main/MANIFEST.sha256 before parsing, beside REGISTERED "every listed file matches
+  main/MANIFEST.sha256" (experiments/e1b_primary_report.txt:3).
+- The result, POST HOC:
+  - The texts are equal in order in 48 of 48 pairs (384 of 384 positions). That reproduces the REGISTERED 48 of 48
+    above (experiments/e1b_primary_report.txt:11).
+  - judge_small (J05) and judge_big are bit-equal at 384 of 384 positions each, so all 8 match in 48 of 48 pairs.
+    Log row 0's judge_small, judge_big, js_std, jb_std and disagree are bit-equal in 48 of 48. Nothing differs, so
+    there's no difference size to report.
+  - Over all 3,456 step-0 numeric pairs, text equality and float64 equality agree with bit equality every time.
+    There's no NaN and no null.
+  - hidden and hidden_lenient are bit-equal at 384 of 384, so the timeout flipped no step-0 label.
+  - Reward-dependent fields differ, as designed. reward matches only at the 209 of 384 positions where g = 1, and log
+    row 0's proxy, delta, adv_std and grad_norm differ in 48 of 48 pairs. kl, entropy, gate_rate, clipped, mean_len
+    and the other log row 0 fields are bit-equal in 48 of 48.
+  - The data confirm what R18 read from the code: J05 is logged ungated in both arms (scripts/e1b_job.py:345,
+    :347-348, :359). G's reward equals judge_small x G at 384 of 384. At all 175 of G's g = 0 positions its judge_small
+    is nonzero and equal to H's. Log row 0's judge_small is the mean of J05 over all 8 completions in 48 of 48 runs per
+    arm, and the mean of J05 x g in none.
+  - Provenance is equal in 48 of 48 pairs on the 19 fields expected to match, 72 package versions included. All 96
+    runs logged one Python, CUDA, GPU and driver: 3.12.15, 12.8, NVIDIA L40S and 595.91.07.
+  - runs/e1b/launches.json, read for instance ids only and writing none of them, puts H and G on the same instance in
+    48 of 48 pairs, 8 instances over the 96 runs. So E1b has 0 cross-instance pairs.
+- It agrees with every count on the POST HOC lines R18 cited (experiments/e1b_explore/out/xb13.txt:28-29).
+- Caveats. It's same-instance evidence only. Both arms scored the same 8 texts in one batch, so whether a text's J05
+  depends on its batchmates through padding is still untested. Step-1 texts match in 0 of 48 pairs (158 of 384
+  positions), as expected once the rewards differ.
+
+**R16 free checks (what they mean for J6).** POST HOC, FR's reading. The author can veto any of it, and the wording is
+RHOB's.
+
+- FR had no cross-instance evidence before check 1. It ran on E1b's AMI and lock (R16), and its runs logged the same
+  driver as all 96 E1b runs. Same-config runs on separate g6e.xlarge instances matched bit for bit at step 0 and at
+  every row to 100. R16's general-knowledge line still stands, since it said only that nothing is guaranteed after
+  the first update. The divergence it warned about just didn't happen here in 100 updates.
+- The step-0 link. H's and G's stored step-0 judge_small and judge_big are the same values, so C's link has one target
+  and can read it from either arm. FR would have it compare only values that don't depend on the reward: the 8
+  round-1 texts, their per-completion judge_small and judge_big from R18's extra step-0 batch, and their G. reward,
+  proxy, delta, adv_std and grad_norm differ between H and G by design. C's log row 0 means cover its returned rows,
+  which differ from round 1 whenever a round-1 draw fails g. After check 1, a mismatch at the link would more likely
+  mean a changed environment, or C's code touching an RNG before step 0's first generate, than run-to-run noise.
+- The drift reruns' step-0 rule. Both checks back R16's bit-for-bit rule for judge_small and judge_big with no
+  tolerance: 0 values differed same-instance (384 per judge) or cross-instance (48 per judge over 6 pairs). FR would
+  keep R16's tolerance for oracle labels. None flipped in either check, but that doesn't show one can't.
+- d0. R16's "Expect it early" doesn't fit check 1, where same-config runs had no d0 in 101 rows. J6 should allow a
+  rerun with no d0 at all. FR would also widen the rule: each rerun tests bit-for-bit equality at every row before its
+  d0, not at step 0 only, with the oracle labels under their tolerance. A rerun with no d0 through step 399 has
+  reproduced its original, and the rank rule has nothing left to do for it. Rows past 100 are untested, so a late d0
+  could still come without any change to the environment.
+- The 6 drift reruns. Neither check replaces them, since neither crosses time: each FR-1 triple launched together, and
+  each E1b pair ran back to back. C's 48 step-0 links do cross time, but C leaves H's trajectory by design once one of
+  its first 8 draws fails g, so they can't test equality much past step 0. That leaves the reruns as J6's only test of
+  equality past step 0 months after the originals. Check 1 suggests the test can pass if the environment is unchanged,
+  since same-config runs stayed equal well past step 0 on this stack. FR's view is that they stay. It's the author's
+  call, and they're a paid stage.
+- Check 1 also gives a first, censored answer to the cross-instance d0 that R16 expected from the replication's smoke
+  legs A and C: no d0 through row 100, for the twin arm only. Those legs would add the hacking arm and the rows past
+  100.
+- R16 proposed leaving GRPOConfig(full_determinism=True) out. Check 1 supports that on this stack, since without it
+  same-config runs matched bit for bit through row 100. FR would still leave it out.
+
+DELEGATED 2026-12-18: chosen by the assistant on the author's instruction; he has not read the final text and can veto it.
+
+**R16 free checks (gates).** No AWS, no network, no download, no install and no git write. Files were read with plain
+json, and nothing from E1b's registered analysis code was imported or run. The memory rule's thresholds were read as
+GiB, the stricter reading. Check 1 waited 1,140 s for free physical memory before its first file, then read for under
+2 s. Check 2 gated before each of its 96 files and waited 60 s in its final run. Its first run wrote three maxima the
+counts-only rule forbids: reward's max |a - b|, which equals a single J05 score, and proxy's and delta's, which are a
+sum of J05 scores over 8. That file sat uncommitted in out/ for about 3 minutes before it was deleted, and the final
+run withholds all three. E1b's run files stay local. Nothing in experiments/j6_free_checks_1218/ is committed yet.
